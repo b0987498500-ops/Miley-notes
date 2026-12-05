@@ -2427,7 +2427,9 @@ body {
   position: relative;
   z-index: 6;
   -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
   scrollbar-width: thin;
   scrollbar-color: rgba(107, 67, 30, 0.35) transparent;
 }

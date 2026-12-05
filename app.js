@@ -1183,17 +1183,22 @@ function renderNotes() {
   // 綁定測驗監聽器
   attachQuizListeners(container, dataList);
 
-  // 讓橫向書頂標籤條自動置中滾動至目前活頁，並支援滑鼠滾輪橫向滑動
+  // 讓橫向書頂標籤條自動置中滾動至目前活頁（僅捲動標籤條本身，避免影響整個網頁視窗），並支援滑鼠滾輪橫向滑動
   setTimeout(() => {
-    const activeTab = container.querySelector(".book-tab-item.active");
-    if (activeTab && typeof activeTab.scrollIntoView === "function") {
-      activeTab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-    }
     const tabsBar = container.querySelector(".book-tabs-bar");
+    const activeTab = container.querySelector(".book-tab-item.active");
+    if (tabsBar && activeTab) {
+      const targetLeft = activeTab.offsetLeft - (tabsBar.clientWidth / 2) + (activeTab.offsetWidth / 2);
+      if (typeof tabsBar.scrollTo === "function") {
+        tabsBar.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+      } else {
+        tabsBar.scrollLeft = Math.max(0, targetLeft);
+      }
+    }
     if (tabsBar && !tabsBar.__wheelBound) {
       tabsBar.__wheelBound = true;
       tabsBar.addEventListener("wheel", (e) => {
-        if (e.deltaY !== 0 && tabsBar.scrollWidth > tabsBar.clientWidth) {
+        if (tabsBar.scrollWidth > tabsBar.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
           e.preventDefault();
           tabsBar.scrollLeft += e.deltaY;
         }
