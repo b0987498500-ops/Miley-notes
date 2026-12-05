@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miley-notes-pwa-v1.68';
+const CACHE_NAME = 'miley-notes-pwa-v1.70';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -23,7 +23,8 @@ const ASSETS_TO_CACHE = [
   'images/social/asia_monsoon_climate_map.png',
   'images/social/japan_monsoon_currents_map.png',
   'images/social/japan_cherry_blossom_front_map.png',
-  'images/social/court_robes_color.png'
+  'images/social/court_robes_color.png',
+  'images/social/tang_abbasid_talas_map.jpg'
 ];
 
 // 安裝 Service Worker 並預載核心資產
