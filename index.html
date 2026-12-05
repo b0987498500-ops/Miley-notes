@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-TW" data-theme="light">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
   <title>麥麥筆記 | 智慧手帳重點精華庫</title>
 
   <!-- PWA Manifest & Web App Meta -->
@@ -17,7 +19,7 @@
 
   <!-- LINE 內嵌防呆、Standalone 檢測與 Service Worker 註冊 -->
   <script>
-    (function() {
+    (function () {
       try {
         var ua = (navigator.userAgent || '').toLowerCase();
         if (ua.indexOf('line') > -1 && window.location.search.indexOf('openExternalBrowser=1') === -1) {
@@ -25,36 +27,38 @@
           window.location.href = window.location.href + sep + 'openExternalBrowser=1';
         }
         var isPWA = (window.matchMedia && (
-                        window.matchMedia('(display-mode: standalone)').matches ||
-                        window.matchMedia('(display-mode: fullscreen)').matches ||
-                        window.matchMedia('(display-mode: minimal-ui)').matches
-                    )) ||
-                    window.navigator.standalone === true ||
-                    window.location.search.indexOf('source=pwa') !== -1 ||
-                    localStorage.getItem('miley_notes_pwa_installed') === 'true';
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.matchMedia('(display-mode: fullscreen)').matches ||
+          window.matchMedia('(display-mode: minimal-ui)').matches
+        )) ||
+          window.navigator.standalone === true ||
+          window.location.search.indexOf('source=pwa') !== -1 ||
+          localStorage.getItem('miley_notes_pwa_installed') === 'true';
 
         if (isPWA) {
           document.documentElement.classList.add('is-pwa-standalone');
         }
-      } catch (e) {}
+      } catch (e) { }
 
       // Service Worker 註冊與主動更新
       if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function() {
-          navigator.serviceWorker.register('sw.js?v=127').then(function(reg) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('sw.js?v=128').then(function (reg) {
             if (typeof reg.update === 'function') reg.update();
-          }).catch(function(err) {
+          }).catch(function (err) {
             console.warn('SW register error:', err);
           });
         });
       }
     })();
   </script>
-  
+
   <!-- Google Fonts & FontAwesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Fira+Code:wght@400;600&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- KaTeX for High Performance Math Formula Rendering -->
@@ -67,6 +71,7 @@
   <!-- Project Stylesheet with Cache Buster -->
   <link rel="stylesheet" href="styles.css?v=3.3.0">
 </head>
+
 <body>
 
   <!-- Top Sticky Navigation Bar -->
@@ -76,18 +81,21 @@
         <img src="images/illustrations/miley_brand_logo.png" alt="麥麥筆記" class="brand-logo-img">
       </div>
       <div class="brand-text">
-        <h1>麥麥筆記 <span style="font-size: 0.9rem; font-weight: 700; opacity: 0.85; color: var(--primary);">Miley Notes</span></h1>
+        <h1>麥麥筆記 <span style="font-size: 0.9rem; font-weight: 700; opacity: 0.85; color: var(--primary);">Miley
+            Notes</span></h1>
         <p>學科觀念重點精華庫 · 純淨免抄寫系統</p>
       </div>
     </div>
 
     <div class="top-controls">
       <!-- Cross-Link: 麥麥錯題本雙向傳送門捷徑 (卡通手繪木牌方塊) -->
-      <a href="https://b0987498500-ops.github.io/Miley-wrong-book/" target="_blank" rel="noopener noreferrer" class="cross-link-portal-btn" title="前往麥麥錯題本">
+      <a href="https://b0987498500-ops.github.io/Miley-wrong-book/" target="_blank" rel="noopener noreferrer"
+        class="cross-link-portal-btn" title="前往麥麥錯題本">
         <span class="portal-wood-sprout" aria-hidden="true">🌱</span>
         <span class="cross-link-icon">🎯</span>
         <span class="cross-link-text">麥麥錯題本</span>
-        <i class="fa-solid fa-arrow-up-right-from-square portal-arrow-icon" style="font-size: 0.72rem; opacity: 0.85;"></i>
+        <i class="fa-solid fa-arrow-up-right-from-square portal-arrow-icon"
+          style="font-size: 0.72rem; opacity: 0.85;"></i>
       </a>
 
       <!-- PWA Install Button (頂部木牌安裝按鈕，已安裝App時自動隱藏) -->
@@ -125,10 +133,11 @@
           </div>
           <h2>隨看隨記 · 智能筆記精華</h2>
           <p class="hero-desc">讀書看講義隨手截圖傳送，AI 自動提煉觀念、翻牌背誦大表與口訣，<span class="text-nowrap">免抄寫無負擔！</span></p>
-          
+
           <div class="search-wrapper">
             <i class="fa-solid fa-magnifying-glass search-icon"></i>
-            <input type="text" id="search-input" class="search-input" placeholder="搜尋核心觀念、口訣、動物、植物或章節關鍵字..." autocomplete="off">
+            <input type="text" id="search-input" class="search-input" placeholder="搜尋核心觀念、口訣、動物、植物或章節關鍵字..."
+              autocomplete="off">
           </div>
         </div>
 
@@ -161,7 +170,8 @@
 
       <div class="notebook-cards-grid">
         <!-- 筆記本 1: 複習手帳 (第 1～4 冊) -->
-        <button type="button" class="notebook-card active nb-review-card" data-stage="review" id="nb-card-review" aria-pressed="true">
+        <button type="button" class="notebook-card active nb-review-card" data-stage="review" id="nb-card-review"
+          aria-pressed="true">
           <div class="nb-leather-band"></div>
           <div class="nb-ribbon-bookmark">
             <span class="ribbon-tail"></span>
@@ -180,7 +190,8 @@
               <h4 class="nb-book-title">📗 複習 筆記本</h4>
               <p class="nb-book-desc">第 1～4 冊 · 國中會考觀念總複習</p>
             </div>
-            <img src="images/illustrations/sticker_book.png" alt="書本魔法貼紙" class="nb-floating-sticker nb-sticker-book" loading="lazy">
+            <img src="images/illustrations/sticker_book.png" alt="書本魔法貼紙" class="nb-floating-sticker nb-sticker-book"
+              loading="lazy">
             <div class="nb-active-stamp">
               <i class="fa-solid fa-circle-check"></i>
               <span>正在翻閱</span>
@@ -189,7 +200,8 @@
         </button>
 
         <!-- 筆記本 2: 進度手帳 (第 5～6 冊) -->
-        <button type="button" class="notebook-card nb-progress-card" data-stage="progress" id="nb-card-progress" aria-pressed="false">
+        <button type="button" class="notebook-card nb-progress-card" data-stage="progress" id="nb-card-progress"
+          aria-pressed="false">
           <div class="nb-leather-band"></div>
           <div class="nb-ribbon-bookmark progress-ribbon">
             <span class="ribbon-tail"></span>
@@ -208,7 +220,8 @@
               <h4 class="nb-book-title">📘 進度 筆記本</h4>
               <p class="nb-book-desc">第 5 冊開始 · 國三學期最新課堂進度</p>
             </div>
-            <img src="images/illustrations/sticker_star.png" alt="星星獎章貼紙" class="nb-floating-sticker nb-sticker-star" loading="lazy">
+            <img src="images/illustrations/sticker_star.png" alt="星星獎章貼紙" class="nb-floating-sticker nb-sticker-star"
+              loading="lazy">
             <div class="nb-active-stamp">
               <i class="fa-solid fa-circle-check"></i>
               <span>正在翻閱</span>
@@ -317,7 +330,8 @@
         <button type="button" class="btn-modal-cancel" onclick="closeDeleteModal()">
           <i class="fa-solid fa-arrow-left"></i> 取消保留
         </button>
-        <button type="button" class="btn-modal-confirm-delete" id="btn-confirm-delete" onclick="executeDeleteCurrentNote()">
+        <button type="button" class="btn-modal-confirm-delete" id="btn-confirm-delete"
+          onclick="executeDeleteCurrentNote()">
           <i class="fa-solid fa-trash-can"></i> 確認刪除本頁
         </button>
       </div>
@@ -342,9 +356,11 @@
   </div>
 
   <!-- iOS Safari 加入主畫面教學彈窗 -->
-  <div id="iosInstallModal" class="modal-backdrop-custom hidden" onclick="closeModalOnBackdrop(event, 'iosInstallModal')">
+  <div id="iosInstallModal" class="modal-backdrop-custom hidden"
+    onclick="closeModalOnBackdrop(event, 'iosInstallModal')">
     <div class="modal-dialog-custom guide-dialog" onclick="event.stopPropagation()">
-      <button class="modal-close-icon" onclick="document.getElementById('iosInstallModal').classList.add('hidden')" title="關閉">&times;</button>
+      <button class="modal-close-icon" onclick="document.getElementById('iosInstallModal').classList.add('hidden')"
+        title="關閉">&times;</button>
       <div class="modal-cute-mascot-header">
         <div class="modal-mascot-frame">
           <img src="assets/icon-192.png" alt="麥麥筆記 App" class="modal-mascot-img" style="border-radius: 16px;">
@@ -370,7 +386,8 @@
         </div>
       </div>
       <div class="modal-btn-row" style="margin-top: 18px;">
-        <button type="button" class="btn-modal-cancel" style="flex: 1;" onclick="document.getElementById('iosInstallModal').classList.add('hidden')">
+        <button type="button" class="btn-modal-cancel" style="flex: 1;"
+          onclick="document.getElementById('iosInstallModal').classList.add('hidden')">
           我知道了 👍
         </button>
       </div>
@@ -378,9 +395,12 @@
   </div>
 
   <!-- Android / 桌面通用安裝教學彈窗 (備援) -->
-  <div id="androidInstallGuideModal" class="modal-backdrop-custom hidden" onclick="closeModalOnBackdrop(event, 'androidInstallGuideModal')">
+  <div id="androidInstallGuideModal" class="modal-backdrop-custom hidden"
+    onclick="closeModalOnBackdrop(event, 'androidInstallGuideModal')">
     <div class="modal-dialog-custom guide-dialog" onclick="event.stopPropagation()">
-      <button class="modal-close-icon" onclick="document.getElementById('androidInstallGuideModal').classList.add('hidden')" title="關閉">&times;</button>
+      <button class="modal-close-icon"
+        onclick="document.getElementById('androidInstallGuideModal').classList.add('hidden')"
+        title="關閉">&times;</button>
       <div class="modal-cute-mascot-header">
         <div class="modal-mascot-frame">
           <img src="assets/icon-192.png" alt="麥麥筆記 App" class="modal-mascot-img" style="border-radius: 16px;">
@@ -406,7 +426,8 @@
         </div>
       </div>
       <div class="modal-btn-row" style="margin-top: 18px;">
-        <button type="button" class="btn-modal-cancel" style="flex: 1;" onclick="document.getElementById('androidInstallGuideModal').classList.add('hidden')">
+        <button type="button" class="btn-modal-cancel" style="flex: 1;"
+          onclick="document.getElementById('androidInstallGuideModal').classList.add('hidden')">
           我知道了 👍
         </button>
       </div>
@@ -417,4 +438,5 @@
   <script src="notes_data.js?v=2.8.3"></script>
   <script src="app.js?v=2.8.3"></script>
 </body>
+
 </html>
