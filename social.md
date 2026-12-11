@@ -4342,3 +4342,29 @@
   <img src="images/social/qing_fall_chain_reaction.jpg" alt="清朝滅亡的連鎖反應" style="width: 100%; max-width: 500px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
 </label>
 </details>
+
+---
+
+## 📌 重點 92：城市新風貌（晚清通商口岸與社會變遷）
+
+### 🏷️ 分類資訊
+* **科目**：社會（歷史）
+* **年級版本**：八年級下學期（複習第 4 冊）
+* **單元章節**：晚清社會與生活文化的變遷
+* **核心知識點**：通商口岸、租界（屈辱 ➔ 西方文化輸入窗口）、上海新都市、剪斷髮辮、解放纏足、西服與洋裝
+
+### 📐 城市新風貌整理表
+| 項目 | 核心內容 |
+|---|---|
+| **背景** | **19 世紀中期**，中國開放**通商口岸**，設立**租界**（五口通商） |
+| **租界評價轉變** | • 過去：視為是一種**屈辱**…<br>• 如今：認為也可以是**西方文化輸入的窗口**… |
+| **代表** | **上海**，是清朝發展最迅速的**新都市** |
+| **服飾方面** | 男子**剪斷髮辮**、女子**解放纏足**，盛行**西服和洋裝** |
+
+<details open>
+<summary>🔍 <b>[城市新風貌圖解]（點擊可展開/收合，點擊下方圖片可原地放大）</b></summary>
+<input type="checkbox" id="zoom-social-92" class="zoom-toggle">
+<label for="zoom-social-92" class="zoom-label">
+  <img src="images/social/late_qing_city_new_look.jpg" alt="城市新風貌" style="width: 100%; max-width: 500px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
+</label>
+</details>
