@@ -4238,3 +4238,57 @@
   <img src="images/social/late_qing_constitutional_revolution.jpg" alt="清朝的立憲與革命" style="width: 100%; max-width: 500px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
 </label>
 </details>
+
+---
+
+## 📌 重點 88：鴉片戰爭（1840～1842）
+
+### 🏷️ 分類資訊
+* **科目**：社會（歷史）
+* **年級版本**：八年級下學期（複習第 4 冊）
+* **單元章節**：晚清變局與不平等條約
+* **核心知識點**：鴉片走私、白銀外流、1840 鴉片戰爭、1842《南京條約》（第一個不平等條約）、割讓香港、五口通商、領事裁判權、片面最惠國待遇、協定關稅
+
+### 📐 鴉片戰爭整理表
+| 項目 | 核心內容 |
+|---|---|
+| **背景** | **英商**走私鴉片到中國販售，讓**白銀**大量外流。 |
+| **衝突** | **1840 年**，中、英正式開戰，史稱**鴉片戰爭**。 |
+| **結果** | **1842 年**，清朝戰敗，中、英簽訂《**南京條約**》（**第一個不平等條約**）。 |
+| **影響** | 清朝**割讓香港**，並開放**五口通商**。 |
+| **附註（不平等條約核心特權）** | **領事裁判權**、**片面最惠國待遇**、**協定關稅** |
+
+<details open>
+<summary>🔍 <b>[鴉片戰爭重點圖解]（點擊可展開/收合，點擊下方圖片可原地放大）</b></summary>
+<input type="checkbox" id="zoom-social-88" class="zoom-toggle">
+<label for="zoom-social-88" class="zoom-label">
+  <img src="images/social/opium_war_summary.jpg" alt="鴉片戰爭" style="width: 100%; max-width: 500px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
+</label>
+</details>
+
+---
+
+## 📌 重點 89：清朝與日本的改革比較（自強運動 vs. 明治維新）
+
+### 🏷️ 分類資訊
+* **科目**：社會（歷史）
+* **年級版本**：八年級下學期（複習第 4 冊）
+* **單元章節**：晚清自強運動與日本明治維新
+* **核心知識點**：英法聯軍、美國叩關、自強運動（西化改革）、明治維新、總理衙門（外交部）、立憲政府
+
+### 📐 清朝與日本的改革比較表
+| 項目 | 清朝 | 日本 |
+|---|---|---|
+| **動機** | 外患：**英法聯軍** | 外患：**美國叩關** |
+| **事件** | **自強運動**（西化改革） | **明治維新** |
+| **組織** | **總理衙門**（外交部） | **立憲政府** |
+| **目標** | **軍事工業、民生經濟、新式教育** | **軍事工業、民生經濟、新式教育** |
+| **結果** | 遭到守舊派人士反對，又過度著重器物層面 | 成為**亞洲第一個現代化國家** |
+
+<details open>
+<summary>🔍 <b>[清朝與日本的改革比較圖解]（點擊可展開/收合，點擊下方圖片可原地放大）</b></summary>
+<input type="checkbox" id="zoom-social-89" class="zoom-toggle">
+<label for="zoom-social-89" class="zoom-label">
+  <img src="images/social/qing_japan_reforms_comparison.jpg" alt="清朝與日本的改革" style="width: 100%; max-width: 500px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
+</label>
+</details>
