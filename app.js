@@ -1005,6 +1005,83 @@ window.filterTimelineEra = function(noteId, eraId) {
   }
 };
 
+// 科目預設顯示名稱與圖示對照（避免部分筆記缺漏 subjectName 時顯示 undefined）
+const SUBJECT_META_MAP = {
+  science: { name: "自然", icon: "fa-flask" },
+  math: { name: "數學", icon: "fa-calculator" },
+  chinese: { name: "國文", icon: "fa-book-open" },
+  social: { name: "社會", icon: "fa-landmark" },
+  english: { name: "英文", icon: "fa-language" }
+};
+
+function getSubjectDisplayName(note) {
+  return note.subjectName || (SUBJECT_META_MAP[note.subject] && SUBJECT_META_MAP[note.subject].name) || "學科";
+}
+
+function getSubjectDisplayIcon(note) {
+  return note.subjectIcon || (SUBJECT_META_MAP[note.subject] && SUBJECT_META_MAP[note.subject].icon) || "fa-tag";
+}
+
+// 解析舊格式 note.content（含 Markdown 標題、條列與表格）並轉為標準互動表格與重點清單
+function renderMarkdownContentFallback(note) {
+  if (!note || !note.content) return "";
+  const lines = note.content.split(/\r?\n/);
+  let html = "";
+  let listItems = [];
+  let tableIdx = 0;
+  let i = 0;
+
+  const flushList = () => {
+    if (listItems.length > 0) {
+      html += `<ul class="concepts-list">${listItems.map(item => `<li>${formatRichText(item)}</li>`).join("")}</ul>`;
+      listItems = [];
+    }
+  };
+
+  while (i < lines.length) {
+    const raw = lines[i];
+    const line = raw.trim();
+
+    if (!line) {
+      flushList();
+      i++;
+      continue;
+    }
+
+    // 偵測 Markdown 表格
+    if (line.startsWith("|") && i + 1 < lines.length && /^\|[\s:|-]+\|?$/.test(lines[i + 1].trim())) {
+      flushList();
+      const splitRow = (r) => r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+      const headers = splitRow(line);
+      i += 2; // 跳過表頭與分隔線
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        rows.push(splitRow(lines[i]));
+        i++;
+      }
+      html += renderComparisonTableHtml({ headers, rows }, `${note.id}-md-${tableIdx++}`);
+      continue;
+    }
+
+    // 標題（### / ##）
+    const headingMatch = line.match(/^#{2,4}\s+(.*)$/);
+    if (headingMatch) {
+      flushList();
+      html += `<div class="section-label" style="margin-top: 14px;"><i class="fa-solid fa-bookmark"></i> <span>${formatRichText(headingMatch[1])}</span></div>`;
+      i++;
+      continue;
+    }
+
+    // 條列或段落
+    const bulletMatch = line.match(/^(?:[-*•]|\d+\.)\s+(.*)$/);
+    listItems.push(bulletMatch ? bulletMatch[1] : line);
+    i++;
+  }
+
+  flushList();
+  return html ? `<div class="section-block">${html}</div>` : "";
+}
+
 // 產生完整比較大表 HTML（百分之百寬度鎖定，零橫向捲軸）
 function renderComparisonTableHtml(tableData, noteId) {
   if (!tableData || !tableData.rows || tableData.rows.length === 0) return "";
@@ -1431,10 +1508,10 @@ function createOpenBookHtml(filtered, pageIdx) {
                 <i class="fa-solid ${currentNote.stage === 'progress' ? 'fa-rocket' : 'fa-compass'}"></i> ${currentNote.stageName || (currentNote.stage === 'progress' ? '進度手帳' : '複習手帳')} · ${currentNote.volume || ''}
               </span>
               <span class="subject-badge badge-${currentNote.subject}">
-                <i class="fa-solid ${currentNote.subjectIcon || 'fa-tag'}"></i> ${currentNote.subjectName}
+                <i class="fa-solid ${getSubjectDisplayIcon(currentNote)}"></i> ${getSubjectDisplayName(currentNote)}
               </span>
-              <span class="unit-tag"><i class="fa-solid fa-seedling"></i> ${currentNote.unit}</span>
-              <span class="concept-tag"><i class="fa-solid fa-feather-pointed"></i> ${currentNote.gradeVersion}</span>
+              <span class="unit-tag"><i class="fa-solid fa-seedling"></i> ${currentNote.unit || ''}</span>
+              <span class="concept-tag"><i class="fa-solid fa-feather-pointed"></i> ${currentNote.gradeVersion || currentNote.grade || ''}</span>
               ${currentNote.isPortalNote ? `
                 <span class="portal-badge-tag"><i class="fa-solid fa-door-open"></i> 錯題傳送門 · ${currentNote.createdTime || ''}</span>
                 <button type="button" class="portal-delete-btn" onclick="deletePortalNote('${currentNote.id}')" title="刪除此則自訂筆記"><i class="fa-solid fa-trash-can"></i> 刪除</button>
@@ -1479,6 +1556,9 @@ function createOpenBookHtml(filtered, pageIdx) {
 
           <!-- 關鍵速查比較大表 -->
           ${tableHtml}
+
+          <!-- 相容 Markdown content 欄位渲染 -->
+          ${!tableHtml && (!currentNote.coreConcepts || currentNote.coreConcepts.length === 0) ? renderMarkdownContentFallback(currentNote) : ''}
 
           <!-- 黃金記憶口訣 -->
           ${currentNote.mnemonic ? `
@@ -1592,10 +1672,10 @@ function createNoteCardHtml(note) {
             <i class="fa-solid ${note.stage === 'progress' ? 'fa-rocket' : 'fa-compass'}"></i> ${note.stageName || (note.stage === 'progress' ? '進度手帳' : '複習手帳')} · ${note.volume || ''}
           </span>
           <span class="subject-badge badge-${note.subject}">
-            <i class="fa-solid ${note.subjectIcon || 'fa-tag'}"></i> ${note.subjectName}
+            <i class="fa-solid ${getSubjectDisplayIcon(note)}"></i> ${getSubjectDisplayName(note)}
           </span>
-          <span class="unit-tag">${note.unit}</span>
-          <span class="concept-tag">${note.gradeVersion}</span>
+          <span class="unit-tag">${note.unit || ''}</span>
+          <span class="concept-tag">${note.gradeVersion || note.grade || ''}</span>
           ${note.isPortalNote ? `
             <span class="portal-badge-tag"><i class="fa-solid fa-door-open"></i> 錯題傳送門 · ${note.createdTime || ''}</span>
             <button type="button" class="portal-delete-btn" onclick="deletePortalNote('${note.id}')" title="刪除此則自訂筆記"><i class="fa-solid fa-trash-can"></i> 刪除</button>
@@ -1620,6 +1700,8 @@ function createNoteCardHtml(note) {
       ${note.timeline ? renderTimelineHtml(note.timeline, note.id) : ''}
 
       ${tableHtml}
+
+      ${!tableHtml && (!note.coreConcepts || note.coreConcepts.length === 0) ? renderMarkdownContentFallback(note) : ''}
 
       ${note.mnemonic ? `
         <div class="mnemonic-box">

@@ -4174,6 +4174,14 @@
 | **清朝政府反應** | 不願意接受落後於西方的事實 ➔ **並未進行改革** |
 | **西方文化傳入** | 西方的宗教與商業文化陸續傳入 ➔ **興辦學校＋醫院＋教堂**（**發行報紙**） |
 
+<details open>
+<summary>🔍 <b>[晚清西方力量入侵東亞時間軸圖解]（點擊可展開/收合，點擊下方圖片可原地放大）</b></summary>
+<input type="checkbox" id="zoom-social-85" class="zoom-toggle">
+<label for="zoom-social-85" class="zoom-label">
+  <img src="images/social/late_qing_western_invasion.jpg" alt="晚清西方力量入侵東亞" style="width: 100%; max-width: 500px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
+</label>
+</details>
+
 ---
 
 ## 📌 重點 86：清朝的改革與挫敗（1861～1898）
@@ -4192,6 +4200,14 @@
 | **1895 甲午戰爭** | 戰敗 ➔ **天朝落幕** |
 | **瓜分風潮** | **列強進駐**、**租借港灣**、劃分**勢力範圍**（開始走向滅亡） |
 | **1898 戊戌變法** | **第一次制度改革** ➔ **政變** ➔ **義和團內亂**（開始走向滅亡） |
+
+<details open>
+<summary>🔍 <b>[清朝的改革與挫敗時間軸圖解]（點擊可展開/收合，點擊下方圖片可原地放大）</b></summary>
+<input type="checkbox" id="zoom-social-86" class="zoom-toggle">
+<label for="zoom-social-86" class="zoom-label">
+  <img src="images/social/late_qing_reforms_failures.jpg" alt="清朝的改革與挫敗" style="width: 100%; max-width: 500px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
+</label>
+</details>
 
 ---
 
@@ -4215,26 +4231,10 @@
 | **1911 保路運動** | 民間投資的鐵路 ➔ 民眾暴動 ➔ **武昌起義** |
 | **革命組織脈絡** | 馬關條約 ➔ **興中會**（第一個革命組織，發動兩次革命）➔ **同盟會**（革命風潮興起）➔ **武昌起義** |
 
----
-
-## 📌 重點 88：英法聯軍後的改革運動（自強運動設施分布圖）
-
-### 🏷️ 分類資訊
-* **科目**：社會（歷史）
-* **年級版本**：八年級下學期（複習第 4 冊）
-* **單元章節**：中國近代化與英法聯軍後的改革運動
-* **核心知識點**：同文館、北洋艦隊、機器製造局、造船廠、英法聯軍後的改革運動（自強運動）
-
-### 📐 圖中重要設施與主題整理表
-| 項目 | 核心內容 |
-|---|---|
-| **展區主題** | **英法聯軍後的改革運動**（中國近代化） |
-| **圖中關鍵設施** | • **同文館**（北京一帶）<br>• **北洋艦隊**（渤海灣／山東一帶）<br>• **機器製造局**（上海一帶）<br>• **造船廠**（福州一帶） |
-
 <details open>
-<summary>🔍 <b>[中國近代化：英法聯軍後的改革運動分布圖]（點擊可展開/收合，點擊下方圖片可原地放大）</b></summary>
-<input type="checkbox" id="zoom-social-88" class="zoom-toggle">
-<label for="zoom-social-88" class="zoom-label">
-  <img src="images/social/self_strengthening_movement_map.png" alt="英法聯軍後的改革運動分布圖" style="width: 100%; max-width: 500px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
+<summary>🔍 <b>[清朝的立憲與革命時間軸圖解]（點擊可展開/收合，點擊下方圖片可原地放大）</b></summary>
+<input type="checkbox" id="zoom-social-87" class="zoom-toggle">
+<label for="zoom-social-87" class="zoom-label">
+  <img src="images/social/late_qing_constitutional_revolution.jpg" alt="清朝的立憲與革命" style="width: 100%; max-width: 500px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
 </label>
 </details>
