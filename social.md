@@ -4292,3 +4292,53 @@
   <img src="images/social/qing_japan_reforms_comparison.jpg" alt="清朝與日本的改革" style="width: 100%; max-width: 500px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
 </label>
 </details>
+
+---
+
+## 📌 重點 90：清朝的政治改革（戊戌變法、庚子後新政、立憲運動）
+
+### 🏷️ 分類資訊
+* **科目**：社會（歷史）
+* **年級版本**：八年級下學期（複習第 4 冊）
+* **單元章節**：晚清政治制度改革
+* **核心知識點**：戊戌變法（甲午戰爭失敗 ➔ 戊戌政變）、庚子後新政（八國聯軍 ➔ 廢除科舉）、立憲運動（日俄戰爭 ➔ 預備立憲）、政治制度改革
+
+### 📐 清朝的政治改革比較表
+| 改革事件 | 背景 | 目標 | 結果 |
+|---|---|---|---|
+| **戊戌變法** | 甲午戰爭**失敗** | **政治制度改革** | **戊戌政變** |
+| **庚子後新政** | **八國聯軍** | **政治制度改革** | **廢除科舉** |
+| **立憲運動** | **日俄戰爭** | **政治制度改革** | **預備立憲** |
+
+<details open>
+<summary>🔍 <b>[清朝的政治改革圖解]（點擊可展開/收合，點擊下方圖片可原地放大）</b></summary>
+<input type="checkbox" id="zoom-social-90" class="zoom-toggle">
+<label for="zoom-social-90" class="zoom-label">
+  <img src="images/social/qing_political_reforms.jpg" alt="清朝的政治改革" style="width: 100%; max-width: 500px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
+</label>
+</details>
+
+---
+
+## 📌 重點 91：清朝滅亡的連鎖反應
+
+### 🏷️ 分類資訊
+* **科目**：社會（歷史）
+* **年級版本**：八年級下學期（複習第 4 冊）
+* **單元章節**：立憲派轉向與辛亥革命
+* **核心知識點**：宣布預備立憲（九年）、成立皇族內閣（大失人心）、立憲派轉向革命（意料之外的成功）
+
+### 📐 清朝滅亡的連鎖反應流程表
+| 階段 | 關鍵事件 | 發展與結果 |
+|---|---|---|
+| **1** | **宣布預備立憲** | **九年** |
+| **2** | **成立皇族內閣** | **大失人心…** |
+| **3** | **立憲派轉向革命** | **意料之外的成功** |
+
+<details open>
+<summary>🔍 <b>[清朝滅亡的連鎖反應圖解]（點擊可展開/收合，點擊下方圖片可原地放大）</b></summary>
+<input type="checkbox" id="zoom-social-91" class="zoom-toggle">
+<label for="zoom-social-91" class="zoom-label">
+  <img src="images/social/qing_fall_chain_reaction.jpg" alt="清朝滅亡的連鎖反應" style="width: 100%; max-width: 500px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
+</label>
+</details>

@@ -6920,6 +6920,52 @@ $$\\frac{F_A}{A_A} = \\frac{F_B}{A_B}$$（$P = \\frac{F_\\perp}{A}$，$F_\\perp$
       ]
     }
   },
+  {
+    id: 'social-90',
+    subject: 'social',
+    subjectName: '社會',
+    subjectIcon: 'fa-landmark',
+    stage: 'review',
+    stageName: '複習手帳',
+    volume: '第 4 冊',
+    gradeVersion: '八年級下學期（複習第 4 冊）',
+    unit: '晚清政治制度改革',
+    title: '清朝的政治改革（戊戌變法、庚子後新政、立憲運動）',
+    concept: '戊戌變法（甲午戰爭失敗 ➔ 戊戌政變）、庚子後新政（八國聯軍 ➔ 廢除科舉）、立憲運動（日俄戰爭 ➔ 預備立憲）、政治制度改革',
+    image: 'images/social/qing_political_reforms.jpg',
+    imageCaption: '清朝的政治改革（戊戌變法、庚子後新政、立憲運動）對照圖解',
+    table: {
+      headers: ['改革事件', '背景', '目標', '結果'],
+      rows: [
+        ['**戊戌變法**', '甲午戰爭**失敗**', '**政治制度改革**', '**戊戌政變**'],
+        ['**庚子後新政**', '**八國聯軍**', '**政治制度改革**', '**廢除科舉**'],
+        ['**立憲運動**', '**日俄戰爭**', '**政治制度改革**', '**預備立憲**']
+      ]
+    }
+  },
+  {
+    id: 'social-91',
+    subject: 'social',
+    subjectName: '社會',
+    subjectIcon: 'fa-landmark',
+    stage: 'review',
+    stageName: '複習手帳',
+    volume: '第 4 冊',
+    gradeVersion: '八年級下學期（複習第 4 冊）',
+    unit: '立憲派轉向與辛亥革命',
+    title: '清朝滅亡的連鎖反應',
+    concept: '宣布預備立憲（九年）、成立皇族內閣（大失人心）、立憲派轉向革命（意料之外的成功）',
+    image: 'images/social/qing_fall_chain_reaction.jpg',
+    imageCaption: '清朝滅亡的連鎖反應流程圖解',
+    table: {
+      headers: ['階段', '關鍵事件', '發展與結果'],
+      rows: [
+        ['**1**', '**宣布預備立憲**', '**九年**'],
+        ['**2**', '**成立皇族內閣**', '**大失人心…**'],
+        ['**3**', '**立憲派轉向革命**', '**意料之外的成功**']
+      ]
+    }
+  },
   // 🔤 英文科 (English) - 進度手帳 (第 5 冊)
   // ==========================================
   {
