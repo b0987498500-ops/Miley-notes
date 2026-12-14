@@ -58,6 +58,182 @@ function getCustomNotes() {
   }
 }
 
+// ========================================================
+// ⭐ 考前重點頁面標記系統 (Page Bookmarking)
+// ========================================================
+const MARKED_PAGES_KEY = "maimai_marked_pages_v1";
+const SENT_QUIZZES_KEY = "maimai_sent_quizzes_v1";
+const PENDING_MISTAKES_KEY = "miley_notes_pending_mistakes_v1";
+const WRONG_BOOK_URL = "https://b0987498500-ops.github.io/Miley-wrong-book/";
+
+function getMarkedPages() {
+  try {
+    const raw = localStorage.getItem(MARKED_PAGES_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function isPageMarked(noteId) {
+  if (!noteId) return false;
+  return getMarkedPages().includes(noteId);
+}
+
+window.togglePageMark = function(noteId) {
+  if (!noteId) return;
+  const list = getMarkedPages();
+  const idx = list.indexOf(noteId);
+  let marked = false;
+  if (idx === -1) {
+    list.push(noteId);
+    marked = true;
+  } else {
+    list.splice(idx, 1);
+    marked = false;
+  }
+  try {
+    localStorage.setItem(MARKED_PAGES_KEY, JSON.stringify(list));
+  } catch (e) {
+    console.warn("儲存標記失敗:", e);
+  }
+
+  // 即時更新頂部「標記這頁」按鈕與上方頁數列符號，避免整頁重繪造成滾動跳動
+  const markBtn = document.querySelector(`.mark-page-btn[data-note-id="${noteId}"]`);
+  if (markBtn) {
+    markBtn.classList.toggle("is-marked", marked);
+    markBtn.setAttribute("aria-pressed", marked ? "true" : "false");
+    markBtn.innerHTML = marked
+      ? `<i class="fa-solid fa-star"></i> 已標記重點`
+      : `<i class="fa-regular fa-star"></i> 標記這頁`;
+    markBtn.title = marked ? "點擊取消標記" : "標記這頁，考前再回來複習";
+  }
+
+  const tabItem = document.querySelector(`.book-tab-item[data-note-id="${noteId}"]`);
+  if (tabItem) {
+    tabItem.classList.toggle("is-marked", marked);
+    const starEl = tabItem.querySelector(".tab-mark-star");
+    if (marked && !starEl) {
+      const pageNumEl = tabItem.querySelector(".tab-page-num");
+      if (pageNumEl) {
+        pageNumEl.insertAdjacentHTML("beforeend", `<span class="tab-mark-star" title="已標記考前重點">⭐</span>`);
+      }
+    } else if (!marked && starEl) {
+      starEl.remove();
+    }
+  }
+};
+
+// ========================================================
+// 🎯 錯題傳送至「麥麥錯題網站」系統
+// ========================================================
+function getSentQuizzes() {
+  try {
+    const raw = localStorage.getItem(SENT_QUIZZES_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function isQuizSentToWrongBook(noteId, qIdx) {
+  return getSentQuizzes().includes(`${noteId}__q${qIdx}`);
+}
+
+function mapSubjectToWrongBook(subject) {
+  const map = {
+    math: "數學",
+    science: "自然/理化",
+    chinese: "國文",
+    social: "社會",
+    english: "英文"
+  };
+  return map[subject] || "社會";
+}
+
+function buildWrongBookPayload(note, q, qIdx) {
+  const optionsText = (q.options || [])
+    .map(opt => `○ (${opt.prefix}) ${opt.text}`)
+    .join("\n");
+  const correctOpt = (q.options || []).find(opt => opt.correct);
+  const solutionText = (q.options || [])
+    .filter(opt => opt.explanation)
+    .map(opt => `(${opt.prefix}) ${opt.explanation}`)
+    .join("\n");
+
+  return {
+    sourceNoteQuizId: `${note.id}__q${qIdx}`,
+    subject: mapSubjectToWrongBook(note.subject),
+    examPeriod: note.volume || "筆記測驗",
+    errorReason: "觀念不懂",
+    concept: note.unit || note.title || "重點測驗",
+    stem: `${q.question}${optionsText ? "\n\n" + optionsText : ""}`,
+    answer: correctOpt ? correctOpt.prefix : "",
+    solution: solutionText || (correctOpt ? correctOpt.explanation : ""),
+    mistakeNote: `📘 來自【麥麥筆記】${note.title}`
+  };
+}
+
+function getWrongBookImportUrl(payload) {
+  try {
+    const json = JSON.stringify(payload);
+    return `${WRONG_BOOK_URL}?importNoteQuiz=${encodeURIComponent(json)}`;
+  } catch (e) {
+    return WRONG_BOOK_URL;
+  }
+}
+
+window.sendQuizToWrongBook = function(noteId, qIdx) {
+  const allNotes = getAllNotes();
+  const note = allNotes.find(n => n.id === noteId);
+  if (!note || !note.quiz || !note.quiz[qIdx]) return;
+  const q = note.quiz[qIdx];
+
+  const payload = buildWrongBookPayload(note, q, qIdx);
+  const quizKey = payload.sourceNoteQuizId;
+
+  // 1. 寫入同源 pending 佇列，讓錯題網站一打開就自動收錄
+  try {
+    const rawPending = localStorage.getItem(PENDING_MISTAKES_KEY);
+    const pendingList = rawPending ? JSON.parse(rawPending) : [];
+    const safeList = Array.isArray(pendingList) ? pendingList : [];
+    if (!safeList.some(item => item && item.sourceNoteQuizId === quizKey)) {
+      safeList.push(payload);
+      localStorage.setItem(PENDING_MISTAKES_KEY, JSON.stringify(safeList));
+    }
+  } catch (e) {
+    console.warn("寫入待傳送錯題失敗:", e);
+  }
+
+  // 2. 記錄已傳送狀態
+  try {
+    const sent = getSentQuizzes();
+    if (!sent.includes(quizKey)) {
+      sent.push(quizKey);
+      localStorage.setItem(SENT_QUIZZES_KEY, JSON.stringify(sent));
+    }
+  } catch (e) {}
+
+  // 3. 更新按鈕狀態並提供直接前往錯題網站複習的連結
+  const actionsEl = document.getElementById(`wrong-actions-${noteId}-${qIdx}`);
+  if (actionsEl) {
+    const importUrl = getWrongBookImportUrl(payload);
+    actionsEl.innerHTML = `
+      <button type="button" class="retry-quiz-btn" onclick="retryQuiz('${noteId}', ${qIdx})">
+        <i class="fa-solid fa-rotate-left"></i> 重新作答
+      </button>
+      <span class="send-to-wrongbook-btn is-sent">
+        <i class="fa-solid fa-circle-check"></i> 已傳送到錯題本
+      </span>
+      <a href="${importUrl}" target="_blank" rel="noopener noreferrer" class="go-wrongbook-link">
+        <i class="fa-solid fa-rocket"></i> 前往錯題網站複習 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
+    `;
+  }
+};
+
 const DELETED_NOTES_STORAGE_KEY = "maimai_deleted_note_ids";
 
 /**
@@ -1318,15 +1494,20 @@ function createOpenBookHtml(filtered, pageIdx) {
   const animClass = flipDirection === "next" ? "page-flip-next-enter" : "page-flip-prev-enter";
 
   // 1. 書頂快捷頁數標籤條 (Book Tabs Ribbon) - 依使用者指示往內縮，純淨簡短標籤「第 1 頁」「第 2 頁」...
+  const currentMarked = isPageMarked(currentNote.id);
   const tabsBarHtml = `
     <div class="book-tabs-bar" role="tablist" aria-label="章節頁數快捷導覽">
-      ${filtered.map((note, idx) => `
-        <button class="book-tab-item ${idx === pageIdx ? 'active' : ''}" 
+      ${filtered.map((note, idx) => {
+        const marked = isPageMarked(note.id);
+        return `
+        <button class="book-tab-item ${idx === pageIdx ? 'active' : ''} ${marked ? 'is-marked' : ''}" 
+          data-note-id="${note.id}"
           onclick="goToPage(${idx})" 
-          title="${note.title}">
-          <span class="tab-page-num"><i class="fa-solid fa-bookmark"></i> 第 ${idx + 1} 頁</span>
+          title="${note.title}${marked ? '（⭐ 已標記考前重點）' : ''}">
+          <span class="tab-page-num"><i class="fa-solid fa-bookmark"></i> 第 ${idx + 1} 頁${marked ? '<span class="tab-mark-star" title="已標記考前重點">⭐</span>' : ''}</span>
         </button>
-      `).join('')}
+      `;
+      }).join('')}
     </div>
   `;
 
@@ -1520,6 +1701,13 @@ function createOpenBookHtml(filtered, pageIdx) {
 
             <!-- 頂部即時翻頁控制區塊 (免滾動至底部即可翻頁) -->
             <div class="book-top-flip-bar">
+              <button type="button" class="book-top-btn mark-page-btn ${currentMarked ? 'is-marked' : ''}" 
+                data-note-id="${currentNote.id}"
+                aria-pressed="${currentMarked ? 'true' : 'false'}"
+                onclick="togglePageMark('${currentNote.id}')" 
+                title="${currentMarked ? '點擊取消標記' : '標記這頁，考前再回來複習'}">
+                <i class="${currentMarked ? 'fa-solid' : 'fa-regular'} fa-star"></i> ${currentMarked ? '已標記重點' : '標記這頁'}
+              </button>
               <button class="book-top-btn" onclick="prevPage()" ${pageIdx === 0 ? 'disabled' : ''} title="上一頁">
                 <i class="fa-solid fa-chevron-left"></i> 上一頁
               </button>
@@ -1770,10 +1958,26 @@ function attachQuizListeners(container, dataList) {
       } else {
         btn.classList.add("is-wrong");
         feedbackBox.className = "quiz-feedback-box show-wrong";
+        const alreadySent = isQuizSentToWrongBook(noteId, qIdx);
+        const importUrl = alreadySent ? getWrongBookImportUrl(buildWrongBookPayload(note, q, qIdx)) : "";
         feedbackBox.innerHTML = `
           <div style="font-weight: 800; font-size: 1.25rem; margin-bottom: 8px;"><i class="fa-solid fa-circle-xmark"></i> ❌ 答案不太對喔！再想想看～</div>
           <div>${selectedOpt.explanation}</div>
-          <button class="retry-quiz-btn" onclick="retryQuiz('${noteId}', ${qIdx})"><i class="fa-solid fa-rotate-left"></i> 重新作答</button>
+          <div class="quiz-wrong-actions" id="wrong-actions-${noteId}-${qIdx}">
+            <button type="button" class="retry-quiz-btn" onclick="retryQuiz('${noteId}', ${qIdx})"><i class="fa-solid fa-rotate-left"></i> 重新作答</button>
+            ${alreadySent ? `
+              <span class="send-to-wrongbook-btn is-sent">
+                <i class="fa-solid fa-circle-check"></i> 已傳送到錯題本
+              </span>
+              <a href="${importUrl}" target="_blank" rel="noopener noreferrer" class="go-wrongbook-link">
+                <i class="fa-solid fa-rocket"></i> 前往錯題網站複習 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            ` : `
+              <button type="button" class="send-to-wrongbook-btn" onclick="sendQuizToWrongBook('${noteId}', ${qIdx})">
+                <i class="fa-solid fa-paper-plane"></i> 🎯 傳送到錯題本複習
+              </button>
+            `}
+          </div>
         `;
       }
     });
