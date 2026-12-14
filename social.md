@@ -4433,3 +4433,30 @@
   <img src="images/social/yuan_shikai_monarchy_timeline.jpg" alt="民國初年的袁世凱稱帝" style="width: 100%; max-width: 500px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
 </label>
 </details>
+
+---
+
+## 📌 重點 96：民國初年的軍閥混戰（1917～1925）
+
+### 🏷️ 分類資訊
+* **科目**：社會（歷史）
+* **年級版本**：八年級下學期（複習第 4 冊）
+* **單元章節**：民初軍閥混戰、五四運動與國民政府成立
+* **核心知識點**：溥儀復辟（張勳・段祺瑞）、護法戰爭、巴黎和會與五四運動、中共誕生（上海）、聯俄容共（建軍）、孫中山病逝與國民政府成立
+
+### 📐 民國初年的軍閥混戰時間軸整理表
+| 年代 / 事件 | 核心內容與影響 |
+|---|---|
+| **1917 溥儀復辟** | • **張勳**（保皇派）擁立溥儀復辟 ➔ **復辟失敗**（軍閥**段祺瑞**）<br>• 意義：從「恢復帝制」➔「**共和穩固**」（民主共和思想深入人心） |
+| **護法戰爭**（第三次內戰） | • 原因：軍閥拒絕恢復臨時約法；**北洋軍閥（們）以武力來執政**<br>• **南方革命軍政府**：號召北伐、維護約法 |
+| **1919 巴黎和會**（一次大戰結束以後） | 允許日本取得山東 ➔ 引發**五四運動**：<br>1. 反對日本侵占山東<br>2. 抗議軍閥與日本合作 |
+| **中共誕生與聯俄容共** | • **中共誕生**（in 上海）<br>• **聯俄容共**（建軍） |
+| **1925 國民政府成立** | **孫中山病逝**、**國民政府成立** |
+
+<details open>
+<summary>🔍 <b>[民國初年的軍閥混戰時間軸圖解]（點擊可展開/收合，點擊下方圖片可原地放大）</b></summary>
+<input type="checkbox" id="zoom-social-96" class="zoom-toggle">
+<label for="zoom-social-96" class="zoom-label">
+  <img src="images/social/warlord_era_timeline.jpg" alt="民國初年的軍閥混戰" style="width: 100%; max-width: 500px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
+</label>
+</details>
