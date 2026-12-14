@@ -226,6 +226,40 @@ const NOTES_DATA = [
       }
     ]
   },
+  {
+    id: "math-6",
+    stage: "review",
+    volume: "第 4 冊",
+    stageName: "複習筆記本",
+    subject: "math",
+    subjectName: "數學",
+    subjectIcon: "fa-square-root-variable",
+    gradeVersion: "八年級下學期（複習第 4 冊）",
+    unit: "平行四邊形與梯形",
+    title: "梯形的對角線中點連線性質與證明",
+    concept: "梯形的對角線中點連線平行上底、下底，且連線長 = (上底下底相減) / 2；透過連 AE 交 BC 於 G 證 △AED ≅ △GEB (ASA)，再由 △AGC 中點連線得 EF = 1/2 (BC - AD)",
+    coreConcepts: [
+      "**梯形的對角線中點連線性質**：<br>① 梯形的對角線中點連線會**平行上底、下底**。<br>② 對角線中點連線長 $= \\frac{\\text{上底下底相減}}{2}$。",
+      "**試證條件**：已知 $\\overline{AD} \\parallel \\overline{BC}$，$E$、$F$ 分別是 $\\overline{BD}$、$\\overline{AC}$ 的中點，求證 $\\overline{EF} = \\frac{1}{2}(\\overline{BC} - \\overline{AD})$。"
+    ],
+    table: {
+      headers: ["步驟", "幾何操作 / 推論依據", "關鍵結論 (點擊翻牌)"],
+      rows: [
+        [
+          "<b>① 構造全等三角形</b>",
+          "連 $\\overline{AE}$ 交 $\\overline{BC}$ 於 $G$，$\\triangle AED \\cong \\triangle GEB$（$ASA$）",
+          "★ 故 $\\overline{AD} = \\overline{GB}$"
+        ],
+        [
+          "<b>② 三角形中點連線</b>",
+          "$\\triangle AGC$ 中，$\\overline{EF}$ 為中點連線",
+          "★ $\\overline{EF} \\parallel \\overline{GC}$ 且 $\\overline{EF} = \\frac{1}{2}(\\overline{GC}) = \\frac{1}{2}(\\overline{BC} - \\overline{AD})$"
+        ]
+      ]
+    },
+    image: "images/math/trapezoid_diagonal_midpoint.jpg",
+    imageCaption: "梯形的對角線中點連線性質與幾何證明圖解"
+  },
 
   // ==========================================
 
@@ -7377,6 +7411,7 @@ $$\\frac{F_A}{A_A} = \\frac{F_B}{A_B}$$（$P = \\frac{F_\\perp}{A}$，$F_\\perp$
         [
           '<b>思想的解放</b>',
           '<b>德先生（Democracy）</b><br><b>賽先生（Science）</b><br>挑戰<b>儒家思想</b>',
+... [truncated for diff preview]
           '• <b>德先生</b>：Democracy，★ <b>民主</b>（18 世紀歐洲啟蒙思想的成果）。<br>• <b>賽先生</b>：Science，★ <b>科學</b>（17 世紀歐洲科學革命的成果）。<br>• <b>發展</b>：★ <b>儒家思想</b>的權威地位受到挑戰（漢朝獨尊儒術 ➔ 民初新文化運動）；學術思想呈現<b>百家爭鳴</b>的局面。'
         ],
         [

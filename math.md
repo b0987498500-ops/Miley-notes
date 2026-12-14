@@ -252,5 +252,38 @@
   * (C) $b^2 - 4ac < 0$，無解
   * (D) $b^2 - 4ac = 72$，有兩相異根
 
+---
+
+## 📌 重點 6：梯形的對角線中點連線性質與證明
+
+### 🏷️ 分類資訊
+* **筆記本分類**：複習手帳（第 1～4 冊）
+* **冊數進度**：第 4 冊（八年級下學期）
+* **科目**：數學
+* **單元章節**：平行四邊形與梯形
+* **核心知識點**：梯形的對角線中點連線平行上底、下底；對角線中點連線長 $= \frac{\text{上底下底相減}}{2}$；$ASA$ 全等與三角形中點連線性質證明
+
+### 💡 核心觀念精華
+* **梯形的對角線中點連線性質**：
+  1. 梯形的對角線中點連線會**平行上底、下底**。
+  2. 對角線中點連線長 $= \frac{\text{上底下底相減}}{2}$。
+
+### 📐 試證與證明步驟比較表
+* **已知**：$\overline{AD} \parallel \overline{BC}$，$E$、$F$ 分別是 $\overline{BD}$、$\overline{AC}$ 的中點。
+* **求證**：$\overline{EF} = \frac{1}{2}(\overline{BC} - \overline{AD})$
+
+| 步驟 | 幾何操作 / 推論依據 | 關鍵結論 |
+|---|---|---|
+| **① 構造全等三角形** | 連 $\overline{AE}$ 交 $\overline{BC}$ 於 $G$，$\triangle AED \cong \triangle GEB$（$ASA$） | 故 $\overline{AD} = \overline{GB}$ |
+| **② 三角形中點連線** | $\triangle AGC$ 中，$\overline{EF}$ 為中點連線 | $\overline{EF} \parallel \overline{GC}$ 且 $\overline{EF} = \frac{1}{2}(\overline{GC}) = \frac{1}{2}(\overline{BC} - \overline{AD})$ |
+
+<details open>
+<summary>🔍 <b>[梯形對角線中點連線幾何證明圖解]（點擊可展開/收合，點擊下方圖片可原地放大）</b></summary>
+<input type="checkbox" id="zoom-math-6" class="zoom-toggle">
+<label for="zoom-math-6" class="zoom-label">
+  <img src="images/math/trapezoid_diagonal_midpoint.jpg" alt="梯形的對角線中點連線性質與證明圖解" style="width: 100%; max-width: 560px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
+</label>
+</details>
+
 
 
