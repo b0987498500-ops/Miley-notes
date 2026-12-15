@@ -1856,6 +1856,13 @@ function createNoteCardHtml(note) {
     <article class="note-card" id="${note.id}">
       <div class="card-top-header">
         <div class="tags-group">
+          <button type="button" class="book-top-btn mark-page-btn ${isPageMarked(note.id) ? 'is-marked' : ''}" 
+            data-note-id="${note.id}"
+            aria-pressed="${isPageMarked(note.id) ? 'true' : 'false'}"
+            onclick="togglePageMark('${note.id}')" 
+            title="${isPageMarked(note.id) ? '點擊取消標記' : '標記這頁，考前再回來複習'}">
+            <i class="${isPageMarked(note.id) ? 'fa-solid' : 'fa-regular'} fa-star"></i> ${isPageMarked(note.id) ? '已標記重點' : '標記這頁'}
+          </button>
           <span class="stage-badge badge-${note.stage || 'review'}">
             <i class="fa-solid ${note.stage === 'progress' ? 'fa-rocket' : 'fa-compass'}"></i> ${note.stageName || (note.stage === 'progress' ? '進度手帳' : '複習手帳')} · ${note.volume || ''}
           </span>

@@ -7411,7 +7411,6 @@ $$\\frac{F_A}{A_A} = \\frac{F_B}{A_B}$$（$P = \\frac{F_\\perp}{A}$，$F_\\perp$
         [
           '<b>思想的解放</b>',
           '<b>德先生（Democracy）</b><br><b>賽先生（Science）</b><br>挑戰<b>儒家思想</b>',
-... [truncated for diff preview]
           '• <b>德先生</b>：Democracy，★ <b>民主</b>（18 世紀歐洲啟蒙思想的成果）。<br>• <b>賽先生</b>：Science，★ <b>科學</b>（17 世紀歐洲科學革命的成果）。<br>• <b>發展</b>：★ <b>儒家思想</b>的權威地位受到挑戰（漢朝獨尊儒術 ➔ 民初新文化運動）；學術思想呈現<b>百家爭鳴</b>的局面。'
         ],
         [
