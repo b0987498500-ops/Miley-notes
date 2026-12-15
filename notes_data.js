@@ -7938,6 +7938,46 @@ $$\\frac{F_A}{A_A} = \\frac{F_B}{A_B}$$（$P = \\frac{F_\\perp}{A}$，$F_\\perp$
     },
     image: "",
     imageCaption: ""
+  },
+  {
+    id: "english-7",
+    stage: "review",
+    volume: "第 4 冊",
+    stageName: "複習筆記本",
+    subject: "english",
+    subjectName: "英文",
+    subjectIcon: "fa-language",
+    gradeVersion: "八年級下（南一／翰林／康軒版）",
+    unit: "感官動詞與連綴動詞核心文法",
+    title: "感官動詞 vs. 連綴動詞比較大表",
+    concept: "感官動詞（see, watch, look at, hear, listen to, feel, notice ＋ 受詞 ＋ 原形動詞 (V) / V-ing）vs. 連綴動詞（look, sound, smell, taste, feel, become, get ＋ 形容詞 (Adj.) 或 like ＋ 名詞）",
+    table: {
+      headers: ["比較項目", "感官動詞（看、聽、感覺到） (點擊翻牌)", "連綴動詞（看起來、聽起來、感覺起來） (點擊翻牌)"],
+      rows: [
+        [
+          "<b>常見單字</b>",
+          "<code>see</code>, <code>watch</code>, <code>look at</code>, <code>hear</code>, <code>listen to</code>, <code>feel</code>, <code>notice</code>",
+          "<code>look</code>, <code>sound</code>, <code>smell</code>, <code>taste</code>, <code>feel</code>, <code>become</code>, <code>get</code>"
+        ],
+        [
+          "<b>動作發出者</b>",
+          "「人/動物」主動去感官察覺某件事",
+          "「人或事物」本身呈現出某種狀態"
+        ],
+        [
+          "<b>後面結構</b>",
+          "★ <b>＋ 受詞 ＋ 原形動詞 (V) / V-ing</b>",
+          "★ <b>＋ 形容詞 (Adj.)</b>（或 <i>like</i> ＋ 名詞）"
+        ],
+        [
+          "<b>經典例句</b>",
+          "I <b>saw</b> <i>him</i> <b>run</b>.（我看到他跑步。）",
+          "He <b>looks happy</b>.（他看起來很開心。）"
+        ]
+      ]
+    },
+    image: "",
+    imageCaption: ""
   }
 ];
 
