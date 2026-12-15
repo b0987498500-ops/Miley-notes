@@ -7916,6 +7916,28 @@ $$\\frac{F_A}{A_A} = \\frac{F_B}{A_B}$$（$P = \\frac{F_\\perp}{A}$，$F_\\perp$
         ]
       }
     ]
+  },
+  {
+    id: "english-6",
+    stage: "review",
+    volume: "第 4 冊",
+    stageName: "複習筆記本",
+    subject: "english",
+    subjectName: "英文",
+    subjectIcon: "fa-language",
+    gradeVersion: "八年級下（南一／翰林／康軒版）",
+    unit: "易混淆字詞與最高級辨析",
+    title: "易混淆形容詞辨析：the last vs. the latest",
+    concept: "the last ＝ 最後一個（結束了）；the latest ＝ 最新的（還在持續更新）",
+    table: {
+      headers: ["片語", "中文意涵 (點擊翻牌)", "核心狀態 (點擊翻牌)"],
+      rows: [
+        ["<b>the last</b>", "★ <b>最後一個</b>", "★ <b>結束了</b>"],
+        ["<b>the latest</b>", "★ <b>最新的</b>", "★ <b>還在持續更新</b>"]
+      ]
+    },
+    image: "",
+    imageCaption: ""
   }
 ];
 
