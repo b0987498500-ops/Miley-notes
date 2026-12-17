@@ -7814,6 +7814,33 @@ $$\\frac{F_A}{A_A} = \\frac{F_B}{A_B}$$（$P = \\frac{F_\\perp}{A}$，$F_\\perp$
       ]
     }
   },
+  {
+    id: 'social-118',
+    subject: 'social',
+    subjectName: '社會',
+    subjectIcon: 'fa-landmark',
+    stage: 'review',
+    stageName: '複習手帳',
+    volume: '第 4 冊',
+    gradeVersion: '八年級下學期（複習第 4 冊）',
+    unit: '中共政權建立與發展（毛澤東時代 vs. 鄧小平時代）',
+    title: '中共政權大事整理（1949～1989 時間線）',
+    concept: '1949 中共建立政權（北京）、1950～53 韓戰（抗美援朝）、1957～59 大躍進（計劃經濟・大煉鋼鐵・人民公社・飢荒造成大量死亡）、1966～76 文革（階級鬥爭・紅衛兵・四人幫）、1976 文革正式結束（毛病死）、1978～ 改革開放（鄧小平時代・停止階級鬥爭・設立經濟特區・產生貧富差距）、1989 六四天安門',
+    image: '',
+    imageCaption: '',
+    table: {
+      headers: ['年代', '時代', '事件名稱 (點擊翻牌)', '核心內容與結果 (點擊翻牌)'],
+      rows: [
+        ['<b>1949</b>', '毛澤東時代', '★ <b>中共建立政權</b>', '★ <b>北京</b>'],
+        ['<b>1950～53</b>', '毛澤東時代', '★ <b>韓戰</b>', '★ <b>抗美援朝</b>（<b>北</b>：中共 ／ <b>南</b>：美國）'],
+        ['<b>1957～59</b>', '毛澤東時代', '★ <b>大躍進</b>', '★ <b>計劃經濟</b>（<b>大煉鋼鐵</b>、<b>人民公社</b>）；（★ <b>飢荒造成大量死亡</b>）'],
+        ['<b>1966～76</b>', '毛澤東時代', '★ <b>文革</b>', '★ <b>階級鬥爭</b>（<b>紅衛兵</b>、<b>四人幫</b>）'],
+        ['<b>1976</b>', '毛澤東時代', '★ <b>文革正式結束</b>', '★ <b>毛病死</b>'],
+        ['<b>1978～</b>', '<b>鄧小平時代</b>', '★ <b>改革開放</b>', '★ <b>停止階級鬥爭</b>、★ <b>設立經濟特區</b>；（★ <b>產生貧富差距</b>）'],
+        ['<b>1989</b>', '鄧小平時代', '★ <b>六四天安門</b>', '六四天安門']
+      ]
+    }
+  },
   // 🔤 英文科 (English) - 進度手帳 (第 5 冊)
   // ==========================================
   {
@@ -8142,44 +8169,6 @@ $$\\frac{F_A}{A_A} = \\frac{F_B}{A_B}$$（$P = \\frac{F_\\perp}{A}$，$F_\\perp$
           "<b>經典例句</b>",
           "I <b>saw</b> <i>him</i> <b>run</b>.（我看到他跑步。）",
           "He <b>looks happy</b>.（他看起來很開心。）"
-        ]
-      ]
-    },
-    image: "",
-    imageCaption: ""
-  },
-  {
-    id: "english-8",
-    stage: "review",
-    volume: "第 4 冊",
-    stageName: "複習筆記本",
-    subject: "english",
-    subjectName: "英文",
-    subjectIcon: "fa-language",
-    gradeVersion: "八年級下（南一／翰林／康軒版）",
-    unit: "使役動詞與受詞補語句型",
-    title: "常見「動詞 + 受詞 + 受詞補語」句型總整理",
-    concept: "使役動詞 make, have, let（受詞 + 原形動詞 (V)，不加 to）；準使役動詞 help（受詞 + (to) + 原形動詞，to 可加可不加）；一般動詞 want, ask, tell, need, order（受詞 + to + 原形動詞，一定要加 to）",
-    table: {
-      headers: ["句型結構", "常見動詞 (點擊翻牌)", "意思 / 用法重點 (點擊翻牌)", "例子 (點擊翻牌)"],
-      rows: [
-        [
-          "<b>受詞 + 原形動詞 (V)</b>",
-          "★ <code>make</code>, <code>have</code>, <code>let</code>",
-          "使役動詞：叫／讓／使某人做某事（★ <b>不加 <code>to</code></b>）",
-          "Mom <b>had</b> me <b>clean</b> my room."
-        ],
-        [
-          "<b>受詞 + (to) + 原形動詞</b>",
-          "★ <code>help</code>",
-          "準使役動詞：★ <b><code>to</code> 可加可不加</b>",
-          "Can you <b>help</b> me <b>(to) carry</b> this box?"
-        ],
-        [
-          "<b>受詞 + to + 原形動詞</b>",
-          "★ <code>want</code>, <code>ask</code>, <code>tell</code>, <code>need</code>, <code>order</code>",
-          "一般動詞：想要／要求／告訴／需要某人做某事（★ <b>一定要加 <code>to</code></b>）",
-          "My dad <b>told</b> me <b>to study</b> hard."
         ]
       ]
     },
