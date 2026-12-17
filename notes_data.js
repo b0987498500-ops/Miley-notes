@@ -7714,6 +7714,31 @@ $$\\frac{F_A}{A_A} = \\frac{F_B}{A_B}$$（$P = \\frac{F_\\perp}{A}$，$F_\\perp$
       ]
     }
   },
+  {
+    id: 'social-115',
+    subject: 'social',
+    subjectName: '社會',
+    subjectIcon: 'fa-landmark',
+    stage: 'review',
+    stageName: '複習手帳',
+    volume: '第 4 冊',
+    gradeVersion: '八年級下學期（複習第 4 冊）',
+    unit: '法律責任比較（刑事責任 vs. 行政責任）',
+    title: '罰金 vs. 罰鍰（法律性質比較）',
+    concept: '罰金（刑事責任，屬於刑法中的「主刑」）、罰鍰（讀音：ㄏㄨㄢˊ；行政責任，行政法上的處罰）',
+    image: '',
+    imageCaption: '',
+    table: {
+      headers: ['比較項目', '罰金 (點擊翻牌)', '罰鍰（讀音：ㄏㄨㄢˊ） (點擊翻牌)'],
+      rows: [
+        [
+          '<b>法律性質</b>',
+          '★ <b>刑事責任</b>（屬於刑法中的「主刑」）',
+          '★ <b>行政責任</b>（行政法上的處罰）'
+        ]
+      ]
+    }
+  },
   // 🔤 英文科 (English) - 進度手帳 (第 5 冊)
   // ==========================================
   {
