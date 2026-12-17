@@ -8147,6 +8147,44 @@ $$\\frac{F_A}{A_A} = \\frac{F_B}{A_B}$$（$P = \\frac{F_\\perp}{A}$，$F_\\perp$
     },
     image: "",
     imageCaption: ""
+  },
+  {
+    id: "english-8",
+    stage: "review",
+    volume: "第 4 冊",
+    stageName: "複習筆記本",
+    subject: "english",
+    subjectName: "英文",
+    subjectIcon: "fa-language",
+    gradeVersion: "八年級下（南一／翰林／康軒版）",
+    unit: "使役動詞與受詞補語句型",
+    title: "常見「動詞 + 受詞 + 受詞補語」句型總整理",
+    concept: "使役動詞 make, have, let（受詞 + 原形動詞 (V)，不加 to）；準使役動詞 help（受詞 + (to) + 原形動詞，to 可加可不加）；一般動詞 want, ask, tell, need, order（受詞 + to + 原形動詞，一定要加 to）",
+    table: {
+      headers: ["句型結構", "常見動詞 (點擊翻牌)", "意思 / 用法重點 (點擊翻牌)", "例子 (點擊翻牌)"],
+      rows: [
+        [
+          "<b>受詞 + 原形動詞 (V)</b>",
+          "★ <code>make</code>, <code>have</code>, <code>let</code>",
+          "使役動詞：叫／讓／使某人做某事（★ <b>不加 <code>to</code></b>）",
+          "Mom <b>had</b> me <b>clean</b> my room."
+        ],
+        [
+          "<b>受詞 + (to) + 原形動詞</b>",
+          "★ <code>help</code>",
+          "準使役動詞：★ <b><code>to</code> 可加可不加</b>",
+          "Can you <b>help</b> me <b>(to) carry</b> this box?"
+        ],
+        [
+          "<b>受詞 + to + 原形動詞</b>",
+          "★ <code>want</code>, <code>ask</code>, <code>tell</code>, <code>need</code>, <code>order</code>",
+          "一般動詞：想要／要求／告訴／需要某人做某事（★ <b>一定要加 <code>to</code></b>）",
+          "My dad <b>told</b> me <b>to study</b> hard."
+        ]
+      ]
+    },
+    image: "",
+    imageCaption: ""
   }
 ];
 
