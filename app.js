@@ -411,7 +411,7 @@ function getWrongBookImportUrl(payload) {
 }
 
 window.sendQuizToWrongBook = function(noteId, qIdx) {
-  const allNotes = getAllNotes();
+  const allNotes = getAllNotesData();
   const note = allNotes.find(n => n.id === noteId);
   if (!note || !note.quiz || !note.quiz[qIdx]) return;
   const q = note.quiz[qIdx];
