@@ -45,79 +45,121 @@ try {
 // 🚪 麥麥筆記自訂手帳資料庫與【錯題傳送門】跨站同步系統
 // ========================================================
 
+function parseQuestionStemToQuiz(rawStem, rawAns, rawExp) {
+  if (!rawStem) return null;
+  const stemStr = String(rawStem).trim();
+  const ansStr = String(rawAns || "").trim();
+  const expStr = String(rawExp || "").trim();
+  const optRegex = /(?:^|\n)\s*[○●]?\s*\(([A-D])\)\s*([^\n]+)/g;
+  const matches = [...stemStr.matchAll(optRegex)];
+  if (matches.length < 2) return null;
+
+  const questionText = stemStr.slice(0, matches[0].index).trim();
+  if (!questionText) return null;
+
+  const ansMatch = ansStr.match(/\(?([A-D])\)?/);
+  const ansLetter = ansMatch ? ansMatch[1] : "";
+  const options = matches.map(m => {
+    const prefix = m[1];
+    const optText = m[2].trim();
+    const isCorrect = (prefix === ansLetter) || (ansStr && optText && ansStr.includes(optText));
+    return {
+      prefix,
+      text: optText,
+      correct: isCorrect,
+      explanation: isCorrect
+        ? (expStr || "此選項符合課內歷史／學科核心觀念。")
+        : `此選項非正確答案（正解為 ${ansLetter ? "(" + ansLetter + ")" : ansStr}）。`
+    };
+  });
+
+  if (!options.some(o => o.correct)) return null;
+  return [{ question: questionText, options }];
+}
+
+function findOriginalWrongBookQuestion(note) {
+  try {
+    let bestVer = -1;
+    let bestRaw = null;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("miley_wrong_questions_v")) {
+        const ver = parseInt(k.replace("miley_wrong_questions_v", ""), 10);
+        if (!isNaN(ver) && ver > bestVer) {
+          bestVer = ver;
+          bestRaw = localStorage.getItem(k);
+        }
+      }
+    }
+    if (!bestRaw) return null;
+    const list = JSON.parse(bestRaw);
+    if (!Array.isArray(list)) return null;
+
+    let match = null;
+    if (note.sourceQuestionId) {
+      match = list.find(q => q && q.id === note.sourceQuestionId);
+    }
+    if (!match && note.concept) {
+      match = list.find(q => q && q.concept && (q.concept === note.concept || q.concept.includes(note.title) || (note.title && note.title.includes(q.concept))));
+    }
+    if (!match) return null;
+    return parseQuestionStemToQuiz(match.stem || match.question, match.answer, match.explanation || match.solution || match.mistakeNote);
+  } catch (e) {
+    return null;
+  }
+}
+
+function findRelatedCurriculumQuiz(note) {
+  const baseList = (typeof NOTES_DATA !== "undefined" && Array.isArray(NOTES_DATA)) ? NOTES_DATA : [];
+  if (baseList.length === 0) return null;
+
+  const targetText = `${note.title || ""} ${note.unit || ""} ${note.concept || ""} ${(note.coreConcepts || []).join(" ")}`;
+  // 抽取 2 字以上中文或英文關鍵詞做課內關聯比對
+  const tokens = (targetText.match(/[\u4e00-\u9fa5]{2,}|[A-Za-z]{3,}/g) || [])
+    .filter(t => !["社會", "歷史", "地理", "公民", "自然", "數學", "英文", "國文", "筆記", "重點", "速記", "傳送門", "錯題", "主要", "說明", "下列", "何者", "正確", "錯誤"].includes(t));
+
+  let bestNote = null;
+  let bestScore = 0;
+  for (const candidate of baseList) {
+    if (!candidate || !Array.isArray(candidate.quiz) || candidate.quiz.length === 0) continue;
+    if (note.subject && candidate.subject !== note.subject) continue;
+    const candText = `${candidate.title || ""} ${candidate.unit || ""} ${candidate.concept || ""}`;
+    let score = 0;
+    for (const tk of tokens) {
+      if (candText.includes(tk)) score += tk.length;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestNote = candidate;
+    }
+  }
+  return (bestNote && bestScore >= 2) ? [bestNote.quiz[0]] : null;
+}
+
 function buildFallbackQuizForCustomNote(note) {
   if (!note) return [];
-  if (Array.isArray(note.quiz) && note.quiz.length > 0) return note.quiz;
-
-  const title = (note.title || "本頁重點").replace(/\*\*/g, "").trim();
-  const rawConcepts = Array.isArray(note.coreConcepts) && note.coreConcepts.length > 0
-    ? note.coreConcepts.join("；")
-    : (note.concept || title);
-  const cleanConcept = String(rawConcepts)
-    .replace(/\*\*/g, "")
-    .replace(/<[^>]+>/g, "")
-    .replace(/^💡\s*/, "")
-    .trim();
-  const shortKey = cleanConcept.length > 85 ? cleanConcept.slice(0, 82) + "..." : cleanConcept;
-
-  const distractors = [
-    {
-      text: `【${title}】的重點與本頁觀念完全相反，作答時應一律反向判斷`,
-      explanation: `錯誤：本頁重點明確整理了「${shortKey}」，不可反向誤判。`
-    },
-    {
-      text: `此觀念僅屬補充閒談，在段考與會考命題中不會出現任何關聯`,
-      explanation: `錯誤：此則為從錯題本精選匯入的高頻核心考點，務必熟記「${shortKey}」。`
-    },
-    {
-      text: `遇到相關題型時不需考慮條件限制，可直接忽略題幹所有線索`,
-      explanation: `錯誤：解題仍須緊扣題幹條件並對照「${shortKey}」才能正確判斷。`
-    }
-  ];
-
-  const correctOpt = {
-    text: shortKey,
-    explanation: `正確！本頁核心重點即為「${shortKey}」。`
-  };
-
-  // 依筆記 id 決定正確選項位置 (A/B/C/D)，避免永遠都在同一選項
-  let hash = 0;
-  const idStr = String(note.id || title);
-  for (let i = 0; i < idStr.length; i++) hash = (hash * 31 + idStr.charCodeAt(i)) >>> 0;
-  const correctPos = hash % 4;
-
-  const prefixes = ["A", "B", "C", "D"];
-  const options = [];
-  let dIdx = 0;
-  for (let i = 0; i < 4; i++) {
-    if (i === correctPos) {
-      options.push({
-        prefix: prefixes[i],
-        text: correctOpt.text,
-        correct: true,
-        explanation: correctOpt.explanation
-      });
-    } else {
-      const d = distractors[dIdx++];
-      options.push({
-        prefix: prefixes[i],
-        text: d.text,
-        correct: false,
-        explanation: d.explanation
-      });
+  if (Array.isArray(note.quiz) && note.quiz.length > 0) {
+    // 若過去曾存下舊版「筆記重點複習」罐頭題，自動升級替換掉
+    const firstQ = note.quiz[0]?.question || "";
+    if (!firstQ.includes("的筆記重點複習，下列何者敘述正確")) {
+      return note.quiz;
     }
   }
 
-  return [
-    {
-      question: `關於【${title}】的筆記重點複習，下列何者敘述正確？`,
-      options
-    }
-  ];
+  // 1. 優先從同源錯題本 localStorage 找回原本那道錯題
+  const origQuiz = findOriginalWrongBookQuestion(note);
+  if (origQuiz) return origQuiz;
+
+  // 2. 其次從全站課內筆記題庫匹配最相關的真實課內題目（涵蓋延伸課內觀念、絕不洩題）
+  const relatedQuiz = findRelatedCurriculumQuiz(note);
+  if (relatedQuiz) return relatedQuiz;
+
+  // 3. 若皆無匹配，回傳空陣列或與該科相關的思考題（絕不出「與本頁相反」罐頭題）
+  return [];
 }
 
 /**
- * 取得使用者自訂傳送門筆記 (存於 localStorage)，若缺少隨堂題目則自動補齊
+ * 取得使用者自訂傳送門筆記 (存於 localStorage)，若缺少隨堂題目或為舊罐頭題則自動升級補齊
  */
 function getCustomNotes() {
   try {
@@ -126,8 +168,9 @@ function getCustomNotes() {
     if (!Array.isArray(list)) return [];
     return list.map(n => {
       if (!n || typeof n !== "object") return n;
-      if (!Array.isArray(n.quiz) || n.quiz.length === 0) {
-        return { ...n, quiz: buildFallbackQuizForCustomNote(n) };
+      const upgradedQuiz = buildFallbackQuizForCustomNote(n);
+      if (upgradedQuiz && upgradedQuiz.length > 0) {
+        return { ...n, quiz: upgradedQuiz };
       }
       return n;
     });
