@@ -8397,6 +8397,34 @@ $$\\frac{F_A}{A_A} = \\frac{F_B}{A_B}$$（$P = \\frac{F_\\perp}{A}$，$F_\\perp$
       ]
     }
   },
+  {
+    id: 'social-134',
+    subject: 'social',
+    subjectName: '社會',
+    subjectIcon: 'fa-landmark',
+    stage: 'progress',
+    stageName: '進度手帳',
+    volume: '第 6 冊',
+    gradeVersion: '九年級下學期（進度第 6 冊）',
+    unit: '第二次世界大戰（美國參戰導火線）',
+    title: '珍珠港事件（美國加入第二次世界大戰的關鍵導火線）',
+    concept: '珍珠港事件就是讓美國正式加入第二次世界大戰的關鍵導火線',
+    image: '',
+    imageCaption: '',
+    table: {
+      headers: ['項目', '核心內容 (點擊翻牌)'],
+      rows: [
+        [
+          '<b>關鍵事件</b>',
+          '★ <b>珍珠港事件</b>'
+        ],
+        [
+          '<b>歷史意義</b>',
+          '★ <b>讓美國正式加入第二次世界大戰的關鍵導火線</b>'
+        ]
+      ]
+    }
+  },
   // 🔤 英文科 (English) - 進度手帳 (第 5 冊)
   // ==========================================
   {
