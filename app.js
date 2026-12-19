@@ -217,15 +217,26 @@ window.sendQuizToWrongBook = function(noteId, qIdx) {
   } catch (e) {}
 
   // 3. 更新按鈕狀態並提供直接前往錯題網站複習的連結
+  const importUrl = getWrongBookImportUrl(payload);
   const actionsEl = document.getElementById(`wrong-actions-${noteId}-${qIdx}`);
   if (actionsEl) {
-    const importUrl = getWrongBookImportUrl(payload);
     actionsEl.innerHTML = `
       <button type="button" class="retry-quiz-btn" onclick="retryQuiz('${noteId}', ${qIdx})">
         <i class="fa-solid fa-rotate-left"></i> 重新作答
       </button>
       <span class="send-to-wrongbook-btn is-sent">
-        <i class="fa-solid fa-circle-check"></i> 已傳送到錯題本
+        <i class="fa-solid fa-circle-check"></i> 已加到麥麥錯題網站
+      </span>
+      <a href="${importUrl}" target="_blank" rel="noopener noreferrer" class="go-wrongbook-link">
+        <i class="fa-solid fa-rocket"></i> 前往錯題網站複習 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
+    `;
+  }
+  const bottomActionsEl = document.getElementById(`quiz-bottom-actions-${noteId}-${qIdx}`);
+  if (bottomActionsEl) {
+    bottomActionsEl.innerHTML = `
+      <span class="send-to-wrongbook-btn is-sent">
+        <i class="fa-solid fa-circle-check"></i> 已加到麥麥錯題網站
       </span>
       <a href="${importUrl}" target="_blank" rel="noopener noreferrer" class="go-wrongbook-link">
         <i class="fa-solid fa-rocket"></i> 前往錯題網站複習 <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -1828,7 +1839,10 @@ function createNoteCardHtml(note) {
 
   let quizHtml = "";
   if (note.quiz && note.quiz.length > 0) {
-    quizHtml = note.quiz.map((q, qIndex) => `
+    quizHtml = note.quiz.map((q, qIndex) => {
+      const alreadySent = isQuizSentToWrongBook(note.id, qIndex);
+      const importUrl = alreadySent ? getWrongBookImportUrl(buildWrongBookPayload(note, q, qIndex)) : "";
+      return `
       <div class="quiz-panel" id="quiz-${note.id}-${qIndex}">
         <div class="quiz-header">
           <span class="quiz-header-title"><i class="fa-solid fa-circle-question"></i> 隨堂觀念自我檢測</span>
@@ -1848,8 +1862,23 @@ function createNoteCardHtml(note) {
           `).join("")}
         </div>
         <div class="quiz-feedback-box" id="feedback-${note.id}-${qIndex}"></div>
+        <div class="quiz-wrong-actions quiz-bottom-actions" id="quiz-bottom-actions-${note.id}-${qIndex}">
+          ${alreadySent ? `
+            <span class="send-to-wrongbook-btn is-sent">
+              <i class="fa-solid fa-circle-check"></i> 已加到麥麥錯題網站
+            </span>
+            <a href="${importUrl}" target="_blank" rel="noopener noreferrer" class="go-wrongbook-link">
+              <i class="fa-solid fa-rocket"></i> 前往錯題網站複習 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          ` : `
+            <button type="button" class="send-to-wrongbook-btn" onclick="sendQuizToWrongBook('${note.id}', ${qIndex})">
+              <i class="fa-solid fa-paper-plane"></i> 🎯 加到麥麥錯題網站
+            </button>
+          `}
+        </div>
       </div>
-    `).join("");
+    `;
+    }).join("");
   }
 
   return `
