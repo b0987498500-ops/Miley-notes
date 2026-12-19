@@ -7742,4 +7742,64 @@ html.is-pwa-standalone .main-container {
   color: #f8fafc;
 }
 
+/* 測驗四選項逐項精簡解析列表 */
+.quiz-all-explanations {
+  list-style: none;
+  margin: 8px 0 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quiz-exp-item {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  border-left: 4px solid #cbd5e1;
+}
+
+.quiz-exp-item.is-correct-exp {
+  background: rgba(220, 252, 231, 0.78);
+  border-left-color: #16a34a;
+}
+
+.quiz-exp-item.is-wrong-exp {
+  background: rgba(255, 255, 255, 0.65);
+  border-left-color: #f87171;
+}
+
+.quiz-exp-item.is-user-picked {
+  background: rgba(254, 226, 226, 0.85);
+  border-left-color: #dc2626;
+}
+
+.exp-badge-ok {
+  font-weight: 900;
+  color: #15803d;
+  margin-right: 4px;
+}
+
+.exp-badge-no {
+  font-weight: 900;
+  color: #b91c1c;
+  margin-right: 4px;
+}
+
+[data-theme="dark"] .quiz-exp-item {
+  background: rgba(15, 23, 42, 0.65);
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .quiz-exp-item.is-correct-exp {
+  background: rgba(20, 83, 45, 0.55);
+}
+
+[data-theme="dark"] .quiz-exp-item.is-user-picked {
+  background: rgba(127, 29, 29, 0.55);
+}
+
+
 

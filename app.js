@@ -2189,6 +2189,21 @@ function createNoteCardHtml(note) {
   `;
 }
 
+function renderAllOptionsExplanationHtml(q, selectedOptIdx) {
+  if (!q || !Array.isArray(q.options)) return "";
+  return `
+    <ul class="quiz-all-explanations">
+      ${q.options.map((opt, idx) => {
+        const isPicked = idx === selectedOptIdx;
+        if (opt.correct) {
+          return `<li class="quiz-exp-item is-correct-exp"><span class="exp-badge-ok">✅ (${opt.prefix}) 正解</span> ${opt.explanation || ''}</li>`;
+        }
+        return `<li class="quiz-exp-item is-wrong-exp ${isPicked ? 'is-user-picked' : ''}"><span class="exp-badge-no">❌ (${opt.prefix})${isPicked ? ' 你的選擇' : ''}</span> ${opt.explanation || ''}</li>`;
+      }).join("")}
+    </ul>
+  `;
+}
+
 // 測驗答題監聽
 function attachQuizListeners(container, dataList) {
   container.querySelectorAll(".quiz-opt-btn").forEach(btn => {
@@ -2216,21 +2231,23 @@ function attachQuizListeners(container, dataList) {
           else b.classList.remove("is-wrong");
         });
         feedbackBox.className = "quiz-feedback-box show-correct";
+        feedbackBox.style.display = "";
         feedbackBox.innerHTML = `
           <div style="font-weight: 800; font-size: 1.25rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
             <img src="images/illustrations/sticker_star.png" alt="星星獎章" class="quiz-correct-star">
             <span>🎉 答對了！太厲害了！</span>
           </div>
-          <div>${selectedOpt.explanation}</div>
+          ${renderAllOptionsExplanationHtml(q, optIdx)}
         `;
       } else {
         btn.classList.add("is-wrong");
         feedbackBox.className = "quiz-feedback-box show-wrong";
+        feedbackBox.style.display = "";
         const alreadySent = isQuizSentToWrongBook(noteId, qIdx);
         const importUrl = alreadySent ? getWrongBookImportUrl(buildWrongBookPayload(note, q, qIdx)) : "";
         feedbackBox.innerHTML = `
-          <div style="font-weight: 800; font-size: 1.25rem; margin-bottom: 8px;"><i class="fa-solid fa-circle-xmark"></i> ❌ 答案不太對喔！再想想看～</div>
-          <div>${selectedOpt.explanation}</div>
+          <div style="font-weight: 800; font-size: 1.25rem; margin-bottom: 8px;"><i class="fa-solid fa-circle-xmark"></i> ❌ 答案不太對喔！看看各選項解析：</div>
+          ${renderAllOptionsExplanationHtml(q, optIdx)}
           <div class="quiz-wrong-actions" id="wrong-actions-${noteId}-${qIdx}">
             <button type="button" class="retry-quiz-btn" onclick="retryQuiz('${noteId}', ${qIdx})"><i class="fa-solid fa-rotate-left"></i> 重新作答</button>
             ${alreadySent ? `
@@ -2262,7 +2279,8 @@ window.retryQuiz = function(noteId, qIdx) {
     b.classList.remove("is-correct", "is-wrong");
   });
   feedbackBox.className = "quiz-feedback-box";
-  feedbackBox.style.display = "none";
+  feedbackBox.style.display = "";
+  feedbackBox.innerHTML = "";
 };
 
 // 🃏 翻牌遮蔽背誦功能 (單一切換按鈕，100% 零漏字)
