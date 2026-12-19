@@ -3377,12 +3377,12 @@ body {
 
 .flip-btn-group {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
   width: 100%;
   max-width: 1020px;
-  gap: 20px;
-  flex-wrap: wrap;
+  gap: 16px;
+  flex-wrap: nowrap;
 }
 
 /* 🪵 底部主翻頁控制列 - 卡通手繪木板招牌 (依圖二指示全面更換為可愛木板與生動飾圖) */
@@ -3391,7 +3391,9 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 16px 36px 18px 36px;
+  padding: 14px 20px 16px 20px;
+  flex: 1 1 0;
+  min-width: 0;
   /* 卡通手切小木牌自然不規則圓角 */
   border-radius: 16px 8px 18px 10px / 10px 18px 8px 16px;
   /* 深棕色厚實線稿描邊 */
@@ -3416,7 +3418,6 @@ body {
     0 5px 0 #3e240e,
     0 10px 22px rgba(62, 36, 14, 0.2);
   font-family: inherit;
-  min-width: 220px;
   position: relative;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
   animation: woodTabFloat 4.6s ease-in-out infinite alternate;
@@ -3526,8 +3527,11 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 12px 28px;
+  justify-content: center;
+  flex: 1.25 1 0;
+  min-width: 0;
+  gap: 10px;
+  padding: 12px 20px;
   border-radius: 18px 8px 16px 10px / 10px 16px 8px 18px;
   border: 3.5px solid #b45309;
   background:
@@ -3564,7 +3568,16 @@ body {
 .page-dots-list {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 2px 4px;
+  scrollbar-width: none;
+}
+
+.page-dots-list::-webkit-scrollbar {
+  display: none;
 }
 
 .page-dot-btn {
@@ -7024,35 +7037,45 @@ html.is-pwa-standalone .main-container {
   }
 
   .flip-btn-group {
-    flex-direction: column !important;
-    gap: 8px !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    gap: 6px !important;
     width: 100% !important;
   }
 
   .book-flip-btn {
-    width: 100% !important;
-    min-width: unset !important;
-    padding: 12px 14px !important;
-    font-size: 1.05rem !important;
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 10px 6px !important;
+    font-size: 0.92rem !important;
     border-radius: 14px 7px 16px 8px / 8px 16px 7px 14px !important;
   }
 
   .book-flip-btn .wood-sprout-accent {
     top: -11px !important;
-    font-size: 1.05rem !important;
+    font-size: 0.95rem !important;
   }
 
   .book-flip-btn .btn-sub-label {
-    font-size: 0.76rem !important;
+    font-size: 0.7rem !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
 
   .page-indicator-wood-sign {
-    width: 100% !important;
-    padding: 8px 10px !important;
+    flex: 1.15 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 8px 6px !important;
   }
 
   .page-indicator-text {
-    font-size: 0.88rem !important;
+    font-size: 0.82rem !important;
+    white-space: nowrap !important;
   }
 
   .flip-shortcut-hint {
