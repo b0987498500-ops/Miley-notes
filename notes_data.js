@@ -8397,34 +8397,6 @@ $$\\frac{F_A}{A_A} = \\frac{F_B}{A_B}$$（$P = \\frac{F_\\perp}{A}$，$F_\\perp$
       ]
     }
   },
-  {
-    id: 'social-134',
-    subject: 'social',
-    subjectName: '社會',
-    subjectIcon: 'fa-landmark',
-    stage: 'review',
-    stageName: '複習手帳',
-    volume: '第 4 冊',
-    gradeVersion: '八年級下學期（複習第 4 冊）',
-    unit: '清末變法立憲與日本軍國主義',
-    title: '日本兩場勝戰促使中國展開的改革運動（戊戌變法、立憲運動）',
-    concept: '十九世紀末日本擊敗清帝國 ➔ 戊戌變法；二十世紀初日本擊敗俄國 ➔ 立憲運動',
-    image: '',
-    imageCaption: '',
-    table: {
-      headers: ['日本勝戰', '促使中國政府展開的改革運動 (點擊翻牌)'],
-      rows: [
-        [
-          '<b>十九世紀末，日本擊敗清帝國</b>',
-          '★ <b>戊戌變法</b>'
-        ],
-        [
-          '<b>二十世紀初，日本擊敗俄國</b>',
-          '★ <b>立憲運動</b>'
-        ]
-      ]
-    }
-  },
   // 🔤 英文科 (English) - 進度手帳 (第 5 冊)
   // ==========================================
   {
