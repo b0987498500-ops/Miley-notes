@@ -62,9 +62,20 @@ function getCustomNotes() {
 // ⭐ 考前重點頁面標記系統 (Page Bookmarking)
 // ========================================================
 const MARKED_PAGES_KEY = "maimai_marked_pages_v1";
+const PAGE_MEMOS_KEY = "maimai_page_memos_v1";
+const READING_PROGRESS_KEY = "maimai_reading_progress_v1";
 const SENT_QUIZZES_KEY = "maimai_sent_quizzes_v1";
 const PENDING_MISTAKES_KEY = "miley_notes_pending_mistakes_v1";
 const WRONG_BOOK_URL = "https://b0987498500-ops.github.io/Miley-wrong-book/";
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 function getMarkedPages() {
   try {
@@ -81,48 +92,183 @@ function isPageMarked(noteId) {
   return getMarkedPages().includes(noteId);
 }
 
-window.togglePageMark = function(noteId) {
+function getPageMemos() {
+  try {
+    const raw = localStorage.getItem(PAGE_MEMOS_KEY);
+    const obj = raw ? JSON.parse(raw) : {};
+    return obj && typeof obj === "object" && !Array.isArray(obj) ? obj : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function getPageMemo(noteId) {
+  if (!noteId) return "";
+  const memos = getPageMemos();
+  return typeof memos[noteId] === "string" ? memos[noteId].trim() : "";
+}
+
+function savePageMarkAndMemo(noteId, marked, memoText) {
   if (!noteId) return;
   const list = getMarkedPages();
   const idx = list.indexOf(noteId);
-  let marked = false;
-  if (idx === -1) {
-    list.push(noteId);
-    marked = true;
-  } else {
-    list.splice(idx, 1);
-    marked = false;
-  }
+  if (marked && idx === -1) list.push(noteId);
+  if (!marked && idx !== -1) list.splice(idx, 1);
   try {
     localStorage.setItem(MARKED_PAGES_KEY, JSON.stringify(list));
   } catch (e) {
     console.warn("儲存標記失敗:", e);
   }
 
-  // 即時更新頂部「標記這頁」按鈕與上方頁數列符號，避免整頁重繪造成滾動跳動
-  const markBtn = document.querySelector(`.mark-page-btn[data-note-id="${noteId}"]`);
-  if (markBtn) {
-    markBtn.classList.toggle("is-marked", marked);
-    markBtn.setAttribute("aria-pressed", marked ? "true" : "false");
-    markBtn.innerHTML = marked
-      ? `<i class="fa-solid fa-star"></i> 已標記重點`
-      : `<i class="fa-regular fa-star"></i> 標記這頁`;
-    markBtn.title = marked ? "點擊取消標記" : "標記這頁，考前再回來複習";
+  const memos = getPageMemos();
+  const cleanMemo = (memoText || "").trim();
+  if (marked && cleanMemo) {
+    memos[noteId] = cleanMemo;
+  } else if (!marked || !cleanMemo) {
+    delete memos[noteId];
   }
+  try {
+    localStorage.setItem(PAGE_MEMOS_KEY, JSON.stringify(memos));
+  } catch (e) {
+    console.warn("儲存頁面註記失敗:", e);
+  }
+}
 
-  const tabItem = document.querySelector(`.book-tab-item[data-note-id="${noteId}"]`);
-  if (tabItem) {
-    tabItem.classList.toggle("is-marked", marked);
-    const starEl = tabItem.querySelector(".tab-mark-star");
-    if (marked && !starEl) {
-      const pageNumEl = tabItem.querySelector(".tab-page-num");
-      if (pageNumEl) {
-        pageNumEl.insertAdjacentHTML("beforeend", `<span class="tab-mark-star" title="已標記考前重點">⭐</span>`);
+window.closePageMarkModal = function() {
+  const modal = document.getElementById("page-mark-modal");
+  if (modal) modal.remove();
+};
+
+window.openPageMarkModal = function(noteId) {
+  if (!noteId) return;
+  window.closePageMarkModal();
+  const note = getAllNotesData().find(n => n.id === noteId);
+  const marked = isPageMarked(noteId);
+  const currentMemo = getPageMemo(noteId);
+  const noteTitle = note ? note.title : "這一頁筆記";
+
+  const modalHtml = `
+    <div id="page-mark-modal" class="modal-backdrop-custom page-mark-modal-backdrop" onclick="if(event.target===this) closePageMarkModal()">
+      <div class="modal-dialog-custom page-mark-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="page-mark-modal-title">
+        <div class="page-mark-modal-header">
+          <h3 id="page-mark-modal-title"><i class="fa-solid fa-star"></i> 標記這頁＆寫個小註記</h3>
+          <button type="button" class="page-mark-close-btn" onclick="closePageMarkModal()" aria-label="關閉"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="page-mark-modal-subtitle">${escapeHtml(noteTitle)}</div>
+        <label class="page-mark-input-label" for="page-mark-memo-input">📝 這一頁大概在講什麼？（選填，最多 24 字，會顯示在最上面選頁數的地方）</label>
+        <input id="page-mark-memo-input" type="text" maxlength="24" class="page-mark-memo-input"
+          value="${escapeHtml(currentMemo)}"
+          placeholder="例如：五三慘案、日俄戰爭立憲、使役動詞..." />
+        <div class="page-mark-modal-actions">
+          ${marked ? `
+            <button type="button" class="page-mark-btn-remove" onclick="confirmRemovePageMark('${noteId}')">
+              <i class="fa-solid fa-trash-can"></i> 取消標記
+            </button>
+          ` : ''}
+          <button type="button" class="page-mark-btn-cancel" onclick="closePageMarkModal()">關閉</button>
+          <button type="button" class="page-mark-btn-save" onclick="confirmSavePageMark('${noteId}')">
+            <i class="fa-solid fa-check"></i> 儲存標記
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.insertAdjacentHTML("beforeend", modalHtml);
+  const input = document.getElementById("page-mark-memo-input");
+  if (input) {
+    input.focus();
+    input.select();
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        window.confirmSavePageMark(noteId);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        window.closePageMarkModal();
       }
-    } else if (!marked && starEl) {
-      starEl.remove();
-    }
+    });
   }
+};
+
+window.confirmSavePageMark = function(noteId) {
+  const input = document.getElementById("page-mark-memo-input");
+  const memoText = input ? input.value : "";
+  savePageMarkAndMemo(noteId, true, memoText);
+  window.closePageMarkModal();
+  renderNotes();
+};
+
+window.confirmRemovePageMark = function(noteId) {
+  savePageMarkAndMemo(noteId, false, "");
+  window.closePageMarkModal();
+  renderNotes();
+};
+
+window.togglePageMark = function(noteId) {
+  window.openPageMarkModal(noteId);
+};
+
+// ========================================================
+// 📍 閱讀進度標籤系統 (Reading Progress Bookmark)
+// ========================================================
+function getReadingProgressMap() {
+  try {
+    const raw = localStorage.getItem(READING_PROGRESS_KEY);
+    const obj = raw ? JSON.parse(raw) : {};
+    return obj && typeof obj === "object" && !Array.isArray(obj) ? obj : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function getProgressScopeKey(stage, subject) {
+  return `${stage || "review"}:${subject || "all"}`;
+}
+
+function getCurrentProgressEntry(stage, subject) {
+  const map = getReadingProgressMap();
+  return map[getProgressScopeKey(stage || currentStage, subject || currentSubject)] || null;
+}
+
+function getSavedProgressPageIndex(stage, subject, filteredList) {
+  const entry = getCurrentProgressEntry(stage, subject);
+  if (!entry || !entry.noteId || !Array.isArray(filteredList) || filteredList.length === 0) {
+    return 0;
+  }
+  const idx = filteredList.findIndex(n => n.id === entry.noteId);
+  return idx !== -1 ? idx : 0;
+}
+
+window.toggleProgressBookmark = function(noteId) {
+  if (!noteId) return;
+  const map = getReadingProgressMap();
+  const key = getProgressScopeKey(currentStage, currentSubject);
+  const existing = map[key];
+
+  if (existing && existing.noteId === noteId) {
+    delete map[key];
+  } else {
+    const filtered = getFilteredNotes();
+    const pageIdx = filtered.findIndex(n => n.id === noteId);
+    const note = filtered[pageIdx] || getAllNotesData().find(n => n.id === noteId);
+    map[key] = {
+      noteId,
+      pageIdx: pageIdx !== -1 ? pageIdx : currentPage,
+      title: note ? note.title : ""
+    };
+  }
+  try {
+    localStorage.setItem(READING_PROGRESS_KEY, JSON.stringify(map));
+  } catch (e) {
+    console.warn("儲存閱讀進度失敗:", e);
+  }
+  renderNotes();
+};
+
+window.jumpToSavedProgress = function() {
+  const filtered = getFilteredNotes();
+  const idx = getSavedProgressPageIndex(currentStage, currentSubject, filtered);
+  goToPage(idx);
 };
 
 // ========================================================
@@ -594,6 +740,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initStageSwitcher();
   initEventListeners();
   initPWA();
+  if (!window.location.hash) {
+    currentPage = getSavedProgressPageIndex(currentStage, currentSubject, getFilteredNotes());
+  }
   renderNotes();
 
   // 支援 URL 參數與 Hash 滾動跳轉 (例如 ?scroll=800 或 ?scroll=bottom 或 ?test_visible=1)
@@ -717,7 +866,7 @@ function setStage(stage) {
     }
   }
 
-  currentPage = 0;
+  currentPage = getSavedProgressPageIndex(currentStage, currentSubject, getFilteredNotes());
   renderNotes();
 }
 
@@ -756,7 +905,7 @@ function initEventListeners() {
       document.querySelectorAll(".subject-tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       currentSubject = btn.dataset.subject;
-      currentPage = 0; // 切換科目時一律由第 1 頁開始
+      currentPage = getSavedProgressPageIndex(currentStage, currentSubject, getFilteredNotes()); // 切換科目時接續上次進度頁（無進度則從第 1 頁開始）
       renderNotes();
     });
   });
@@ -1504,18 +1653,62 @@ function createOpenBookHtml(filtered, pageIdx) {
 
   const animClass = flipDirection === "next" ? "page-flip-next-enter" : "page-flip-prev-enter";
 
-  // 1. 書頂快捷頁數標籤條 (Book Tabs Ribbon) - 依使用者指示往內縮，純淨簡短標籤「第 1 頁」「第 2 頁」...
+  // 1. 書頂快捷頁數標籤條 (Book Tabs Ribbon) - 支援顯示「⭐ 標記註記」與「📍 進度標籤」
   const currentMarked = isPageMarked(currentNote.id);
+  const currentMemo = getPageMemo(currentNote.id);
+  const progressEntry = getCurrentProgressEntry(currentStage, currentSubject);
+  const progressNoteId = progressEntry ? progressEntry.noteId : null;
+  const isCurrentProgress = progressNoteId === currentNote.id;
+  const savedProgressIdx = progressNoteId ? filtered.findIndex(n => n.id === progressNoteId) : -1;
+
+  const progressBannerHtml = (savedProgressIdx !== -1 || filtered.some(n => isPageMarked(n.id))) ? `
+    <div class="reading-progress-banner">
+      ${savedProgressIdx !== -1 ? `
+        <div class="progress-banner-left">
+          <span class="progress-banner-badge"><i class="fa-solid fa-location-dot"></i> 目前讀到第 ${savedProgressIdx + 1} 頁</span>
+          <span class="progress-banner-title" title="${escapeHtml(filtered[savedProgressIdx].title)}">${escapeHtml(filtered[savedProgressIdx].title)}</span>
+          ${savedProgressIdx !== pageIdx ? `
+            <button type="button" class="progress-jump-btn" onclick="goToPage(${savedProgressIdx})">
+              <i class="fa-solid fa-bolt"></i> 回到上次進度（第 ${savedProgressIdx + 1} 頁）
+            </button>
+          ` : `<span class="progress-here-chip">✨ 正在此頁</span>`}
+        </div>
+      ` : ''}
+      ${filtered.some(n => isPageMarked(n.id)) ? `
+        <div class="marked-quick-strip">
+          <span class="marked-strip-label">⭐ 重點頁：</span>
+          ${filtered.map((note, idx) => {
+            if (!isPageMarked(note.id)) return '';
+            const memo = getPageMemo(note.id);
+            return `
+              <button type="button" class="marked-quick-chip ${idx === pageIdx ? 'active' : ''}" onclick="goToPage(${idx})" title="${escapeHtml(note.title)}">
+                第 ${idx + 1} 頁${memo ? ` · ${escapeHtml(memo)}` : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      ` : ''}
+    </div>
+  ` : '';
+
   const tabsBarHtml = `
+    ${progressBannerHtml}
     <div class="book-tabs-bar" role="tablist" aria-label="章節頁數快捷導覽">
       ${filtered.map((note, idx) => {
         const marked = isPageMarked(note.id);
+        const memo = getPageMemo(note.id);
+        const isProg = progressNoteId === note.id;
         return `
-        <button class="book-tab-item ${idx === pageIdx ? 'active' : ''} ${marked ? 'is-marked' : ''}" 
+        <button class="book-tab-item ${idx === pageIdx ? 'active' : ''} ${marked ? 'is-marked' : ''} ${isProg ? 'is-progress' : ''}" 
           data-note-id="${note.id}"
           onclick="goToPage(${idx})" 
-          title="${note.title}${marked ? '（⭐ 已標記考前重點）' : ''}">
-          <span class="tab-page-num"><i class="fa-solid fa-bookmark"></i> 第 ${idx + 1} 頁${marked ? '<span class="tab-mark-star" title="已標記考前重點">⭐</span>' : ''}</span>
+          title="${escapeHtml(note.title)}${memo ? `｜📝 註記：${escapeHtml(memo)}` : ''}${isProg ? '｜📍 目前讀到這' : ''}">
+          <span class="tab-page-num">
+            <i class="fa-solid fa-bookmark"></i> 第 ${idx + 1} 頁
+            ${marked ? '<span class="tab-mark-star" title="已標記考前重點">⭐</span>' : ''}
+            ${isProg ? '<span class="tab-progress-pin" title="目前閱讀進度">📍</span>' : ''}
+          </span>
+          ${memo ? `<span class="tab-memo-pill">${escapeHtml(memo)}</span>` : ''}
         </button>
       `;
       }).join('')}
@@ -1553,7 +1746,10 @@ function createOpenBookHtml(filtered, pageIdx) {
   // 4. 隨堂自我檢測 (Quiz Panel)
   let quizHtml = "";
   if (currentNote.quiz && currentNote.quiz.length > 0) {
-    quizHtml = currentNote.quiz.map((q, qIndex) => `
+    quizHtml = currentNote.quiz.map((q, qIndex) => {
+      const alreadySent = isQuizSentToWrongBook(currentNote.id, qIndex);
+      const importUrl = alreadySent ? getWrongBookImportUrl(buildWrongBookPayload(currentNote, q, qIndex)) : "";
+      return `
       <div class="quiz-panel" id="quiz-${currentNote.id}-${qIndex}">
         <div class="quiz-header">
           <span class="quiz-header-title"><img src="images/illustrations/sticker_flask.png" class="section-label-sticker" alt="隨堂測驗"> 隨堂觀念自我檢測</span>
@@ -1573,8 +1769,23 @@ function createOpenBookHtml(filtered, pageIdx) {
           `).join("")}
         </div>
         <div class="quiz-feedback-box" id="feedback-${currentNote.id}-${qIndex}"></div>
+        <div class="quiz-wrong-actions quiz-bottom-actions" id="quiz-bottom-actions-${currentNote.id}-${qIndex}">
+          ${alreadySent ? `
+            <span class="send-to-wrongbook-btn is-sent">
+              <i class="fa-solid fa-circle-check"></i> 已加到麥麥錯題網站
+            </span>
+            <a href="${importUrl}" target="_blank" rel="noopener noreferrer" class="go-wrongbook-link">
+              <i class="fa-solid fa-rocket"></i> 前往錯題網站複習 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          ` : `
+            <button type="button" class="send-to-wrongbook-btn" onclick="sendQuizToWrongBook('${currentNote.id}', ${qIndex})">
+              <i class="fa-solid fa-paper-plane"></i> 🎯 加到麥麥錯題網站
+            </button>
+          `}
+        </div>
       </div>
-    `).join("");
+    `;
+    }).join("");
   }
 
   // 5. 底部主翻頁控制列 (依據使用者圖二指示：全面升級為 3D 卡通立體木板招牌與手繪飾圖)
@@ -1715,9 +1926,16 @@ function createOpenBookHtml(filtered, pageIdx) {
               <button type="button" class="book-top-btn mark-page-btn ${currentMarked ? 'is-marked' : ''}" 
                 data-note-id="${currentNote.id}"
                 aria-pressed="${currentMarked ? 'true' : 'false'}"
-                onclick="togglePageMark('${currentNote.id}')" 
-                title="${currentMarked ? '點擊取消標記' : '標記這頁，考前再回來複習'}">
-                <i class="${currentMarked ? 'fa-solid' : 'fa-regular'} fa-star"></i> ${currentMarked ? '已標記重點' : '標記這頁'}
+                onclick="openPageMarkModal('${currentNote.id}')" 
+                title="${currentMarked ? '點擊編輯註記或取消標記' : '標記這頁並寫下簡短註記'}">
+                <i class="${currentMarked ? 'fa-solid' : 'fa-regular'} fa-star"></i> ${currentMarked ? (currentMemo ? `已標記：${escapeHtml(currentMemo)}` : '已標記重點') : '標記這頁'}
+              </button>
+              <button type="button" class="book-top-btn progress-bookmark-btn ${isCurrentProgress ? 'is-progress' : ''}" 
+                data-note-id="${currentNote.id}"
+                aria-pressed="${isCurrentProgress ? 'true' : 'false'}"
+                onclick="toggleProgressBookmark('${currentNote.id}')" 
+                title="${isCurrentProgress ? '點擊取消進度標籤' : '設為目前讀到這頁，下次直接從這頁開始'}">
+                <i class="fa-solid fa-location-dot"></i> ${isCurrentProgress ? '讀到這頁' : '進度標籤'}
               </button>
               <button class="book-top-btn" onclick="prevPage()" ${pageIdx === 0 ? 'disabled' : ''} title="上一頁">
                 <i class="fa-solid fa-chevron-left"></i> 上一頁
@@ -1733,6 +1951,13 @@ function createOpenBookHtml(filtered, pageIdx) {
 
           <!-- 筆記大標題 -->
           <h2 class="note-title">${currentNote.title}</h2>
+          ${currentMemo ? `
+            <button type="button" class="page-memo-banner" onclick="openPageMarkModal('${currentNote.id}')" title="點擊編輯這頁註記">
+              <span class="memo-banner-icon">📝</span>
+              <span class="memo-banner-text">本頁註記：<b>${escapeHtml(currentMemo)}</b></span>
+              <span class="memo-banner-edit"><i class="fa-solid fa-pen"></i> 編輯</span>
+            </button>
+          ` : ''}
 
           <!-- 精選教學插圖區塊 -->
           ${illustrationHtml}
@@ -1888,9 +2113,16 @@ function createNoteCardHtml(note) {
           <button type="button" class="book-top-btn mark-page-btn ${isPageMarked(note.id) ? 'is-marked' : ''}" 
             data-note-id="${note.id}"
             aria-pressed="${isPageMarked(note.id) ? 'true' : 'false'}"
-            onclick="togglePageMark('${note.id}')" 
-            title="${isPageMarked(note.id) ? '點擊取消標記' : '標記這頁，考前再回來複習'}">
-            <i class="${isPageMarked(note.id) ? 'fa-solid' : 'fa-regular'} fa-star"></i> ${isPageMarked(note.id) ? '已標記重點' : '標記這頁'}
+            onclick="openPageMarkModal('${note.id}')" 
+            title="${isPageMarked(note.id) ? '點擊編輯註記或取消標記' : '標記這頁並寫下簡短註記'}">
+            <i class="${isPageMarked(note.id) ? 'fa-solid' : 'fa-regular'} fa-star"></i> ${isPageMarked(note.id) ? (getPageMemo(note.id) ? `已標記：${escapeHtml(getPageMemo(note.id))}` : '已標記重點') : '標記這頁'}
+          </button>
+          <button type="button" class="book-top-btn progress-bookmark-btn ${getCurrentProgressEntry(currentStage, currentSubject)?.noteId === note.id ? 'is-progress' : ''}" 
+            data-note-id="${note.id}"
+            aria-pressed="${getCurrentProgressEntry(currentStage, currentSubject)?.noteId === note.id ? 'true' : 'false'}"
+            onclick="toggleProgressBookmark('${note.id}')" 
+            title="${getCurrentProgressEntry(currentStage, currentSubject)?.noteId === note.id ? '點擊取消進度標籤' : '設為目前讀到這頁'}">
+            <i class="fa-solid fa-location-dot"></i> ${getCurrentProgressEntry(currentStage, currentSubject)?.noteId === note.id ? '讀到這頁' : '進度標籤'}
           </button>
           <span class="stage-badge badge-${note.stage || 'review'}">
             <i class="fa-solid ${note.stage === 'progress' ? 'fa-rocket' : 'fa-compass'}"></i> ${note.stageName || (note.stage === 'progress' ? '進度手帳' : '複習手帳')} · ${note.volume || ''}

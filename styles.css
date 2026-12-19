@@ -7389,3 +7389,354 @@ html.is-pwa-standalone .main-container {
   transform: translateY(-2px);
 }
 
+/* ========================================================
+   📍 閱讀進度標籤 & 📝 頁面短註記 & 快捷進度條
+   ======================================================== */
+.book-top-btn.progress-bookmark-btn {
+  background: linear-gradient(180deg, #f0fdfa 0%, #ccfbf1 100%);
+  border-color: #0f766e;
+  color: #115e59;
+  box-shadow: 0 3px 0 #115e59, 0 5px 12px rgba(15, 118, 110, 0.16);
+}
+
+.book-top-btn.progress-bookmark-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ccfbf1 0%, #99f6e4 100%);
+  color: #134e4a;
+}
+
+.book-top-btn.progress-bookmark-btn.is-progress {
+  background: linear-gradient(180deg, #14b8a6 0%, #0d9488 60%, #0f766e 100%);
+  border-color: #134e4a;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(19, 78, 74, 0.45);
+  box-shadow: 0 3px 0 #134e4a, 0 6px 16px rgba(13, 148, 136, 0.35);
+}
+
+.reading-progress-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 16px;
+  margin-bottom: 10px;
+  background: linear-gradient(180deg, #fffdf7 0%, #fef9ec 100%);
+  border: 2.5px solid #8b5a2b;
+  border-radius: 14px 8px 16px 9px / 9px 16px 8px 14px;
+  box-shadow: 0 3px 0 rgba(139, 90, 43, 0.25), 0 4px 12px rgba(92, 56, 24, 0.1);
+}
+
+.progress-banner-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-banner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #ffffff;
+  background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 2px solid #0f766e;
+}
+
+.progress-banner-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #5c3818;
+  max-width: 240px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progress-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #ffffff;
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+  border: 2px solid #78350f;
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 2px 0 #78350f;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.18s ease;
+}
+
+.progress-jump-btn:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+}
+
+.progress-here-chip {
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: #0f766e;
+  background: #ccfbf1;
+  border: 1.5px solid #5eead4;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.marked-quick-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.marked-strip-label {
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: #92400e;
+}
+
+.marked-quick-chip {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #78350f;
+  background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%);
+  border: 1.5px solid #d97706;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.15s ease;
+}
+
+.marked-quick-chip:hover,
+.marked-quick-chip.active {
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.book-tab-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.book-tab-item.is-progress {
+  border-color: #0d9488;
+  background: linear-gradient(180deg, #f0fdfa 0%, #ccfbf1 100%);
+  color: #115e59;
+}
+
+.book-tab-item.is-progress.active {
+  border-color: #0f766e;
+  background: linear-gradient(180deg, #ccfbf1 0%, #99f6e4 100%);
+}
+
+.tab-progress-pin {
+  margin-left: 3px;
+  font-size: 0.88rem;
+}
+
+.tab-memo-pill {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #92400e;
+  background: rgba(254, 243, 199, 0.95);
+  border: 1px solid rgba(217, 119, 6, 0.45);
+  border-radius: 999px;
+  padding: 1px 7px;
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.page-memo-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px 0;
+  padding: 8px 14px;
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2px dashed #d97706;
+  border-radius: 12px 6px 12px 6px / 6px 12px 6px 12px;
+  color: #78350f;
+  font-size: 0.98rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.page-memo-banner:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(217, 119, 6, 0.2);
+}
+
+.memo-banner-edit {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #b45309;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* 標記與註記彈窗 */
+.page-mark-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 20, 10, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+}
+
+.page-mark-modal-dialog {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(180deg, #fffdf7 0%, #fef8e8 100%);
+  border: 3px solid #6b431e;
+  border-radius: 20px 10px 22px 12px / 12px 22px 10px 20px;
+  box-shadow: 0 8px 0 #5c3818, 0 18px 40px rgba(0, 0, 0, 0.28);
+  padding: 22px 24px;
+  color: #4a280d;
+}
+
+.page-mark-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.page-mark-modal-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #78350f;
+}
+
+.page-mark-close-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
+  color: #78350f;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.page-mark-modal-subtitle {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #5c3818;
+  background: rgba(251, 191, 36, 0.18);
+  padding: 6px 12px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.page-mark-input-label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #5c3818;
+  margin-bottom: 8px;
+}
+
+.page-mark-memo-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  font-weight: 700;
+  color: #3e220a;
+  background: #ffffff;
+  border: 2.5px solid #d97706;
+  border-radius: 10px;
+  outline: none;
+  margin-bottom: 18px;
+}
+
+.page-mark-memo-input:focus {
+  border-color: #b45309;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+}
+
+.page-mark-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.page-mark-modal-actions button {
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  font-family: inherit;
+  cursor: pointer;
+  border: 2px solid #6b431e;
+}
+
+.page-mark-btn-save {
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+  color: #ffffff;
+  border-color: #78350f !important;
+  box-shadow: 0 3px 0 #78350f;
+}
+
+.page-mark-btn-cancel {
+  background: #f5efe6;
+  color: #5c3818;
+}
+
+.page-mark-btn-remove {
+  margin-right: auto;
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #b91c1c !important;
+}
+
+[data-theme="dark"] .reading-progress-banner {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  border-color: #475569;
+}
+
+[data-theme="dark"] .progress-banner-title,
+[data-theme="dark"] .marked-strip-label {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .page-mark-modal-dialog {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+[data-theme="dark"] .page-mark-modal-header h3,
+[data-theme="dark"] .page-mark-modal-subtitle,
+[data-theme="dark"] .page-mark-input-label {
+  color: #fef3c7;
+}
+
+[data-theme="dark"] .page-mark-memo-input {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+
