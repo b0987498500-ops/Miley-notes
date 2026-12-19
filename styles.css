@@ -7602,6 +7602,8 @@ html.is-pwa-standalone .main-container {
   justify-content: center;
   z-index: 9999;
   padding: 16px;
+  opacity: 1 !important;
+  pointer-events: auto !important;
 }
 
 .page-mark-modal-dialog {
@@ -7613,6 +7615,7 @@ html.is-pwa-standalone .main-container {
   box-shadow: 0 8px 0 #5c3818, 0 18px 40px rgba(0, 0, 0, 0.28);
   padding: 22px 24px;
   color: #4a280d;
+  transform: none !important;
 }
 
 .page-mark-modal-header {

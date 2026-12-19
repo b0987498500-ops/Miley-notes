@@ -148,8 +148,8 @@ window.openPageMarkModal = function(noteId) {
   const noteTitle = note ? note.title : "這一頁筆記";
 
   const modalHtml = `
-    <div id="page-mark-modal" class="modal-backdrop-custom page-mark-modal-backdrop" onclick="if(event.target===this) closePageMarkModal()">
-      <div class="modal-dialog-custom page-mark-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="page-mark-modal-title">
+    <div id="page-mark-modal" class="modal-backdrop-custom active page-mark-modal-backdrop" onclick="if(event.target===this) closePageMarkModal()">
+      <div class="modal-dialog-custom page-mark-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="page-mark-modal-title" onclick="event.stopPropagation()">
         <div class="page-mark-modal-header">
           <h3 id="page-mark-modal-title"><i class="fa-solid fa-star"></i> 標記這頁＆寫個小註記</h3>
           <button type="button" class="page-mark-close-btn" onclick="closePageMarkModal()" aria-label="關閉"><i class="fa-solid fa-xmark"></i></button>
@@ -1703,12 +1703,12 @@ function createOpenBookHtml(filtered, pageIdx) {
           data-note-id="${note.id}"
           onclick="goToPage(${idx})" 
           title="${escapeHtml(note.title)}${memo ? `｜📝 註記：${escapeHtml(memo)}` : ''}${isProg ? '｜📍 目前讀到這' : ''}">
+          ${memo ? `<span class="tab-memo-pill">${escapeHtml(memo)}</span>` : ''}
           <span class="tab-page-num">
             <i class="fa-solid fa-bookmark"></i> 第 ${idx + 1} 頁
             ${marked ? '<span class="tab-mark-star" title="已標記考前重點">⭐</span>' : ''}
             ${isProg ? '<span class="tab-progress-pin" title="目前閱讀進度">📍</span>' : ''}
           </span>
-          ${memo ? `<span class="tab-memo-pill">${escapeHtml(memo)}</span>` : ''}
         </button>
       `;
       }).join('')}
