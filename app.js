@@ -45,13 +45,92 @@ try {
 // 🚪 麥麥筆記自訂手帳資料庫與【錯題傳送門】跨站同步系統
 // ========================================================
 
+function buildFallbackQuizForCustomNote(note) {
+  if (!note) return [];
+  if (Array.isArray(note.quiz) && note.quiz.length > 0) return note.quiz;
+
+  const title = (note.title || "本頁重點").replace(/\*\*/g, "").trim();
+  const rawConcepts = Array.isArray(note.coreConcepts) && note.coreConcepts.length > 0
+    ? note.coreConcepts.join("；")
+    : (note.concept || title);
+  const cleanConcept = String(rawConcepts)
+    .replace(/\*\*/g, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/^💡\s*/, "")
+    .trim();
+  const shortKey = cleanConcept.length > 85 ? cleanConcept.slice(0, 82) + "..." : cleanConcept;
+
+  const distractors = [
+    {
+      text: `【${title}】的重點與本頁觀念完全相反，作答時應一律反向判斷`,
+      explanation: `錯誤：本頁重點明確整理了「${shortKey}」，不可反向誤判。`
+    },
+    {
+      text: `此觀念僅屬補充閒談，在段考與會考命題中不會出現任何關聯`,
+      explanation: `錯誤：此則為從錯題本精選匯入的高頻核心考點，務必熟記「${shortKey}」。`
+    },
+    {
+      text: `遇到相關題型時不需考慮條件限制，可直接忽略題幹所有線索`,
+      explanation: `錯誤：解題仍須緊扣題幹條件並對照「${shortKey}」才能正確判斷。`
+    }
+  ];
+
+  const correctOpt = {
+    text: shortKey,
+    explanation: `正確！本頁核心重點即為「${shortKey}」。`
+  };
+
+  // 依筆記 id 決定正確選項位置 (A/B/C/D)，避免永遠都在同一選項
+  let hash = 0;
+  const idStr = String(note.id || title);
+  for (let i = 0; i < idStr.length; i++) hash = (hash * 31 + idStr.charCodeAt(i)) >>> 0;
+  const correctPos = hash % 4;
+
+  const prefixes = ["A", "B", "C", "D"];
+  const options = [];
+  let dIdx = 0;
+  for (let i = 0; i < 4; i++) {
+    if (i === correctPos) {
+      options.push({
+        prefix: prefixes[i],
+        text: correctOpt.text,
+        correct: true,
+        explanation: correctOpt.explanation
+      });
+    } else {
+      const d = distractors[dIdx++];
+      options.push({
+        prefix: prefixes[i],
+        text: d.text,
+        correct: false,
+        explanation: d.explanation
+      });
+    }
+  }
+
+  return [
+    {
+      question: `關於【${title}】的筆記重點複習，下列何者敘述正確？`,
+      options
+    }
+  ];
+}
+
 /**
- * 取得使用者自訂傳送門筆記 (存於 localStorage)
+ * 取得使用者自訂傳送門筆記 (存於 localStorage)，若缺少隨堂題目則自動補齊
  */
 function getCustomNotes() {
   try {
     const raw = localStorage.getItem("maimai_custom_notes");
-    return raw ? JSON.parse(raw) : [];
+    const list = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(list)) return [];
+    return list.map(n => {
+      if (!n || typeof n !== "object") return n;
+      if (!Array.isArray(n.quiz) || n.quiz.length === 0) {
+        return { ...n, quiz: buildFallbackQuizForCustomNote(n) };
+      }
+      return n;
+    });
   } catch (e) {
     console.error("解析自訂筆記失敗:", e);
     return [];
@@ -637,6 +716,15 @@ function handleIncomingPortalNote() {
     const conceptParam = urlParams.get("concept") || "";
     const unitParam = urlParams.get("unit") || "錯題精華速記";
     const qidParam = urlParams.get("qid") || "";
+    const quizParam = urlParams.get("quiz") || "";
+
+    let parsedQuiz = null;
+    if (quizParam) {
+      try {
+        const qArr = JSON.parse(quizParam);
+        if (Array.isArray(qArr) && qArr.length > 0) parsedQuiz = qArr;
+      } catch (e) {}
+    }
 
     if (!titleParam && !contentParam) return false;
 
@@ -667,6 +755,7 @@ function handleIncomingPortalNote() {
       createdTime: new Date().toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }),
       sourceQuestionId: qidParam
     };
+    newNote.quiz = parsedQuiz || buildFallbackQuizForCustomNote(newNote);
 
     let customList = getCustomNotes();
     const isDupe = customList.some(n => n.title === newNote.title && JSON.stringify(n.coreConcepts) === JSON.stringify(newNote.coreConcepts));
