@@ -557,8 +557,21 @@ function saveDeletedNoteIds(ids) {
 function getRawAllNotesData() {
   const baseList = (typeof NOTES_DATA !== "undefined" && Array.isArray(NOTES_DATA)) ? NOTES_DATA : [];
   const customList = getCustomNotes();
-  return [...customList, ...baseList];
+  return [...baseList, ...customList];
 }
+
+window.restoreAllDeletedNotes = function() {
+  const deleted = getDeletedNoteIds();
+  if (!deleted || deleted.length === 0) return;
+  saveDeletedNoteIds([]);
+  if (window.NotesCloudSync) {
+    window.NotesCloudSync.markLocalModified();
+    window.NotesCloudSync.schedulePush();
+  }
+  renderNotes();
+  updateTabCounts();
+  showToast(`♻️ 已還原 ${deleted.length} 筆筆記！`);
+};
 
 /**
  * 取得全站整合筆記清單 (自動過濾已放入回收桶之筆記)
@@ -828,10 +841,10 @@ function handleIncomingPortalNote() {
       }
     }
 
-    // 自動切換至對應手帳與科目，並置於第一頁
+    // 自動切換至對應手帳與科目，並置於剛新增的那一頁（最後一頁）
     currentStage = stageParam;
     currentSubject = subjParam;
-    currentPage = 0;
+    currentPage = Math.max(0, getFilteredNotes().length - 1);
 
     // 清除 URL 參數防重整重複加入
     try {
@@ -1682,14 +1695,18 @@ function renderNotes() {
   const dataList = getAllNotesData();
   const filtered = getFilteredNotes();
 
-  // 更新統計文字
+  // 更新統計文字（若有已刪除筆記，附上還原救援按鈕）
   if (statsLabel) {
     const subjName = SUBJECT_NAMES[currentSubject] || currentSubject;
     const stagePrefix = currentStage === "review" ? "【第 1～4 冊 複習手帳】" : "【第 5～6 冊 進度手帳】";
+    const deletedCnt = getDeletedNoteIds().length;
+    const restoreBtnHtml = deletedCnt > 0
+      ? ` <button type="button" class="restore-deleted-chip" onclick="restoreAllDeletedNotes()" title="還原先前誤刪的筆記">♻️ 還原已刪除筆記 (${deletedCnt})</button>`
+      : "";
     if (currentViewMode === "book" && filtered.length > 0) {
-      statsLabel.innerHTML = `<i class="fa-solid fa-book-open"></i> ${stagePrefix} 正在閱讀【${subjName}】第 <b>${currentPage + 1}</b> 頁 / 共 <b>${filtered.length}</b> 頁`;
+      statsLabel.innerHTML = `<i class="fa-solid fa-book-open"></i> ${stagePrefix} 正在閱讀【${subjName}】第 <b>${currentPage + 1}</b> 頁 / 共 <b>${filtered.length}</b> 頁${restoreBtnHtml}`;
     } else {
-      statsLabel.innerHTML = `<i class="fa-solid fa-bookmark"></i> ${stagePrefix} 目前顯示 <b>${filtered.length}</b> 則重點筆記 ${currentSubject !== "all" ? `（學科：${subjName}）` : ""}`;
+      statsLabel.innerHTML = `<i class="fa-solid fa-bookmark"></i> ${stagePrefix} 目前顯示 <b>${filtered.length}</b> 則重點筆記 ${currentSubject !== "all" ? `（學科：${subjName}）` : ""}${restoreBtnHtml}`;
     }
   }
 
