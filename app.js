@@ -196,6 +196,8 @@ function getCustomNotes() {
 const MARKED_PAGES_KEY = "maimai_marked_pages_v1";
 const PAGE_MEMOS_KEY = "maimai_page_memos_v1";
 const READING_PROGRESS_KEY = "maimai_reading_progress_v1";
+const AUTO_PROGRESS_KEY = "maimai_auto_progress_enabled_v1";
+const LAST_VIEW_STATE_KEY = "maimai_last_view_state_v1";
 const SENT_QUIZZES_KEY = "maimai_sent_quizzes_v1";
 const PENDING_MISTAKES_KEY = "miley_notes_pending_mistakes_v1";
 const WRONG_BOOK_URL = "https://b0987498500-ops.github.io/Miley-wrong-book/";
@@ -398,6 +400,79 @@ window.toggleProgressBookmark = function(noteId) {
   } catch (e) {
     console.warn("儲存閱讀進度失敗:", e);
   }
+  if (window.NotesCloudSync) {
+    window.NotesCloudSync.markLocalModified();
+    window.NotesCloudSync.schedulePush();
+  }
+  renderNotes();
+};
+
+function isAutoProgressEnabled() {
+  try {
+    return localStorage.getItem(AUTO_PROGRESS_KEY) === "true";
+  } catch (e) {
+    return false;
+  }
+}
+
+function saveLastViewState(stage, subject) {
+  try {
+    localStorage.setItem(LAST_VIEW_STATE_KEY, JSON.stringify({
+      stage: stage || "review",
+      subject: subject || "all"
+    }));
+  } catch (e) {}
+}
+
+function getLastViewState() {
+  try {
+    const raw = localStorage.getItem(LAST_VIEW_STATE_KEY);
+    const obj = raw ? JSON.parse(raw) : null;
+    if (obj && typeof obj === "object") return obj;
+  } catch (e) {}
+  return null;
+}
+
+function setReadingProgressForCurrentView(note, pageIdx) {
+  if (!note || !note.id) return;
+  const map = getReadingProgressMap();
+  const key = getProgressScopeKey(currentStage, currentSubject);
+  const existing = map[key];
+  if (existing && existing.noteId === note.id && existing.pageIdx === pageIdx) return;
+
+  map[key] = {
+    noteId: note.id,
+    pageIdx: typeof pageIdx === "number" ? pageIdx : currentPage,
+    title: note.title || ""
+  };
+  try {
+    localStorage.setItem(READING_PROGRESS_KEY, JSON.stringify(map));
+  } catch (e) {
+    console.warn("儲存自動閱讀進度失敗:", e);
+  }
+  if (window.NotesCloudSync) {
+    window.NotesCloudSync.markLocalModified();
+    window.NotesCloudSync.schedulePush();
+  }
+}
+
+window.toggleAutoProgress = function() {
+  const nextVal = !isAutoProgressEnabled();
+  try {
+    localStorage.setItem(AUTO_PROGRESS_KEY, nextVal ? "true" : "false");
+  } catch (e) {}
+
+  if (nextVal) {
+    const filtered = getFilteredNotes();
+    const curNote = filtered[currentPage];
+    if (curNote) {
+      setReadingProgressForCurrentView(curNote, currentPage);
+    }
+    showToast("🔄 已開啟自動進度！看到哪一頁就自動記到哪一頁");
+  } else {
+    showToast("⏸️ 已關閉自動進度（仍可手動點「進度標籤」）");
+  }
+
   if (window.NotesCloudSync) {
     window.NotesCloudSync.markLocalModified();
     window.NotesCloudSync.schedulePush();
@@ -913,6 +988,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initTheme();
   initFontScale();
+  if (!window.location.hash && !new URLSearchParams(window.location.search).get("action")) {
+    const lastView = getLastViewState();
+    if (lastView) {
+      if (lastView.stage === "review" || lastView.stage === "progress") currentStage = lastView.stage;
+      if (["all", "math", "science", "chinese", "social", "english"].includes(lastView.subject)) {
+        currentSubject = lastView.subject;
+        document.querySelectorAll(".subject-tab-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.subject === currentSubject);
+        });
+      }
+    }
+  }
   initStageSwitcher();
   initEventListeners();
   initPWA();
@@ -1046,6 +1133,7 @@ function setStage(stage) {
   }
 
   currentPage = getSavedProgressPageIndex(currentStage, currentSubject, getFilteredNotes());
+  saveLastViewState(currentStage, currentSubject);
   renderNotes();
 }
 
@@ -1085,6 +1173,7 @@ function initEventListeners() {
       btn.classList.add("active");
       currentSubject = btn.dataset.subject;
       currentPage = getSavedProgressPageIndex(currentStage, currentSubject, getFilteredNotes()); // 切換科目時接續上次進度頁（無進度則從第 1 頁開始）
+      saveLastViewState(currentStage, currentSubject);
       renderNotes();
     });
   });
@@ -1233,6 +1322,13 @@ function flipToPage(newIndex, direction) {
   setTimeout(() => {
     flipDirection = direction;
     currentPage = newIndex;
+    if (isAutoProgressEnabled()) {
+      const filtered = getFilteredNotes();
+      if (filtered[newIndex]) {
+        setReadingProgressForCurrentView(filtered[newIndex], newIndex);
+      }
+    }
+    saveLastViewState(currentStage, currentSubject);
     renderNotes();
     scrollToBookTop();
 
@@ -2120,6 +2216,12 @@ function createOpenBookHtml(filtered, pageIdx) {
                 title="${isCurrentProgress ? '點擊取消進度標籤' : '設為目前讀到這頁，下次直接從這頁開始'}">
                 <i class="fa-solid fa-location-dot"></i> ${isCurrentProgress ? '讀到這頁' : '進度標籤'}
               </button>
+              <button type="button" class="book-top-btn auto-progress-btn ${isAutoProgressEnabled() ? 'is-auto-on' : ''}" 
+                aria-pressed="${isAutoProgressEnabled() ? 'true' : 'false'}"
+                onclick="toggleAutoProgress()" 
+                title="開啟後翻到哪一頁就自動記為進度，關掉網站重開也會回到這頁">
+                <i class="fa-solid fa-rotate"></i> 自動進度：${isAutoProgressEnabled() ? '開' : '關'}
+              </button>
               <button class="book-top-btn" onclick="prevPage()" ${pageIdx === 0 ? 'disabled' : ''} title="上一頁">
                 <i class="fa-solid fa-chevron-left"></i> 上一頁
               </button>
@@ -2705,6 +2807,7 @@ window.NotesCloudSync = {
       markedPages: getMarkedPages(),
       pageMemos: getPageMemos(),
       readingProgress: getReadingProgressMap(),
+      autoProgressEnabled: isAutoProgressEnabled(),
       deletedIds: getDeletedNoteIds(),
       sentQuizzes: getSentQuizzes()
     };
@@ -2846,6 +2949,13 @@ window.NotesCloudSync = {
         if (JSON.stringify(cloudProg) !== JSON.stringify(localProg)) {
           localStorage.setItem(READING_PROGRESS_KEY, JSON.stringify(cloudProg));
           changed = true;
+        }
+        if (typeof cloud.autoProgressEnabled === "boolean") {
+          const curAuto = isAutoProgressEnabled();
+          if (cloud.autoProgressEnabled !== curAuto) {
+            localStorage.setItem(AUTO_PROGRESS_KEY, cloud.autoProgressEnabled ? "true" : "false");
+            changed = true;
+          }
         }
         if (cloudTs > localTs) {
           localStorage.setItem(this.LOCAL_MODIFIED_KEY, String(cloudTs));
