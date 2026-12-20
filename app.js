@@ -158,15 +158,25 @@ function buildFallbackQuizForCustomNote(note) {
   return [];
 }
 
+function getPortalNoteTimestamp(note) {
+  if (!note) return 0;
+  if (typeof note.id === "string" && note.id.startsWith("portal-")) {
+    const ts = parseInt(note.id.replace("portal-", ""), 10);
+    if (!isNaN(ts)) return ts;
+  }
+  return 0;
+}
+
 /**
- * 取得使用者自訂傳送門筆記 (存於 localStorage)，若缺少隨堂題目或為舊罐頭題則自動升級補齊
+ * 取得使用者自訂傳送門筆記 (存於 localStorage)，依加入時間由早到晚排序（FIFO），若缺少隨堂題目則自動補齊
  */
 function getCustomNotes() {
   try {
     const raw = localStorage.getItem("maimai_custom_notes");
     const list = raw ? JSON.parse(raw) : [];
     if (!Array.isArray(list)) return [];
-    return list.map(n => {
+    const sorted = [...list].sort((a, b) => getPortalNoteTimestamp(a) - getPortalNoteTimestamp(b));
+    return sorted.map(n => {
       if (!n || typeof n !== "object") return n;
       const upgradedQuiz = buildFallbackQuizForCustomNote(n);
       if (upgradedQuiz && upgradedQuiz.length > 0) {
@@ -833,7 +843,7 @@ function handleIncomingPortalNote() {
     let customList = getCustomNotes();
     const isDupe = customList.some(n => n.title === newNote.title && JSON.stringify(n.coreConcepts) === JSON.stringify(newNote.coreConcepts));
     if (!isDupe) {
-      customList.unshift(newNote);
+      customList.push(newNote);
       localStorage.setItem("maimai_custom_notes", JSON.stringify(customList));
       if (window.NotesCloudSync) {
         window.NotesCloudSync.markLocalModified();
@@ -2808,7 +2818,8 @@ window.NotesCloudSync = {
         const key = n.id;
         if (!customMap.has(key)) customMap.set(key, n);
       });
-      const mergedCustom = Array.from(customMap.values());
+      const mergedCustom = Array.from(customMap.values())
+        .sort((a, b) => getPortalNoteTimestamp(a) - getPortalNoteTimestamp(b));
       if (JSON.stringify(mergedCustom) !== JSON.stringify(localCustom)) {
         localStorage.setItem("maimai_custom_notes", JSON.stringify(mergedCustom));
         changed = true;
