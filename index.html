@@ -32,8 +32,7 @@
           window.matchMedia('(display-mode: minimal-ui)').matches
         )) ||
           window.navigator.standalone === true ||
-          window.location.search.indexOf('source=pwa') !== -1 ||
-          localStorage.getItem('miley_notes_pwa_installed') === 'true';
+          window.location.search.indexOf('source=pwa') !== -1;
 
         if (isPWA) {
           document.documentElement.classList.add('is-pwa-standalone');
@@ -49,7 +48,7 @@
           window.location.reload();
         });
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('sw.js?v=144').then(function (reg) {
+          navigator.serviceWorker.register('sw.js?v=145').then(function (reg) {
             if (typeof reg.update === 'function') reg.update();
           }).catch(function (err) {
             console.warn('SW register error:', err);
@@ -75,7 +74,7 @@
   <!-- Canvas Confetti for Celebration Effects -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <!-- Project Stylesheet with Cache Buster -->
-  <link rel="stylesheet" href="styles.css?v=3.4.5">
+  <link rel="stylesheet" href="styles.css?v=3.4.6">
 </head>
 
 <body>
@@ -103,6 +102,12 @@
         <i class="fa-solid fa-arrow-up-right-from-square portal-arrow-icon"
           style="font-size: 0.72rem; opacity: 0.85;"></i>
       </a>
+
+      <!-- ☁️ 跨裝置雲端同步按鈕 -->
+      <button id="btn-cloud-sync" class="top-sync-btn" title="跨裝置雲端即時同步（手機／電腦）" onclick="NotesCloudSync.forceSync()">
+        <i class="fa-solid fa-cloud-arrow-up sync-icon"></i>
+        <span id="cloud-sync-label">雲端同步</span>
+      </button>
 
       <!-- PWA Install Button (頂部木牌安裝按鈕，已安裝App時自動隱藏) -->
       <button id="btn-top-install" class="top-install-btn" title="安裝 麥麥筆記 App 到手機或電腦" onclick="triggerPWAInstall()">
@@ -442,7 +447,7 @@
 
   <!-- Scripts with Cache Buster -->
   <script src="notes_data.js?v=2.9.0"></script>
-  <script src="app.js?v=2.9.2"></script>
+  <script src="app.js?v=2.9.3"></script>
 </body>
 
 </html>

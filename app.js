@@ -254,6 +254,10 @@ function savePageMarkAndMemo(noteId, marked, memoText) {
   } catch (e) {
     console.warn("儲存頁面註記失敗:", e);
   }
+  if (window.NotesCloudSync) {
+    window.NotesCloudSync.markLocalModified();
+    window.NotesCloudSync.schedulePush();
+  }
 }
 
 window.closePageMarkModal = function() {
@@ -384,6 +388,10 @@ window.toggleProgressBookmark = function(noteId) {
   } catch (e) {
     console.warn("儲存閱讀進度失敗:", e);
   }
+  if (window.NotesCloudSync) {
+    window.NotesCloudSync.markLocalModified();
+    window.NotesCloudSync.schedulePush();
+  }
   renderNotes();
 };
 
@@ -483,6 +491,10 @@ window.sendQuizToWrongBook = function(noteId, qIdx) {
       localStorage.setItem(SENT_QUIZZES_KEY, JSON.stringify(sent));
     }
   } catch (e) {}
+  if (window.NotesCloudSync) {
+    window.NotesCloudSync.markLocalModified();
+    window.NotesCloudSync.schedulePush();
+  }
 
   // 3. 更新按鈕狀態並提供直接前往錯題網站複習的連結
   const importUrl = getWrongBookImportUrl(payload);
@@ -670,6 +682,11 @@ window.executeDeleteCurrentNote = function() {
   renderNotes();
   updateTabCounts();
 
+  if (window.NotesCloudSync) {
+    window.NotesCloudSync.markLocalModified();
+    window.NotesCloudSync.schedulePush();
+  }
+
   // 提示本頁筆記已成功刪除
   showToast("🍃 本頁筆記已成功刪除");
 };
@@ -805,6 +822,10 @@ function handleIncomingPortalNote() {
     if (!isDupe) {
       customList.unshift(newNote);
       localStorage.setItem("maimai_custom_notes", JSON.stringify(customList));
+      if (window.NotesCloudSync) {
+        window.NotesCloudSync.markLocalModified();
+        window.NotesCloudSync.schedulePush();
+      }
     }
 
     // 自動切換至對應手帳與科目，並置於第一頁
@@ -876,6 +897,9 @@ document.addEventListener("DOMContentLoaded", () => {
     currentPage = getSavedProgressPageIndex(currentStage, currentSubject, getFilteredNotes());
   }
   renderNotes();
+  if (window.NotesCloudSync) {
+    window.NotesCloudSync.init();
+  }
 
   // 支援 URL 參數與 Hash 滾動跳轉 (例如 ?scroll=800 或 ?scroll=bottom 或 ?test_visible=1)
   const urlParams = new URLSearchParams(window.location.search);
@@ -2524,7 +2548,7 @@ function initPWA() {
   }
 }
 
-// 更新安裝按鈕與提示列能見度（處於 Standalone 獨立 App 模式時全面自動隱藏）
+// 更新安裝按鈕與提示列能見度（僅在真正 Standalone 獨立 App 視窗模式時自動隱藏）
 function updatePWAInstallVisibility() {
   const isStandalone = (window.matchMedia && (
                           window.matchMedia('(display-mode: standalone)').matches ||
@@ -2532,8 +2556,7 @@ function updatePWAInstallVisibility() {
                           window.matchMedia('(display-mode: minimal-ui)').matches
                         )) ||
                         window.navigator.standalone === true ||
-                        window.location.search.indexOf('source=pwa') !== -1 ||
-                        localStorage.getItem('miley_notes_pwa_installed') === 'true';
+                        window.location.search.indexOf('source=pwa') !== -1;
 
   if (isStandalone) {
     document.documentElement.classList.add("is-pwa-standalone");
@@ -2568,6 +2591,7 @@ window.triggerPWAInstall = function() {
     const iosModal = document.getElementById("iosInstallModal");
     if (iosModal) {
       iosModal.classList.remove("hidden");
+      iosModal.classList.add("active");
     } else {
       alert("📲 請點擊 Safari 底部「分享」按鈕 📤 ➜ 滑動選擇「加入主畫面 ➕」即可！");
     }
@@ -2578,6 +2602,7 @@ window.triggerPWAInstall = function() {
   const guideModal = document.getElementById("androidInstallGuideModal");
   if (guideModal) {
     guideModal.classList.remove("hidden");
+    guideModal.classList.add("active");
   } else {
     alert("📲 請點擊瀏覽器右上角選單 ⋮ ➜ 選擇「安裝應用程式」或「加到主畫面」即可安裝！");
   }
@@ -2599,6 +2624,254 @@ window.dismissPWABanner = function() {
 window.closeModalOnBackdrop = function(e, modalId) {
   if (e && e.target && e.target.id === modalId) {
     const modal = document.getElementById(modalId);
-    if (modal) modal.classList.add("hidden");
+    if (modal) {
+      modal.classList.remove("active");
+      modal.classList.add("hidden");
+    }
+  }
+};
+
+// ========================================================
+// ☁️ 跨裝置即時雲端同步模組 (Supabase: 筆記/標記/註記/進度)
+// ========================================================
+window.NotesCloudSync = {
+  SUPABASE_URL: "https://gkablmvucuvokkebmaeq.supabase.co",
+  SUPABASE_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdrYWJsbXZ1Y3V2b2trZWJtYWVxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk5ODQzNzcsImV4cCI6MjEwNTU2MDM3N30.t9cqObH7T4m7s-N4yoApsPnlMxnAJe6V_12K6mXvMnw",
+  SYNC_DOC_ID: "miley_notes_primary_sync",
+  LOCAL_MODIFIED_KEY: "maimai_notes_local_modified_ts",
+  isSyncing: false,
+  pushTimer: null,
+  initialized: false,
+
+  markLocalModified: function() {
+    try {
+      localStorage.setItem(this.LOCAL_MODIFIED_KEY, String(Date.now()));
+    } catch (e) {}
+  },
+
+  getLocalModifiedTs: function() {
+    try {
+      return parseInt(localStorage.getItem(this.LOCAL_MODIFIED_KEY) || "0", 10) || 0;
+    } catch (e) {
+      return 0;
+    }
+  },
+
+  updateSyncBadge: function(text, isBusy) {
+    const btn = document.getElementById("btn-cloud-sync");
+    const label = document.getElementById("cloud-sync-label");
+    if (label && text) label.textContent = text;
+    if (btn) btn.classList.toggle("is-syncing", !!isBusy);
+  },
+
+  buildPayload: function() {
+    let customNotes = [];
+    try {
+      const raw = localStorage.getItem("maimai_custom_notes");
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(parsed)) customNotes = parsed;
+    } catch (e) {}
+
+    return {
+      timestamp: this.getLocalModifiedTs() || Date.now(),
+      customNotes,
+      markedPages: getMarkedPages(),
+      pageMemos: getPageMemos(),
+      readingProgress: getReadingProgressMap(),
+      deletedIds: getDeletedNoteIds(),
+      sentQuizzes: getSentQuizzes()
+    };
+  },
+
+  schedulePush: function() {
+    if (this.pushTimer) clearTimeout(this.pushTimer);
+    this.pushTimer = setTimeout(() => {
+      this.pushToCloud(false);
+    }, 450);
+  },
+
+  pushToCloud: async function(showNotify) {
+    if (this.isSyncing) return;
+    this.isSyncing = true;
+    this.updateSyncBadge("同步中...", true);
+    try {
+      const payload = this.buildPayload();
+      const res = await fetch(`${this.SUPABASE_URL}/rest/v1/user_sync_progress`, {
+        method: "POST",
+        headers: {
+          "apikey": this.SUPABASE_KEY,
+          "Authorization": `Bearer ${this.SUPABASE_KEY}`,
+          "Content-Type": "application/json",
+          "Prefer": "resolution=merge-duplicates"
+        },
+        body: JSON.stringify({
+          id: this.SYNC_DOC_ID,
+          device_name: /mobile|iphone|ipad|android/i.test(navigator.userAgent) ? "Mobile" : "Desktop",
+          last_updated: new Date().toISOString(),
+          progress_data: payload
+        })
+      });
+      if (res.ok || res.status === 201 || res.status === 204) {
+        this.updateSyncBadge("已同步", false);
+        if (showNotify) showToast("☁️ 已成功同步至雲端（手機／電腦即時互通）");
+      } else {
+        this.updateSyncBadge("同步重試", false);
+      }
+    } catch (e) {
+      console.warn("Notes cloud push failed:", e);
+      this.updateSyncBadge("離線暫存", false);
+    } finally {
+      this.isSyncing = false;
+    }
+  },
+
+  pullFromCloud: async function(showNotify) {
+    if (this.isSyncing) return;
+    this.isSyncing = true;
+    this.updateSyncBadge("同步中...", true);
+    try {
+      const res = await fetch(`${this.SUPABASE_URL}/rest/v1/user_sync_progress?id=eq.${this.SYNC_DOC_ID}&select=progress_data,last_updated`, {
+        method: "GET",
+        headers: {
+          "apikey": this.SUPABASE_KEY,
+          "Authorization": `Bearer ${this.SUPABASE_KEY}`
+        }
+      });
+      if (!res.ok) {
+        this.updateSyncBadge("已連線", false);
+        return;
+      }
+      const rows = await res.json();
+      if (!Array.isArray(rows) || rows.length === 0 || !rows[0].progress_data) {
+        // 雲端尚無資料，若本機有資料則直接推送建立初始雲端備份
+        this.isSyncing = false;
+        const localPayload = this.buildPayload();
+        if (localPayload.customNotes.length > 0 || localPayload.markedPages.length > 0 || Object.keys(localPayload.readingProgress).length > 0) {
+          await this.pushToCloud(false);
+        } else {
+          this.updateSyncBadge("已同步", false);
+        }
+        return;
+      }
+
+      const cloud = rows[0].progress_data;
+      const cloudTs = Number(cloud.timestamp || 0);
+      const localTs = this.getLocalModifiedTs();
+      let changed = false;
+
+      // 1. 合併 deletedIds（取聯集）
+      const localDeleted = getDeletedNoteIds();
+      const cloudDeleted = Array.isArray(cloud.deletedIds) ? cloud.deletedIds : [];
+      const mergedDeleted = Array.from(new Set([...localDeleted, ...cloudDeleted]));
+      if (mergedDeleted.length !== localDeleted.length) {
+        saveDeletedNoteIds(mergedDeleted);
+        changed = true;
+      }
+
+      // 2. 合併 sentQuizzes（取聯集）
+      const localSent = getSentQuizzes();
+      const cloudSent = Array.isArray(cloud.sentQuizzes) ? cloud.sentQuizzes : [];
+      const mergedSent = Array.from(new Set([...localSent, ...cloudSent]));
+      if (mergedSent.length !== localSent.length) {
+        localStorage.setItem(SENT_QUIZZES_KEY, JSON.stringify(mergedSent));
+      }
+
+      // 3. 合併 customNotes（依 id 或 title 去重，並排除已刪除）
+      let localCustom = [];
+      try {
+        const rawC = localStorage.getItem("maimai_custom_notes");
+        localCustom = rawC ? JSON.parse(rawC) : [];
+        if (!Array.isArray(localCustom)) localCustom = [];
+      } catch (e) { localCustom = []; }
+      const cloudCustom = Array.isArray(cloud.customNotes) ? cloud.customNotes : [];
+
+      const customMap = new Map();
+      [...cloudCustom, ...localCustom].forEach(n => {
+        if (!n || !n.id || mergedDeleted.includes(n.id)) return;
+        const key = n.id;
+        if (!customMap.has(key)) customMap.set(key, n);
+      });
+      const mergedCustom = Array.from(customMap.values());
+      if (JSON.stringify(mergedCustom) !== JSON.stringify(localCustom)) {
+        localStorage.setItem("maimai_custom_notes", JSON.stringify(mergedCustom));
+        changed = true;
+      }
+
+      // 4. 標記這頁、註記與閱讀進度：若雲端較新或本機為空，套用雲端狀態；若本機較新，保留本機並推上雲端
+      const localMarked = getMarkedPages();
+      const cloudMarked = Array.isArray(cloud.markedPages) ? cloud.markedPages : [];
+      const localMemos = getPageMemos();
+      const cloudMemos = (cloud.pageMemos && typeof cloud.pageMemos === "object") ? cloud.pageMemos : {};
+      const localProg = getReadingProgressMap();
+      const cloudProg = (cloud.readingProgress && typeof cloud.readingProgress === "object") ? cloud.readingProgress : {};
+
+      const shouldApplyCloudState = (cloudTs > localTs) || (localTs === 0 && (cloudMarked.length > 0 || Object.keys(cloudMemos).length > 0 || Object.keys(cloudProg).length > 0));
+      if (shouldApplyCloudState) {
+        if (JSON.stringify(cloudMarked) !== JSON.stringify(localMarked)) {
+          localStorage.setItem(MARKED_PAGES_KEY, JSON.stringify(cloudMarked));
+          changed = true;
+        }
+        if (JSON.stringify(cloudMemos) !== JSON.stringify(localMemos)) {
+          localStorage.setItem(PAGE_MEMOS_KEY, JSON.stringify(cloudMemos));
+          changed = true;
+        }
+        if (JSON.stringify(cloudProg) !== JSON.stringify(localProg)) {
+          localStorage.setItem(READING_PROGRESS_KEY, JSON.stringify(cloudProg));
+          changed = true;
+        }
+        if (cloudTs > localTs) {
+          localStorage.setItem(this.LOCAL_MODIFIED_KEY, String(cloudTs));
+        }
+      }
+
+      // 若有新傳送門筆記或更動，刷新畫面與進度頁
+      if (changed) {
+        if (!window.location.hash) {
+          currentPage = getSavedProgressPageIndex(currentStage, currentSubject, getFilteredNotes());
+        }
+        renderNotes();
+        updateTabCounts();
+      }
+
+      // 若本機有比雲端更晚的修改，或是合併出新的傳送門筆記，順手推上雲端
+      if (localTs > cloudTs || mergedCustom.length > cloudCustom.length) {
+        this.isSyncing = false;
+        await this.pushToCloud(false);
+      } else {
+        this.updateSyncBadge("已同步", false);
+      }
+
+      if (showNotify) {
+        showToast("☁️ 雲端同步完成！筆記與標記已更新");
+      }
+    } catch (e) {
+      console.warn("Notes cloud pull failed:", e);
+      this.updateSyncBadge("已連線", false);
+    } finally {
+      this.isSyncing = false;
+    }
+  },
+
+  forceSync: async function() {
+    await this.pullFromCloud(true);
+  },
+
+  init: function() {
+    if (this.initialized) return;
+    this.initialized = true;
+    setTimeout(() => this.pullFromCloud(false), 300);
+    setInterval(() => {
+      if (document.visibilityState === "visible" && !this.isSyncing) {
+        this.pullFromCloud(false);
+      }
+    }, 30000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && !this.isSyncing) {
+        this.pullFromCloud(false);
+      }
+    });
+    window.addEventListener("focus", () => {
+      if (!this.isSyncing) this.pullFromCloud(false);
+    });
   }
 };

@@ -7824,5 +7824,50 @@ html.is-pwa-standalone .main-container {
   background: rgba(127, 29, 29, 0.55);
 }
 
+/* ☁️ 頂部雲端同步按鈕 */
+.top-sync-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 14px 6px 16px 8px / 8px 16px 6px 14px;
+  border: 2.5px solid #0f766e;
+  background: linear-gradient(180deg, #f0fdfa 0%, #ccfbf1 100%);
+  color: #115e59;
+  font-size: 0.9rem;
+  font-weight: 900;
+  box-shadow: 0 3px 0 #115e59, 0 5px 12px rgba(15, 118, 110, 0.16);
+  white-space: nowrap;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.18s ease;
+}
+
+.top-sync-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #ccfbf1 0%, #99f6e4 100%);
+}
+
+.top-sync-btn.is-syncing .sync-icon {
+  animation: pulse 1s infinite;
+}
+
+[data-theme="dark"] .top-sync-btn {
+  background: linear-gradient(180deg, #134e4a 0%, #0f766e 100%);
+  border-color: #5eead4;
+  color: #f0fdfa;
+}
+
+@media (max-width: 768px) {
+  .top-sync-btn {
+    padding: 6px 10px !important;
+    font-size: 0.8rem !important;
+    gap: 4px !important;
+    border-width: 2px !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+
 
 
