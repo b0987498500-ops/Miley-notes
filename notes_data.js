@@ -2216,6 +2216,57 @@ $$\\frac{F_A}{A_A} = \\frac{F_B}{A_B}$$（$P = \\frac{F_\\perp}{A}$，$F_\\perp$
       }
     ]
   },
+  {
+    id: 'science-32',
+    subject: 'science',
+    subjectName: '自然',
+    subjectIcon: 'fa-flask',
+    stage: 'review',
+    stageName: '複習手帳',
+    volume: '第 3 冊',
+    gradeVersion: '八年級上學期（複習第 3 冊）',
+    unit: '物質的基本結構（元素週期表）',
+    title: '元素週期表四大主族（第 1、2、17、18 族元素符號與名稱）',
+    concept: '第 1 族（鹼金屬，不含氫：H、Li、Na、K、Rb、Cs、Fr）、第 2 族（鹼土金屬：Be、Mg、Ca、Sr、Ba、Ra）、第 17 族（鹵素：F、Cl、Br、I、At、Ts）、第 18 族（鈍氣／惰性氣體：He、Ne、Ar、Kr、Xe、Rn、Og）',
+    image: '',
+    imageCaption: '',
+    table: {
+      headers: ['族別', '族名 (點擊翻牌)', '包含元素（符號與中文名稱） (點擊翻牌)'],
+      rows: [
+        [
+          '<b>第 1 族</b>',
+          '★ <b>鹼金屬（不含氫）</b>',
+          '★ <code>H</code> 氫、<code>Li</code> 鋰、<code>Na</code> 鈉、<code>K</code> 鉀、<code>Rb</code> 銣、<code>Cs</code> 銫、<code>Fr</code> 鍅'
+        ],
+        [
+          '<b>第 2 族</b>',
+          '★ <b>鹼土金屬</b>',
+          '★ <code>Be</code> 鈹、<code>Mg</code> 鎂、<code>Ca</code> 鈣、<code>Sr</code> 鍶、<code>Ba</code> 鋇、<code>Ra</code> 鐳'
+        ],
+        [
+          '<b>第 17 族</b>',
+          '★ <b>鹵素</b>',
+          '★ <code>F</code> 氟、<code>Cl</code> 氯、<code>Br</code> 溴、<code>I</code> 碘、<code>At</code> 砈、<code>Ts</code> 鿬'
+        ],
+        [
+          '<b>第 18 族</b>',
+          '★ <b>鈍氣／惰性氣體</b>',
+          '★ <code>He</code> 氦、<code>Ne</code> 氖、<code>Ar</code> 氬、<code>Kr</code> 氪、<code>Xe</code> 氙、<code>Rn</code> 氡、<code>Og</code> 鿫'
+        ]
+      ]
+    },
+    quiz: [
+      {
+        "question": "在元素週期表中，下列哪一組元素的「族名」與所含元素配對完全正確？",
+        "options": [
+          {"prefix": "A", "text": "第 1 族（鹼金屬）：包含氫（H）、鋰（Li）、鈉（Na）、鉀（K）", "correct": false, "explanation": "氫（H）雖位於第 1 族，但屬於非金屬，鹼金屬「不含氫」！"},
+          {"prefix": "B", "text": "第 2 族（鹼土金屬）：包含鈹（Be）、鎂（Mg）、鈣（Ca）、鋇（Ba）", "correct": true, "explanation": "第 2 族為鹼土金屬，包含 Be、Mg、Ca、Sr、Ba、Ra，配對完全正確！"},
+          {"prefix": "C", "text": "第 17 族（鈍氣）：包含氟（F）、氯（Cl）、溴（Br）、碘（I）", "correct": false, "explanation": "第 17 族（F、Cl、Br、I 等）稱為「鹵素」，不是鈍氣。"},
+          {"prefix": "D", "text": "第 18 族（鹵素）：包含氦（He）、氖（Ne）、氬（Ar）、氪（Kr）", "correct": false, "explanation": "第 18 族（He、Ne、Ar、Kr 等）稱為「鈍氣／惰性氣體」，不是鹵素。"}
+        ]
+      }
+    ]
+  },
   // 🏛️ 社會科 (Social Studies) - 複習與進度手帳
   // ==========================================
   {
