@@ -5229,3 +5229,28 @@
   <img src="images/social/traditional_lifestyles_global_map.jpg" alt="傳統生活方式全球分佈圖" style="width: 100%; max-width: 720px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
 </label>
 </details>
+
+---
+
+## 📌 重點 137：馬來西亞 (Malaysia) 地理組成與熱帶雨林氣候圖
+
+### 🏷️ 分類資訊
+* **科目**：社會（地理）
+* **年級版本**：八年級下學期（複習第 4 冊）
+* **單元章節**：東南亞地理（馬來西亞組成與氣候特徵）
+* **核心知識點**：西馬（馬來半島：11 個州＋2 個聯邦直轄區吉隆坡、布城；鄰近馬六甲海峽；北接泰國、南鄰新加坡）、東馬（婆羅洲北部：砂拉越州、沙巴州＋1 個聯邦直轄區納閩；中間隔著南海；神山 4095m、古晉、與汶萊相鄰）、氣候特徵（熱帶雨林氣候・全年高溫 26～28°C・年溫差 < 3°C・全年多雨無明顯乾季、年雨量常破 2,000 mm）
+
+### 📐 馬來西亞地理組成與氣候整理表
+| 項目 / 區域 | 組成與位置特徵 | 考試重點與代表地標 |
+|---|---|---|
+| **西馬（馬來半島）** | **11 個州 ＋ 2 個聯邦直轄區（吉隆坡、布城）** | • **鄰近馬六甲海峽**<br>• **北接泰國、南鄰新加坡**<br>• 城市：檳城、**首都吉隆坡**、布城、馬六甲、新山 |
+| **東馬（婆羅洲北部）** | **砂拉越州、沙巴州 ＋ 1 個聯邦直轄區（納閩）** | • 與西馬中間隔著**南海**<br>• 與**汶萊**、印尼相鄰<br>• 地標城市：古晉 (Kuching)、**神山 (4095m)** |
+| **馬來西亞氣候特徵**<br>（吉隆坡、古晉氣候圖） | **熱帶雨林氣候**<br>(Equatorial Rainforest Climate) | 1. **氣溫特徵**：**全年高溫（月均溫約 26～28°C）、年溫差極小（< 3°C）**<br>2. **雨量特徵**：**全年多雨、無明顯乾季、年雨量常破 2,000 mm** |
+
+<details open>
+<summary>🔍 <b>[馬來西亞地理組成圖]（點擊可展開/收合，點擊下方圖片可原地放大）</b></summary>
+<input type="checkbox" id="zoom-social-137" class="zoom-toggle">
+<label for="zoom-social-137" class="zoom-label">
+  <img src="images/social/malaysia_geography_climate_map.jpg" alt="馬來西亞地理組成圖" style="width: 100%; max-width: 720px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
+</label>
+</details>
