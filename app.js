@@ -3,7 +3,48 @@
  * (精裝立體翻書模式 + 大字清晰版 + 完美遮蔽背誦系統 + 高清插圖燈箱 v1.2.0)
  */
 
-let currentStage = "review"; // "review" (第1~4冊複習手帳) 或 "progress" (第5~6冊進度手帳)
+const STAGE_META = {
+  review: {
+    name: "複習 · 二模筆記本",
+    shortName: "二模複習筆記本",
+    volume: "第 1～4 冊",
+    emoji: "📗",
+    icon: "fa-compass",
+    indicatorHtml: "<b>📗 二模 複習筆記本（第 1～4 冊 第二次模擬考）</b>",
+    prefix: "【第 1～4 冊 二模複習】",
+    emptyTitle: "📗 第 1～4 冊 二模複習筆記本"
+  },
+  review3: {
+    name: "複習 · 三模筆記本",
+    shortName: "三模複習筆記本",
+    volume: "第 1～5 冊",
+    emoji: "📕",
+    icon: "fa-fire",
+    indicatorHtml: "<b>📕 三模 複習筆記本（第 1～5 冊 第三次模擬考）</b>",
+    prefix: "【第 1～5 冊 三模複習】",
+    emptyTitle: "📕 第 1～5 冊 三模複習筆記本"
+  },
+  progress: {
+    name: "進度筆記本",
+    shortName: "進度筆記本",
+    volume: "第 5～6 冊",
+    emoji: "📘",
+    icon: "fa-rocket",
+    indicatorHtml: "<b>📘 進度筆記本（第 5～6 冊 國三學期進度）</b>",
+    prefix: "【第 5～6 冊 進度筆記】",
+    emptyTitle: "📘 第 5～6 冊 進度筆記本"
+  }
+};
+
+function isValidStage(stage) {
+  return stage === "review" || stage === "review3" || stage === "progress";
+}
+
+function getStageMeta(stage) {
+  return STAGE_META[stage] || STAGE_META.review;
+}
+
+let currentStage = "review"; // "review" (二模 1~4冊)、"review3" (三模 1~5冊) 或 "progress" (進度 5~6冊)
 let currentSubject = "all";
 let currentSearch = "";
 let currentPage = 0; // 當前正在閱讀的頁碼 (0-indexed)
@@ -28,13 +69,13 @@ try {
     }
   }
 
-  // 讀取 URL 參數 stage=review 或 stage=progress
+  // 讀取 URL 參數 stage=review、stage=review3 或 stage=progress
   const qStage = urlParams.get("stage");
-  if (qStage === "review" || qStage === "progress") {
+  if (isValidStage(qStage)) {
     currentStage = qStage;
   } else {
     const savedStage = localStorage.getItem("maimai_notes_stage");
-    if (savedStage === "review" || savedStage === "progress") {
+    if (isValidStage(savedStage)) {
       currentStage = savedStage;
     }
   }
@@ -713,7 +754,8 @@ window.openDeleteConfirmModal = function(noteId) {
   pendingDeleteNoteId = noteId;
   const previewEl = document.getElementById("delete-note-preview-title");
   if (previewEl) {
-    const stageName = note.stage === "progress" ? "📙 進度手帳" : "📘 複習手帳";
+    const meta = getStageMeta(note.stage);
+    const stageName = `${meta.emoji} ${meta.shortName}`;
     previewEl.innerHTML = `
       <div class="delete-preview-badge-row">
         <span class="delete-preview-pill pill-stage">${stageName} · ${note.volume || ''}</span>
@@ -887,8 +929,9 @@ function handleIncomingPortalNote() {
     if (!titleParam && !contentParam) return false;
 
     const finalTitle = titleParam || (conceptParam ? conceptParam : "錯題重點速記");
-    const stageName = stageParam === "progress" ? "進度手帳" : "複習手帳";
-    const volume = stageParam === "progress" ? "第 5～6 冊" : "第 1～4 冊";
+    const stageMeta = getStageMeta(stageParam);
+    const stageName = stageMeta.name;
+    const volume = stageMeta.volume;
     const subjectName = SUBJECT_NAMES[subjParam] || "自然";
     const subjectIcon = getSubjectIcon(subjParam);
 
@@ -952,11 +995,12 @@ document.addEventListener("DOMContentLoaded", () => {
   // 🚪 優先檢查並處理來自錯題網站的【筆記傳送門】資料
   handleIncomingPortalNote();
 
-  // 支援 URL Hash 深度連結 (例如 #stage=progress 或 #p=2 或 #social-1)
+  // 支援 URL Hash 深度連結 (例如 #stage=review3 或 #stage=progress 或 #p=2 或 #social-1)
   if (window.location.hash) {
     const hash = window.location.hash.replace("#", "");
-    if (hash.includes("stage=progress")) currentStage = "progress";
-    if (hash.includes("stage=review")) currentStage = "review";
+    if (hash.includes("stage=review3")) currentStage = "review3";
+    else if (hash.includes("stage=progress")) currentStage = "progress";
+    else if (hash.includes("stage=review")) currentStage = "review";
     if (hash.startsWith("p=") || hash.startsWith("page=")) {
       const pNum = parseInt(hash.split("=")[1], 10);
       if (!isNaN(pNum) && pNum > 0) {
@@ -991,7 +1035,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!window.location.hash && !new URLSearchParams(window.location.search).get("action")) {
     const lastView = getLastViewState();
     if (lastView) {
-      if (lastView.stage === "review" || lastView.stage === "progress") currentStage = lastView.stage;
+      if (isValidStage(lastView.stage)) currentStage = lastView.stage;
       if (["all", "math", "science", "chinese", "social", "english"].includes(lastView.subject)) {
         currentSubject = lastView.subject;
         document.querySelectorAll(".subject-tab-btn").forEach(btn => {
@@ -1098,10 +1142,13 @@ function setFontScale(scale) {
   }
 }
 
-// 📚 學習手帳階段切換管理 (複習 1~4 冊 vs. 進度 5~6 冊)
+// 📚 學習手帳階段切換管理 (複習二模 1~4 冊、複習三模 1~5 冊 vs. 進度 5~6 冊)
 function initStageSwitcher() {
   document.getElementById("nb-card-review")?.addEventListener("click", () => {
     setStage("review");
+  });
+  document.getElementById("nb-card-review3")?.addEventListener("click", () => {
+    setStage("review3");
   });
   document.getElementById("nb-card-progress")?.addEventListener("click", () => {
     setStage("progress");
@@ -1110,7 +1157,7 @@ function initStageSwitcher() {
 }
 
 function setStage(stage) {
-  if (stage !== "review" && stage !== "progress") return;
+  if (!isValidStage(stage)) return;
   currentStage = stage;
   try {
     localStorage.setItem("maimai_notes_stage", stage);
@@ -1146,11 +1193,7 @@ function updateStageUI() {
 
   const indicator = document.getElementById("current-stage-indicator");
   if (indicator) {
-    if (currentStage === "review") {
-      indicator.innerHTML = `目前筆記本：<b>📗 複習筆記本（第 1～4 冊 會考總複習）</b>`;
-    } else {
-      indicator.innerHTML = `目前筆記本：<b>📘 進度筆記本（第 5 冊開始 國三進度）</b>`;
-    }
+    indicator.innerHTML = `目前筆記本：${getStageMeta(currentStage).indicatorHtml}`;
   }
 }
 
@@ -1804,7 +1847,7 @@ function renderNotes() {
   // 更新統計文字（若有已刪除筆記，附上還原救援按鈕）
   if (statsLabel) {
     const subjName = SUBJECT_NAMES[currentSubject] || currentSubject;
-    const stagePrefix = currentStage === "review" ? "【第 1～4 冊 複習手帳】" : "【第 5～6 冊 進度手帳】";
+    const stagePrefix = getStageMeta(currentStage).prefix;
     const deletedCnt = getDeletedNoteIds().length;
     const restoreBtnHtml = deletedCnt > 0
       ? ` <button type="button" class="restore-deleted-chip" onclick="restoreAllDeletedNotes()" title="還原先前誤刪的筆記">♻️ 還原已刪除筆記 (${deletedCnt})</button>`
@@ -1824,7 +1867,7 @@ function renderNotes() {
   // 空狀態判斷
   if (filtered.length === 0) {
     const subjName = SUBJECT_NAMES[currentSubject] || "該學科";
-    const stageTitle = currentStage === "review" ? "📘 第 1～4 冊 複習手帳" : "📙 第 5～6 冊 進度手帳";
+    const stageTitle = getStageMeta(currentStage).emptyTitle;
     container.innerHTML = `
       <div class="empty-subject-card">
         <div class="empty-mascot-wrapper">
@@ -1838,7 +1881,7 @@ function renderNotes() {
         </p>
         <div class="empty-action-hint">
           <img src="images/illustrations/sticker_star.png" alt="笑臉星星" class="mini-inline-sticker">
-          <span>1～4 冊自動收錄至「複習手帳」· 5～6 冊自動收錄至「進度手帳」</span>
+          <span>複習 1～5 冊自動收錄至「三模複習筆記本」· 5～6 冊新課堂進度收錄至「進度筆記本」</span>
         </div>
       </div>
     `;
@@ -2187,7 +2230,7 @@ function createOpenBookHtml(filtered, pageIdx) {
           <div class="book-running-head">
             <div class="book-running-left">
               <span class="stage-badge badge-${currentNote.stage || 'review'}">
-                <i class="fa-solid ${currentNote.stage === 'progress' ? 'fa-rocket' : 'fa-compass'}"></i> ${currentNote.stageName || (currentNote.stage === 'progress' ? '進度手帳' : '複習手帳')} · ${currentNote.volume || ''}
+                <i class="fa-solid ${getStageMeta(currentNote.stage).icon}"></i> ${currentNote.stageName || getStageMeta(currentNote.stage).name} · ${currentNote.volume || ''}
               </span>
               <span class="subject-badge badge-${currentNote.subject}">
                 <i class="fa-solid ${getSubjectDisplayIcon(currentNote)}"></i> ${getSubjectDisplayName(currentNote)}
@@ -2410,7 +2453,7 @@ function createNoteCardHtml(note) {
             <i class="fa-solid fa-location-dot"></i> ${getCurrentProgressEntry(currentStage, currentSubject)?.noteId === note.id ? '讀到這頁' : '進度標籤'}
           </button>
           <span class="stage-badge badge-${note.stage || 'review'}">
-            <i class="fa-solid ${note.stage === 'progress' ? 'fa-rocket' : 'fa-compass'}"></i> ${note.stageName || (note.stage === 'progress' ? '進度手帳' : '複習手帳')} · ${note.volume || ''}
+            <i class="fa-solid ${getStageMeta(note.stage).icon}"></i> ${note.stageName || getStageMeta(note.stage).name} · ${note.volume || ''}
           </span>
           <span class="subject-badge badge-${note.subject}">
             <i class="fa-solid ${getSubjectDisplayIcon(note)}"></i> ${getSubjectDisplayName(note)}
@@ -2638,10 +2681,13 @@ function updateTabCounts() {
 
   // 更新筆記本書架上的重點總數計數徽章
   const reviewTotal = dataList.filter(n => (n.stage || "review") === "review").length;
+  const review3Total = dataList.filter(n => n.stage === "review3").length;
   const progressTotal = dataList.filter(n => n.stage === "progress").length;
   const reviewCountEl = document.getElementById("badge-review-total");
+  const review3CountEl = document.getElementById("badge-review3-total");
   const progressCountEl = document.getElementById("badge-progress-total");
   if (reviewCountEl) reviewCountEl.textContent = `${reviewTotal} 則重點`;
+  if (review3CountEl) review3CountEl.textContent = `${review3Total} 則重點`;
   if (progressCountEl) progressCountEl.textContent = `${progressTotal} 則重點`;
 }
 

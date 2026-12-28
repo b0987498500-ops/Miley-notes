@@ -48,7 +48,7 @@
           window.location.reload();
         });
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('sw.js?v=145').then(function (reg) {
+          navigator.serviceWorker.register('sw.js?v=146').then(function (reg) {
             if (typeof reg.update === 'function') reg.update();
           }).catch(function (err) {
             console.warn('SW register error:', err);
@@ -74,7 +74,7 @@
   <!-- Canvas Confetti for Celebration Effects -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <!-- Project Stylesheet with Cache Buster -->
-  <link rel="stylesheet" href="styles.css?v=3.4.8">
+  <link rel="stylesheet" href="styles.css?v=3.4.9">
 </head>
 
 <body>
@@ -162,7 +162,7 @@
       </div>
     </header>
 
-    <!-- Notebook Selector Deck (兩本手帳筆記本：複習 1~4 冊 vs. 進度 5~6 冊) -->
+    <!-- Notebook Selector Deck (三本手帳筆記本：複習二模 1~4 冊、複習三模 1~5 冊、進度 5~6 冊) -->
     <section class="notebook-shelf-container" aria-label="學習手帳筆記本選擇">
       <div class="notebook-shelf-header">
         <div class="shelf-decor-illustration decor-shelf-left" aria-hidden="true">
@@ -173,14 +173,14 @@
           <span>第一步：選擇學習手帳</span>
         </div>
         <h3 class="shelf-title">先選好想看的筆記本，再挑選學科重點 📖</h3>
-        <p class="shelf-subtitle">會考 1～4 冊全觀念複習 · 國三 5～6 冊學期最新進度</p>
+        <p class="shelf-subtitle">複習筆記分為「二模 (1～4 冊)」與「三模 (1～5 冊)」· 進度筆記收錄第 5～6 冊最新進度</p>
         <div class="shelf-decor-illustration decor-shelf-right" aria-hidden="true">
           <img src="images/illustrations/decor_study_globe.png" alt="地球儀裝飾" class="shelf-decor-img">
         </div>
       </div>
 
       <div class="notebook-cards-grid">
-        <!-- 筆記本 1: 複習手帳 (第 1～4 冊) -->
+        <!-- 筆記本 1: 複習 · 二模筆記本 (第 1～4 冊) -->
         <button type="button" class="notebook-card active nb-review-card" data-stage="review" id="nb-card-review"
           aria-pressed="true">
           <div class="nb-leather-band"></div>
@@ -190,16 +190,16 @@
           </div>
           <div class="nb-card-inner">
             <div class="nb-cover-icon-wrap">
-              <span class="nb-cover-emoji">📘</span>
+              <span class="nb-cover-emoji">📗</span>
               <div class="nb-cover-sparkle">✨</div>
             </div>
             <div class="nb-card-details">
               <div class="nb-badge-row">
-                <span class="nb-type-pill pill-review">會考總複習</span>
-                <span class="nb-count-pill" id="badge-review-total">8 則重點</span>
+                <span class="nb-type-pill pill-review">複習 · 二模</span>
+                <span class="nb-count-pill" id="badge-review-total">100 則重點</span>
               </div>
-              <h4 class="nb-book-title">📗 複習 筆記本</h4>
-              <p class="nb-book-desc">第 1～4 冊 · 國中會考觀念總複習</p>
+              <h4 class="nb-book-title">📗 二模 複習筆記本</h4>
+              <p class="nb-book-desc">第 1～4 冊 · 第二次模擬考複習存檔</p>
             </div>
             <img src="images/illustrations/sticker_book.png" alt="書本魔法貼紙" class="nb-floating-sticker nb-sticker-book"
               loading="lazy">
@@ -210,7 +210,37 @@
           </div>
         </button>
 
-        <!-- 筆記本 2: 進度手帳 (第 5～6 冊) -->
+        <!-- 筆記本 2: 複習 · 三模筆記本 (第 1～5 冊) -->
+        <button type="button" class="notebook-card nb-review3-card" data-stage="review3" id="nb-card-review3"
+          aria-pressed="false">
+          <div class="nb-leather-band"></div>
+          <div class="nb-ribbon-bookmark review3-ribbon">
+            <span class="ribbon-tail"></span>
+            <span class="ribbon-text">第 1～5 冊</span>
+          </div>
+          <div class="nb-card-inner">
+            <div class="nb-cover-icon-wrap">
+              <span class="nb-cover-emoji">📕</span>
+              <div class="nb-cover-sparkle">🔥</div>
+            </div>
+            <div class="nb-card-details">
+              <div class="nb-badge-row">
+                <span class="nb-type-pill pill-review3">複習 · 三模</span>
+                <span class="nb-count-pill" id="badge-review3-total">0 則重點</span>
+              </div>
+              <h4 class="nb-book-title">📕 三模 複習筆記本</h4>
+              <p class="nb-book-desc">第 1～5 冊 · 第三次模擬考衝刺複習</p>
+            </div>
+            <img src="images/illustrations/sticker_pencil.png" alt="魔法鉛筆貼紙" class="nb-floating-sticker nb-sticker-book"
+              loading="lazy">
+            <div class="nb-active-stamp">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>正在翻閱</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- 筆記本 3: 進度手帳 (第 5～6 冊) -->
         <button type="button" class="notebook-card nb-progress-card" data-stage="progress" id="nb-card-progress"
           aria-pressed="false">
           <div class="nb-leather-band"></div>
@@ -220,16 +250,16 @@
           </div>
           <div class="nb-card-inner">
             <div class="nb-cover-icon-wrap">
-              <span class="nb-cover-emoji">📙</span>
+              <span class="nb-cover-emoji">📘</span>
               <div class="nb-cover-sparkle">🚀</div>
             </div>
             <div class="nb-card-details">
               <div class="nb-badge-row">
                 <span class="nb-type-pill pill-progress">學期新進度</span>
-                <span class="nb-count-pill" id="badge-progress-total">3 則重點</span>
+                <span class="nb-count-pill" id="badge-progress-total">12 則重點</span>
               </div>
               <h4 class="nb-book-title">📘 進度 筆記本</h4>
-              <p class="nb-book-desc">第 5 冊開始 · 國三學期最新課堂進度</p>
+              <p class="nb-book-desc">第 5～6 冊 · 國三學期最新課堂進度</p>
             </div>
             <img src="images/illustrations/sticker_star.png" alt="星星獎章貼紙" class="nb-floating-sticker nb-sticker-star"
               loading="lazy">
@@ -446,8 +476,8 @@
   </div>
 
   <!-- Scripts with Cache Buster -->
-  <script src="notes_data.js?v=2.9.3"></script>
-  <script src="app.js?v=2.9.6"></script>
+  <script src="notes_data.js?v=2.9.4"></script>
+  <script src="app.js?v=2.9.7"></script>
 </body>
 
 </html>
