@@ -337,3 +337,20 @@
 | **sheep**（綿羊） | **sheep** | **two sheep** |
 | **deer**（鹿） | **deer** | **three deer** |
 | **fish**（魚） | **fish** | **five fish** |
+
+---
+
+## 📌 重點 10：介系詞片語比較（on the wall vs. in the wall）
+
+### 🏷️ 分類資訊
+* **筆記本分類**：複習 · 三模筆記本（第 1～5 冊）
+* **冊數進度**：第 1 冊（七年級上學期）
+* **科目**：英文
+* **單元章節**：空間介系詞辨析
+* **核心知識點**：on the wall（牆上的畫）vs. in the wall（牆上的洞/釘子）
+
+### 📊 on the wall vs. in the wall 比較表
+| 介系詞片語 | 原稿範例 / 位置概念 (翻牌背誦) |
+|---|---|
+| **on the wall** | **牆上的畫** |
+| **in the wall** | **牆上的洞 / 釘子** |
