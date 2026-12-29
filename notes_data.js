@@ -12012,6 +12012,29 @@ $$\\frac{F_A}{A_A} = \\frac{F_B}{A_B}$$（$P = \\frac{F_\\perp}{A}$，$F_\\perp$
         ]
       }
     ]
+  },
+  {
+    id: "english-9",
+    stage: "review3",
+    volume: "第 1 冊",
+    stageName: "複習 · 三模筆記本",
+    subject: "english",
+    subjectName: "英文",
+    subjectIcon: "fa-language",
+    gradeVersion: "七年級上（複習第 1 冊）",
+    unit: "名詞單複數變化",
+    title: "單複數同形（sheep / deer / fish）",
+    concept: "單複數同形：two sheep / three deer / five fish",
+    table: {
+      headers: ["單數名詞", "複數寫法 (點擊翻牌)", "數量範例 (點擊翻牌)"],
+      rows: [
+        ["<b>sheep</b>（綿羊）", "<b>sheep</b>", "<b>two sheep</b>"],
+        ["<b>deer</b>（鹿）", "<b>deer</b>", "<b>three deer</b>"],
+        ["<b>fish</b>（魚）", "<b>fish</b>", "<b>five fish</b>"]
+      ]
+    },
+    image: "",
+    imageCaption: ""
   }
 ];
 

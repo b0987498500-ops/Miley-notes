@@ -319,3 +319,21 @@
 | **受詞 + 原形動詞 (V)** | **make, have, let** | 使役動詞：叫／讓／使某人做某事（**不加 `to`**） | Mom **had** me **clean** my room. |
 | **受詞 + (to) + 原形動詞** | **help** | 準使役動詞：**`to` 可加可不加** | Can you **help** me **(to) carry** this box? |
 | **受詞 + to + 原形動詞** | **want, ask, tell, need, order** | 一般動詞：想要／要求／告訴／需要某人做某事（**一定要加 `to`**） | My dad **told** me **to study** hard. |
+
+---
+
+## 📌 重點 9：單複數同形名詞（sheep / deer / fish）
+
+### 🏷️ 分類資訊
+* **筆記本分類**：複習 · 三模筆記本（第 1～5 冊）
+* **冊數進度**：第 1 冊（七年級上學期）
+* **科目**：英文
+* **單元章節**：名詞單複數變化
+* **核心知識點**：單複數同形：two sheep / three deer / five fish
+
+### 📊 單複數同形名詞比較表
+| 單數名詞 | 複數寫法 (翻牌背誦) | 數量範例 |
+|---|---|---|
+| **sheep**（綿羊） | **sheep** | **two sheep** |
+| **deer**（鹿） | **deer** | **three deer** |
+| **fish**（魚） | **fish** | **five fish** |
