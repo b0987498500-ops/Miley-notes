@@ -211,12 +211,32 @@ function getPortalNoteTimestamp(note) {
 /**
  * 取得使用者自訂傳送門筆記 (存於 localStorage)，依加入時間由早到晚排序（FIFO），若缺少隨堂題目則自動補齊
  */
+function migrateReview3PortalNotes(list) {
+  let migrated = false;
+  const next = list.map(n => {
+    if (n && n.isPortalNote && String(n.gradeVersion || "").startsWith("三模複習") && n.stage !== "review3") {
+      migrated = true;
+      return { ...n, stage: "review3", volume: "第 1～5 冊", stageName: "複習 · 三模筆記本" };
+    }
+    return n;
+  });
+  return { list: next, migrated };
+}
+
 function getCustomNotes() {
   try {
     const raw = localStorage.getItem("maimai_custom_notes");
     const list = raw ? JSON.parse(raw) : [];
     if (!Array.isArray(list)) return [];
-    const sorted = [...list].sort((a, b) => getPortalNoteTimestamp(a) - getPortalNoteTimestamp(b));
+    const { list: migratedList, migrated } = migrateReview3PortalNotes(list);
+    if (migrated) {
+      localStorage.setItem("maimai_custom_notes", JSON.stringify(migratedList));
+      if (window.NotesCloudSync) {
+        window.NotesCloudSync.markLocalModified();
+        window.NotesCloudSync.schedulePush();
+      }
+    }
+    const sorted = [...migratedList].sort((a, b) => getPortalNoteTimestamp(a) - getPortalNoteTimestamp(b));
     return sorted.map(n => {
       if (!n || typeof n !== "object") return n;
       const upgradedQuiz = buildFallbackQuizForCustomNote(n);
@@ -2967,9 +2987,10 @@ window.NotesCloudSync = {
         const key = n.id;
         if (!customMap.has(key)) customMap.set(key, n);
       });
-      const mergedCustom = Array.from(customMap.values())
-        .sort((a, b) => getPortalNoteTimestamp(a) - getPortalNoteTimestamp(b));
-      if (JSON.stringify(mergedCustom) !== JSON.stringify(localCustom)) {
+      const { list: mergedCustom, migrated: cloudMigrated } = migrateReview3PortalNotes(
+        Array.from(customMap.values()).sort((a, b) => getPortalNoteTimestamp(a) - getPortalNoteTimestamp(b))
+      );
+      if (cloudMigrated || JSON.stringify(mergedCustom) !== JSON.stringify(localCustom)) {
         localStorage.setItem("maimai_custom_notes", JSON.stringify(mergedCustom));
         changed = true;
       }
@@ -3017,8 +3038,8 @@ window.NotesCloudSync = {
         updateTabCounts();
       }
 
-      // 若本機有比雲端更晚的修改，或是合併出新的傳送門筆記，順手推上雲端
-      if (localTs > cloudTs || mergedCustom.length > cloudCustom.length) {
+      // 若本機有比雲端更晚的修改，或是合併／遷移出新的傳送門筆記，順手推上雲端
+      if (cloudMigrated || localTs > cloudTs || mergedCustom.length > cloudCustom.length) {
         this.isSyncing = false;
         await this.pushToCloud(false);
       } else {
