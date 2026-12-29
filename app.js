@@ -3057,5 +3057,12 @@ window.NotesCloudSync = {
     window.addEventListener("focus", () => {
       if (!this.isSyncing) this.pullFromCloud(false);
     });
+    window.addEventListener("storage", (e) => {
+      if (e.key === "maimai_custom_notes" || e.key === this.LOCAL_MODIFIED_KEY) {
+        renderNotes();
+        updateTabCounts();
+        this.schedulePush();
+      }
+    });
   }
 };
