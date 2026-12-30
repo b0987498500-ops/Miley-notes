@@ -177,12 +177,253 @@ function findRelatedCurriculumQuiz(note) {
   return (bestNote && bestScore >= 2) ? [bestNote.quiz[0]] : null;
 }
 
+function stripQuizMarkup(str) {
+  return String(str || "")
+    .replace(/<br\s*\/?>/gi, "；")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\$+/g, "")
+    .replace(/\\neq/g, "≠")
+    .replace(/\\times/g, "×")
+    .replace(/\\div/g, "÷")
+    .replace(/\\sqrt\{([^}]+)\}/g, "√$1")
+    .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "($1)/($2)")
+    .replace(/\\[a-zA-Z]+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function hashStringForQuiz(str) {
+  let h = 2166136261;
+  const s = String(str || "");
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+const QUIZ_CONTRAST_PAIRS = [
+  ["毒性高", "毒性低"], ["毒性低", "毒性高"],
+  ["肝臟", "腎臟"], ["腎臟", "肝臟"],
+  ["氨", "尿素"], ["尿素", "氨"],
+  ["左心室", "右心室"], ["右心室", "左心室"],
+  ["左心房", "右心房"], ["右心房", "左心房"],
+  ["動脈", "靜脈"], ["靜脈", "動脈"],
+  ["充氧血", "缺氧血"], ["缺氧血", "充氧血"],
+  ["吸氣", "呼氣"], ["呼氣", "吸氣"],
+  ["收縮", "舒張"], ["舒張", "收縮"],
+  ["上升", "下降"], ["下降", "上升"],
+  ["增加", "減少"], ["減少", "增加"],
+  ["擴大", "縮小"], ["縮小", "擴大"],
+  ["變大", "變小"], ["變小", "變大"],
+  ["變高", "變低"], ["變低", "變高"],
+  ["光合作用", "呼吸作用"], ["呼吸作用", "光合作用"],
+  ["葉綠體", "粒線體"], ["粒線體", "葉綠體"],
+  ["木質部", "韌皮部"], ["韌皮部", "木質部"],
+  ["由下往上", "由上往下"], ["由上往下", "由下往上"],
+  ["主動運輸", "擴散作用"], ["擴散作用", "主動運輸"],
+  ["無性生殖", "有性生殖"], ["有性生殖", "無性生殖"],
+  ["減數分裂", "細胞分裂"], ["細胞分裂", "減數分裂"],
+  ["顯性", "隱性"], ["隱性", "顯性"],
+  ["向光性", "背地性"], ["背地性", "向光性"],
+  ["酸性", "鹼性"], ["鹼性", "酸性"],
+  ["氧化", "還原"], ["還原", "氧化"],
+  ["正比", "反比"], ["反比", "正比"],
+  ["吸熱", "放熱"], ["放熱", "吸熱"],
+  ["物理變化", "化學變化"], ["化學變化", "物理變化"],
+  ["排出體外", "送回心臟"],
+  ["高", "低"], ["低", "高"],
+  ["大", "小"], ["小", "大"],
+  ["多", "少"], ["少", "多"],
+  ["快", "慢"], ["慢", "快"],
+  ["強", "弱"], ["弱", "強"],
+  ["需要", "不需要"], ["不需要", "需要"],
+  ["必須", "不必"], ["不會", "會"], ["不能", "可以"],
+  ["沒有", "具有"], ["無法", "可以"],
+  ["neq", "="], ["≠", "="], ["=", "≠"]
+];
+
+function buildContrastDistractors(correctText, note, count = 3) {
+  const distractors = [];
+  const seen = new Set([correctText]);
+
+  for (const [from, to] of QUIZ_CONTRAST_PAIRS) {
+    if (distractors.length >= count) break;
+    if (correctText.includes(from)) {
+      const mutated = correctText.split(from).join(to);
+      if (mutated !== correctText && !seen.has(mutated)) {
+        seen.add(mutated);
+        distractors.push(mutated);
+      }
+    }
+  }
+
+  const title = stripQuizMarkup(note.title || "本單元重點");
+  const fallbacks = [
+    `此項敘述與「${title}」的作用方向正好相反`,
+    `在「${title}」中，該過程不需要任何能量或媒介即可逆轉`,
+    `此機制僅發生於非生物環境，與「${title}」無關`,
+    `「${title}」的結果會使原本的變化完全停止且不再進行`
+  ];
+  for (const fb of fallbacks) {
+    if (distractors.length >= count) break;
+    if (!seen.has(fb)) {
+      seen.add(fb);
+      distractors.push(fb);
+    }
+  }
+  return distractors.slice(0, count);
+}
+
+function finalizeFourOptions(correctText, distractorTexts, explanationText, seedStr) {
+  const items = [
+    { text: correctText, correct: true, explanation: explanationText },
+    ...distractorTexts.slice(0, 3).map(t => ({
+      text: t,
+      correct: false,
+      explanation: `此敘述與本頁筆記不符。正確觀念應為：${correctText}`
+    }))
+  ];
+  const seed = hashStringForQuiz(seedStr);
+  const rotated = items.map((_, i) => items[(i + (seed % items.length)) % items.length]);
+  const prefixes = ["A", "B", "C", "D"];
+  return rotated.map((opt, idx) => ({
+    prefix: prefixes[idx],
+    text: opt.text,
+    correct: opt.correct,
+    explanation: opt.explanation
+  }));
+}
+
+function generateNoteSpecificQuiz(note) {
+  if (!note) return [];
+  const title = stripQuizMarkup(note.title || "本頁重點");
+  const seedStr = `${note.id || ""}|${title}`;
+
+  // 1. 若筆記含有比較表格 (2 列以上)，優先從表格提煉對應測驗題
+  if (note.table && Array.isArray(note.table.rows) && note.table.rows.length >= 2) {
+    const cleanRows = note.table.rows
+      .map(r => (Array.isArray(r) ? r.map(c => stripQuizMarkup(c)) : []))
+      .filter(r => r.length >= 2 && r[0] && r[1]);
+
+    if (cleanRows.length >= 2) {
+      const targetIdx = hashStringForQuiz(seedStr) % cleanRows.length;
+      const targetRow = cleanRows[targetIdx];
+      const valIdx = targetRow.length >= 3 && targetRow[2] ? 2 : 1;
+      const correctText = targetRow[valIdx].replace(/^★\s*/, "");
+      const otherVals = cleanRows
+        .filter((_, idx) => idx !== targetIdx)
+        .map(r => (r[valIdx] || r[1] || "").replace(/^★\s*/, ""))
+        .filter(v => v && v !== correctText);
+
+      const distractors = [...new Set(otherVals)].slice(0, 3);
+      if (distractors.length < 3) {
+        const extra = buildContrastDistractors(correctText, note, 3 - distractors.length);
+        for (const e of extra) {
+          if (distractors.length < 3 && !distractors.includes(e) && e !== correctText) {
+            distractors.push(e);
+          }
+        }
+      }
+      const headerLabel = note.table.headers?.[valIdx]
+        ? stripQuizMarkup(note.table.headers[valIdx]).replace(/\(點擊翻牌\)/g, "").trim()
+        : "重點敘述";
+      return [{
+        question: `根據本頁「${title}」，關於【${targetRow[0]}】的${headerLabel}，下列何者正確？`,
+        options: finalizeFourOptions(
+          correctText,
+          distractors,
+          `答對了！在「${title}」中，【${targetRow[0]}】對應的重點即為：${correctText}。`,
+          seedStr
+        )
+      }];
+    }
+  }
+
+  // 2. 若筆記含有核心觀念 (coreConcepts)，依「項目：內容」或關鍵句生成專屬題目
+  const rawConcepts = Array.isArray(note.coreConcepts)
+    ? note.coreConcepts.map(c => stripQuizMarkup(c)).filter(Boolean)
+    : [];
+
+  if (rawConcepts.length > 0) {
+    const kvItems = rawConcepts
+      .map(c => {
+        const m = c.match(/^([^：:]{2,22})[：:]\s*(.+)$/);
+        return m ? { key: m[1].trim(), val: m[2].trim() } : null;
+      })
+      .filter(Boolean);
+
+    if (kvItems.length >= 2) {
+      const targetIdx = hashStringForQuiz(seedStr) % kvItems.length;
+      const target = kvItems[targetIdx];
+      const otherVals = kvItems
+        .filter((_, idx) => idx !== targetIdx)
+        .map(item => item.val)
+        .filter(v => v && v !== target.val);
+
+      const distractors = [...new Set(otherVals)].slice(0, 3);
+      if (distractors.length < 3) {
+        const extra = buildContrastDistractors(target.val, note, 3 - distractors.length);
+        for (const e of extra) {
+          if (distractors.length < 3 && !distractors.includes(e) && e !== target.val) {
+            distractors.push(e);
+          }
+        }
+      }
+      return [{
+        question: `關於本頁「${title}」中的【${target.key}】，下列敘述何者正確？`,
+        options: finalizeFourOptions(
+          target.val,
+          distractors,
+          `答對了！依本頁筆記，【${target.key}】的重點為：${target.val}。`,
+          seedStr
+        )
+      }];
+    }
+
+    const correctText = rawConcepts[0].length > 90 ? rawConcepts[0].slice(0, 88) + "…" : rawConcepts[0];
+    const distractors = buildContrastDistractors(correctText, note, 3);
+    return [{
+      question: `根據本頁「${title}」的筆記內容，下列敘述何者正確？`,
+      options: finalizeFourOptions(
+        correctText,
+        distractors,
+        `答對了！本頁「${title}」的核心重點即為：${correctText}。`,
+        seedStr
+      )
+    }];
+  }
+
+  // 3. 僅有 concept / title 時，依 concept 生成專屬題目
+  const conceptText = stripQuizMarkup(note.concept || title);
+  if (!conceptText) return [];
+  const distractors = buildContrastDistractors(conceptText, note, 3);
+  return [{
+    question: `關於本頁「${title}」的核心觀念，下列何者正確？`,
+    options: finalizeFourOptions(
+      conceptText,
+      distractors,
+      `答對了！本頁核心觀念為：${conceptText}。`,
+      seedStr
+    )
+  }];
+}
+
+function isCopiedCurriculumQuiz(note) {
+  if (!note || !note.isPortalNote || !Array.isArray(note.quiz) || note.quiz.length === 0) return false;
+  const qText = note.quiz[0]?.question || "";
+  if (!qText) return false;
+  const baseList = (typeof NOTES_DATA !== "undefined" && Array.isArray(NOTES_DATA)) ? NOTES_DATA : [];
+  return baseList.some(b => Array.isArray(b.quiz) && b.quiz.some(bq => bq.question === qText));
+}
+
 function buildFallbackQuizForCustomNote(note) {
   if (!note) return [];
   if (Array.isArray(note.quiz) && note.quiz.length > 0) {
-    // 若過去曾存下舊版「筆記重點複習」罐頭題，自動升級替換掉
+    // 若過去曾存下舊版「筆記重點複習」罐頭題，或是誤複製他頁課內題庫題目，自動升級替換掉
     const firstQ = note.quiz[0]?.question || "";
-    if (!firstQ.includes("的筆記重點複習，下列何者敘述正確")) {
+    if (!firstQ.includes("的筆記重點複習，下列何者敘述正確") && !isCopiedCurriculumQuiz(note)) {
       return note.quiz;
     }
   }
@@ -191,11 +432,14 @@ function buildFallbackQuizForCustomNote(note) {
   const origQuiz = findOriginalWrongBookQuestion(note);
   if (origQuiz) return origQuiz;
 
-  // 2. 其次從全站課內筆記題庫匹配最相關的真實課內題目（涵蓋延伸課內觀念、絕不洩題）
+  // 2. 根據本頁筆記的標題、表格與核心觀念，即時生成專屬該頁的測驗題（絕不複製他頁題目）
+  const specificQuiz = generateNoteSpecificQuiz(note);
+  if (specificQuiz && specificQuiz.length > 0) return specificQuiz;
+
+  // 3. 最後防線：若筆記幾乎無文字才匹配課內題庫
   const relatedQuiz = findRelatedCurriculumQuiz(note);
   if (relatedQuiz) return relatedQuiz;
 
-  // 3. 若皆無匹配，回傳空陣列或與該科相關的思考題（絕不出「與本頁相反」罐頭題）
   return [];
 }
 
@@ -739,8 +983,16 @@ function saveDeletedNoteIds(ids) {
  */
 function getRawAllNotesData() {
   const baseList = (typeof NOTES_DATA !== "undefined" && Array.isArray(NOTES_DATA)) ? NOTES_DATA : [];
+  const enrichedBase = baseList.map(n => {
+    if (!n || typeof n !== "object") return n;
+    if (Array.isArray(n.quiz) && n.quiz.length > 0) return n;
+    if (!n._autoQuiz) {
+      n._autoQuiz = generateNoteSpecificQuiz(n);
+    }
+    return n._autoQuiz.length > 0 ? { ...n, quiz: n._autoQuiz } : n;
+  });
   const customList = getCustomNotes();
-  return [...baseList, ...customList];
+  return [...enrichedBase, ...customList];
 }
 
 window.restoreAllDeletedNotes = function() {
