@@ -244,6 +244,168 @@ const QUIZ_CONTRAST_PAIRS = [
   ["neq", "="], ["≠", "="], ["=", "≠"]
 ];
 
+const EXAM_TOPIC_BANK = [
+  {
+    keywords: ["小腸", "絨毛", "吸收", "乳糜管", "微血管", "甘油", "脂肪酸", "胺基酸"],
+    subject: "science",
+    questions: [
+      {
+        question: "人體小腸內壁有許多絨毛，關於絨毛內「微血管」與「乳糜管」吸收養分的路徑，下列敘述何者正確？",
+        options: [
+          { prefix: "A", text: "葡萄糖與胺基酸由絨毛內的微血管吸收，脂肪酸與甘油則主要由乳糜管吸收", correct: true, explanation: "水溶性養分（葡萄糖、胺基酸、水、礦物質）進入微血管；脂溶性養分（脂肪酸、甘油）則進入乳糜管（淋巴系統）。" },
+          { prefix: "B", text: "脂肪酸與甘油由絨毛內的微血管吸收後，直接經肝門靜脈送往肝臟", correct: false, explanation: "脂肪酸與甘油是脂溶性養分，由「乳糜管」吸收，不經微血管與肝門靜脈。" },
+          { prefix: "C", text: "所有消化後的小分子養分皆先進入乳糜管，最後才匯入心臟", correct: false, explanation: "只有脂溶性養分進入乳糜管；葡萄糖與胺基酸等水溶性養分是進入微血管。" },
+          { prefix: "D", text: "大腸絨毛比小腸更發達，是人體吸收葡萄糖與胺基酸的主要場所", correct: false, explanation: "大腸沒有絨毛，且主要負責吸收水分；「小腸」才是消化與吸收養分的主要場所。" }
+        ]
+      },
+      {
+        question: "若小腸絨毛受損導致表面積大幅減少，最可能直接影響人體的哪一項生理功能？",
+        options: [
+          { prefix: "A", text: "大幅降低小腸吸收葡萄糖、胺基酸與脂肪酸等養分的效率", correct: true, explanation: "小腸內壁的皺褶與絨毛能大幅增加吸收表面積，受損會直接降低養分吸收效率。" },
+          { prefix: "B", text: "使肝臟無法分泌膽汁來乳化脂質", correct: false, explanation: "膽汁由肝臟分泌，不受小腸絨毛表面積減少的直接製造影響。" },
+          { prefix: "C", text: "使胃液失去分解澱粉的能力", correct: false, explanation: "胃液主要分解蛋白質，本來就不含分解澱粉的酵素。" },
+          { prefix: "D", text: "導致大腸無法排出體內多餘的尿素", correct: false, explanation: "尿素主要由腎臟過濾形成尿液排出，並非大腸負責。" }
+        ]
+      }
+    ]
+  },
+  {
+    keywords: ["胃液", "脂質", "蛋白質", "唾液", "膽汁", "胰液", "消化", "酵素"],
+    subject: "science",
+    questions: [
+      {
+        question: "關於人體消化液與其作用對象的配對，下列何者符合國中生物課內觀念？",
+        options: [
+          { prefix: "A", text: "胃液中的酵素可分解蛋白質；脂質則到小腸才開始被分解", correct: true, explanation: "澱粉在口腔由唾液開始分解，蛋白質在胃由胃液開始分解，脂質到小腸才開始被膽汁乳化並由胰液、腸液分解。" },
+          { prefix: "B", text: "膽汁含有強效分解酵素，能直接將脂質分解成甘油與脂肪酸", correct: false, explanation: "膽汁「不含消化酵素」，只能將大脂質球乳化成小脂質滴。" },
+          { prefix: "C", text: "唾液中的澱粉酶進入強酸的胃後，仍能持續高效地分解澱粉", correct: false, explanation: "唾液澱粉酶適合中性環境，進入強酸性的胃中會失去活性。" },
+          { prefix: "D", text: "胰液只含有分解蛋白質的酵素，無法協助分解澱粉與脂質", correct: false, explanation: "胰液是全能消化液，含有分解澱粉、蛋白質與脂質的酵素。" }
+        ]
+      }
+    ]
+  },
+  {
+    keywords: ["含氮廢物", "氨", "尿素", "尿酸", "肝臟", "腎臟", "排泄", "尿液"],
+    subject: "science",
+    questions: [
+      {
+        question: "人體細胞代謝蛋白質會產生含氮廢物，關於體內處理與排除此廢物的敘述，下列何者正確？",
+        options: [
+          { prefix: "A", text: "肝臟能將毒性較高的氨轉變為毒性較低的尿素，再由腎臟過濾形成尿液排出", correct: true, explanation: "肝臟負責解毒（氨 → 尿素），腎臟負責過濾血液中的尿素形成尿液排出。" },
+          { prefix: "B", text: "腎臟將氨轉變為尿素後，直接由大腸隨糞便排出體外", correct: false, explanation: "將氨轉為尿素的是「肝臟」；排遺（糞便）不屬於排除細胞代謝含氮廢物的排泄作用。" },
+          { prefix: "C", text: "血液流經腎臟後，腎靜脈中的尿素濃度會比腎動脈高", correct: false, explanation: "尿素在腎臟被過濾排出，因此腎靜脈中的尿素含量會比腎動脈「低」。" },
+          { prefix: "D", text: "人體排出含氮廢物的主要形式為尿酸，毒性比氨更高", correct: false, explanation: "哺乳類（人類）主要排出「尿素」（鳥類與昆蟲為尿酸），且尿素與尿酸毒性都比氨低。" }
+        ]
+      }
+    ]
+  },
+  {
+    keywords: ["肺泡", "氣體交換", "呼吸運動", "橫膈", "肋骨", "吸氣", "呼氣", "擴散"],
+    subject: "science",
+    questions: [
+      {
+        question: "當人體進行「吸氣」動作時，胸腔內的變化與肺泡氣體交換方式，下列何者正確？",
+        options: [
+          { prefix: "A", text: "橫膈收縮下降、肋骨上舉，胸腔體積變大，氣體以擴散作用進出肺泡", correct: true, explanation: "吸氣時橫膈下降、肋骨上舉，胸腔擴大導致肺內壓力小於外界氣壓；肺泡與微血管間靠擴散作用交換氣體。" },
+          { prefix: "B", text: "橫膈舒張上升、肋骨下降，使胸腔壓力變大而將空氣吸入肺中", correct: false, explanation: "橫膈舒張上升、肋骨下降是「呼氣」時的變化，會使胸腔體積變小、壓力變大。" },
+          { prefix: "C", text: "肺泡內的氧氣必須消耗能量，以主動運輸進入微血管", correct: false, explanation: "氧氣與二氧化碳進出肺泡是利用濃度差異進行「擴散作用」，不需消耗細胞能量。" },
+          { prefix: "D", text: "肺部本身具有肌肉，能自行收縮與舒張完成吸氣與呼氣", correct: false, explanation: "肺臟沒有肌肉，呼吸運動是靠橫膈與肋骨間的肌肉（肋間肌）改變胸腔體積。" }
+        ]
+      }
+    ]
+  },
+  {
+    keywords: ["心臟", "左心室", "右心室", "動脈", "靜脈", "充氧血", "缺氧血", "瓣膜", "循環"],
+    subject: "science",
+    questions: [
+      {
+        question: "關於人體體循環與肺循環的血液流動方向與性質，下列敘述何者正確？",
+        options: [
+          { prefix: "A", text: "左心室收縮將充氧血打入主動脈，送往全身組織細胞", correct: true, explanation: "體循環起點為左心室，肌肉最厚，將充氧血經主動脈送至全身。" },
+          { prefix: "B", text: "肺動脈內流動的是充氧血，負責將氧氣送回左心房", correct: false, explanation: "肺動脈將右心室的「缺氧血」送往肺部進行氣體交換；肺靜脈才流著充氧血回左心房。" },
+          { prefix: "C", text: "靜脈血壓最大且管壁最厚，內有瓣膜防止血液逆流", correct: false, explanation: "血壓最大、管壁最厚的是「動脈」；靜脈管壁較薄、血壓較低，且內有瓣膜防止逆流。" },
+          { prefix: "D", text: "心房與心室之間沒有瓣膜，血液可雙向自由流動", correct: false, explanation: "心房與心室之間、心室與動脈之間皆有瓣膜，確保血液單向流動不逆流。" }
+        ]
+      }
+    ]
+  },
+  {
+    keywords: ["木質部", "韌皮部", "維管束", "蒸散作用", "氣孔", "保衛細胞", "水分", "養分"],
+    subject: "science",
+    questions: [
+      {
+        question: "關於植物維管束內的「木質部」與「韌皮部」，下列敘述何者正確？",
+        options: [
+          { prefix: "A", text: "木質部負責由下往上運輸水分與礦物質，主要動力來自葉片的蒸散作用", correct: true, explanation: "木質部單向由根部往上運輸水與礦物質，蒸散作用產生的拉力是主要上升動力。" },
+          { prefix: "B", text: "韌皮部只能由上往下運輸養分，無法將養分向上送到花或果實", correct: false, explanation: "韌皮部運輸光合作用產生的養分可「雙向運輸」（往上或往下送到需要處）。" },
+          { prefix: "C", text: "雙子葉植物莖的維管束中，木質部排列在外側，韌皮部在內側", correct: false, explanation: "木質部在「內側」，韌皮部在「外側」，中間有形成層。" },
+          { prefix: "D", text: "植物在夜晚氣孔完全打開時，蒸散作用最旺盛", correct: false, explanation: "多數植物白天光照下氣孔打開、蒸散作用最旺盛；夜晚多關閉以減少水分散失。" }
+        ]
+      }
+    ]
+  },
+  {
+    keywords: ["光合作用", "葉綠體", "粒線體", "葡萄糖", "氧氣", "二氧化碳"],
+    subject: "science",
+    questions: [
+      {
+        question: "關於植物細胞進行「光合作用」與「呼吸作用」的比較，下列敘述何者正確？",
+        options: [
+          { prefix: "A", text: "植物在白天同時進行光合作用與呼吸作用，夜晚則主要進行呼吸作用", correct: true, explanation: "所有活細胞日夜都必須進行呼吸作用產生能量；光合作用則需要光照才能進行。" },
+          { prefix: "B", text: "光合作用在粒線體進行，會消耗氧氣並釋放二氧化碳", correct: false, explanation: "光合作用在「葉綠體」進行，吸收二氧化碳與水並釋放氧氣。" },
+          { prefix: "C", text: "植物只進行光合作用，不需要進行呼吸作用", correct: false, explanation: "植物細胞也是活細胞，全天候都需進行呼吸作用分解養分產生能量。" },
+          { prefix: "D", text: "呼吸作用只在夜晚進行，白天會完全停止", correct: false, explanation: "呼吸作用不分晝夜，24 小時持續在粒線體進行。" }
+        ]
+      }
+    ]
+  },
+  {
+    keywords: ["神經", "反射", "脊髓", "腦幹", "大腦", "小腦", "受器", "動器"],
+    subject: "science",
+    questions: [
+      {
+        question: "手不小心碰到熱湯鍋立刻縮回，但同時也感覺到燙痛。關於此反應的神經傳導中樞，下列敘述何者正確？",
+        options: [
+          { prefix: "A", text: "「立刻縮手」由脊髓控制，「感覺燙痛」則由大腦產生感覺", correct: true, explanation: "手腳的反射動作由脊髓控制以爭取時間；痛覺等意識感覺則需傳到大腦才能察覺。" },
+          { prefix: "B", text: "「立刻縮手」與「感覺燙痛」皆由大腦直接控制，與脊髓無關", correct: false, explanation: "縮手反射中樞為「脊髓」，不經過大腦即可快速反應。" },
+          { prefix: "C", text: "眨眼、唾液分泌等反射動作的中樞皆位於小腦", correct: false, explanation: "頭部反射（如眨眼、吞嚥、瞳孔縮放）及呼吸心跳中樞位於「腦幹」，小腦負責平衡協調。" },
+          { prefix: "D", text: "神經傳導方向是從動器經運動神經傳至中樞，再傳到受器", correct: false, explanation: "正確順序為：受器 → 感覺神經 → 中樞神經 → 運動神經 → 動器。" }
+        ]
+      }
+    ]
+  },
+  {
+    keywords: ["內分泌", "激素", "胰島素", "升糖素", "腎上腺素", "血糖", "甲狀腺"],
+    subject: "science",
+    questions: [
+      {
+        question: "人體進食後血糖濃度升高，以及遇到緊急狀況時血糖急速上升，分別主要與哪兩種激素有關？",
+        options: [
+          { prefix: "A", text: "進食後由胰島素降低血糖；緊急狀況時由腎上腺素快速升高血糖", correct: true, explanation: "胰島素促進細胞吸收葡萄糖與肝糖合成以降低血糖；腎上腺素在緊張時促使肝糖分解使血糖快速升高。" },
+          { prefix: "B", text: "進食後由升糖素降低血糖；緊急狀況時由胰島素升高血糖", correct: false, explanation: "剛好相反！胰島素才是降血糖，升糖素是升血糖。" },
+          { prefix: "C", text: "激素是透過專屬導管直接輸送到目標器官作用", correct: false, explanation: "內分泌腺沒有導管，激素是分泌後進入「血液」循環運送到目標器官。" },
+          { prefix: "D", text: "甲狀腺素分泌過多會導致血糖過低與昏迷", correct: false, explanation: "甲狀腺素主要調節細胞代謝速率，與血糖急速調控的機制不同。" }
+        ]
+      }
+    ]
+  },
+  {
+    keywords: ["細胞分裂", "減數分裂", "染色體", "配子", "精細胞", "卵細胞", "體細胞"],
+    subject: "science",
+    questions: [
+      {
+        question: "已知某生物體細胞內有 24 條染色體，關於其進行「細胞分裂」與「減數分裂」的比較，下列何者正確？",
+        options: [
+          { prefix: "A", text: "減數分裂過程中染色體複製 1 次、分裂 2 次，產生的子細胞各有 12 條染色體", correct: true, explanation: "減數分裂複製 1 次、分裂 2 次，產生 4 個子細胞，染色體數目減半（24 ÷ 2 = 12 條）。" },
+          { prefix: "B", text: "細胞分裂產生 4 個子細胞，且每個子細胞染色體數目減半為 12 條", correct: false, explanation: "細胞分裂複製 1 次、分裂 1 次，產生 2 個子細胞，染色體數目維持不變（24 條）。" },
+          { prefix: "C", text: "減數分裂過程中染色體複製 2 次、分裂 2 次，因此子細胞染色體數目不變", correct: false, explanation: "減數分裂染色體只複製「1 次」，卻分裂 2 次，所以染色體數目減半。" },
+          { prefix: "D", text: "皮膚受傷癒合主要是靠減數分裂來補充新的表皮細胞", correct: false, explanation: "生長與修補傷口是靠「細胞分裂」，減數分裂僅用於產生配子（精子、卵）。" }
+        ]
+      }
+    ]
+  }
+];
+
 function buildContrastDistractors(correctText, note, count = 3) {
   const distractors = [];
   const seen = new Set([correctText]);
@@ -259,14 +421,41 @@ function buildContrastDistractors(correctText, note, count = 3) {
     }
   }
 
-  const title = stripQuizMarkup(note.title || "本單元重點");
-  const fallbacks = [
-    `此項敘述與「${title}」的作用方向正好相反`,
-    `在「${title}」中，該過程不需要任何能量或媒介即可逆轉`,
-    `此機制僅發生於非生物環境，與「${title}」無關`,
-    `「${title}」的結果會使原本的變化完全停止且不再進行`
-  ];
-  for (const fb of fallbacks) {
+  // 若仍有不足，改用符合該學科脈絡的真實混淆選項，絕不使用「與本頁方向相反」等送分題幹
+  const domainPools = {
+    science: [
+      "該過程需消耗大量能量，且僅能於無氧環境中進行",
+      "此作用主要在消化道前端（口腔）即已全部完成",
+      "血液流經此器官後，相關廢物或產物濃度會明顯上升",
+      "該物質直接由擴散作用通過細胞膜，不經酵素催化"
+    ],
+    math: [
+      "計算時須將次方先相加再相乘，結果恆為負數",
+      "僅適用於底數大於 1 的正整數，負數與分數皆不成立",
+      "運算結果會與原式互為倒數，且符號必定改變",
+      "須先將係數平方後再開根號，不可直接約分"
+    ],
+    social: [
+      "此制度主要實施於台灣日治時期的皇民化運動階段",
+      "受盛行季風與地形阻擋影響，該區全年乾燥少雨",
+      "屬於行政院直轄之地方自治機關，不經民選產生",
+      "此事件發生於工業革命之前，尚未涉及殖民擴張"
+    ],
+    english: [
+      "此用法後方必須固定接原形動詞，不可搭配現在分詞",
+      "僅能用於過去完成式，不可出現在現在簡單式句型",
+      "此字彙為不可數名詞，前方絕不可加不定冠詞 a/an",
+      "作為連接詞時必須放在句尾，不可連接兩個獨立子句"
+    ],
+    chinese: [
+      "此修辭透過誇張鋪陳強調情感，屬於典型的「誇飾法」",
+      "該句型為被動語氣，主語本身是動作的承受者而非發出者",
+      "此詞彙源自先秦法家典籍，原意用來批判嚴刑峻法",
+      "作品風格屬於豪放派宋詞，常見於邊塞征戰主題"
+    ]
+  };
+  const pool = domainPools[note?.subject] || domainPools.science;
+  for (const fb of pool) {
     if (distractors.length >= count) break;
     if (!seen.has(fb)) {
       seen.add(fb);
@@ -296,8 +485,41 @@ function finalizeFourOptions(correctText, distractorTexts, explanationText, seed
   }));
 }
 
-function generateNoteSpecificQuiz(note) {
+function findTopicBankQuiz(note, usedQuestions) {
+  if (!note) return null;
+  const text = stripQuizMarkup(
+    `${note.title || ""} ${note.unit || ""} ${note.concept || ""} ${(note.coreConcepts || []).join(" ")}`
+  );
+  let bestTopic = null;
+  let bestScore = 0;
+
+  for (const topic of EXAM_TOPIC_BANK) {
+    if (topic.subject && note.subject && topic.subject !== note.subject) continue;
+    let score = 0;
+    for (const kw of topic.keywords) {
+      if (text.includes(kw)) score += kw.length;
+    }
+    if (score > bestScore) {
+      const unusedQ = topic.questions.find(q => !usedQuestions || !usedQuestions.has(stripQuizMarkup(q.question)));
+      if (unusedQ) {
+        bestScore = score;
+        bestTopic = unusedQ;
+      }
+    }
+  }
+  return (bestTopic && bestScore >= 2) ? [bestTopic] : null;
+}
+
+function generateNoteSpecificQuiz(note, usedQuestions = null) {
   if (!note) return [];
+
+  // 0. 優先從會考/段考精選主題題庫匹配真正符合考試水準且不重複的題目
+  const bankQuiz = findTopicBankQuiz(note, usedQuestions);
+  if (bankQuiz && bankQuiz.length > 0) {
+    if (usedQuestions) usedQuestions.add(stripQuizMarkup(bankQuiz[0].question));
+    return bankQuiz;
+  }
+
   const title = stripQuizMarkup(note.title || "本頁重點");
   const seedStr = `${note.id || ""}|${title}`;
 
@@ -418,14 +640,27 @@ function isCopiedCurriculumQuiz(note) {
   return baseList.some(b => Array.isArray(b.quiz) && b.quiz.some(bq => stripQuizMarkup(bq.question) === qText));
 }
 
-function buildFallbackQuizForCustomNote(note, forceRegenerate = false) {
+function isWeakAutoQuiz(note) {
+  if (!note || !Array.isArray(note.quiz) || note.quiz.length === 0) return true;
+  const q = note.quiz[0];
+  const qt = stripQuizMarkup(q?.question || "");
+  if (!qt || qt.includes("的筆記重點複習，下列何者敘述正確")) return true;
+  const optTexts = (q?.options || []).map(o => String(o?.text || "")).join(" ");
+  if (
+    optTexts.includes("的作用方向正好相反") ||
+    optTexts.includes("不需要任何能量或媒介即可逆轉") ||
+    optTexts.includes("此機制僅發生於非生物環境") ||
+    optTexts.includes("使原本的變化完全停止且不再進行")
+  ) {
+    return true;
+  }
+  return false;
+}
+
+function buildFallbackQuizForCustomNote(note, forceRegenerate = false, usedQuestions = null) {
   if (!note) return [];
-  if (!forceRegenerate && Array.isArray(note.quiz) && note.quiz.length > 0) {
-    // 若過去曾存下舊版「筆記重點複習」罐頭題，或是誤複製他頁課內題庫題目，自動升級替換掉
-    const firstQ = note.quiz[0]?.question || "";
-    if (!firstQ.includes("的筆記重點複習，下列何者敘述正確") && !isCopiedCurriculumQuiz(note)) {
-      return note.quiz;
-    }
+  if (!forceRegenerate && !isWeakAutoQuiz(note) && !isCopiedCurriculumQuiz(note)) {
+    return note.quiz;
   }
 
   // 1. 若為錯題本傳送來的筆記，優先從同源錯題本 localStorage 找回原本那道錯題
@@ -434,8 +669,8 @@ function buildFallbackQuizForCustomNote(note, forceRegenerate = false) {
     if (origQuiz) return origQuiz;
   }
 
-  // 2. 根據本頁筆記的標題、表格與核心觀念，即時生成專屬該頁的測驗題（絕不複製他頁題目）
-  const specificQuiz = generateNoteSpecificQuiz(note);
+  // 2. 優先匹配會考級主題題庫，或根據本頁筆記內容生成無送分選項的測驗題
+  const specificQuiz = generateNoteSpecificQuiz(note, usedQuestions);
   if (specificQuiz && specificQuiz.length > 0) return specificQuiz;
 
   // 3. 最後防線：若筆記幾乎無文字才匹配課內題庫
@@ -484,6 +719,7 @@ function migrateReview3PortalNotes(list) {
 
   // 統計自訂筆記中重複出現的題目題幹（避免多頁筆記共用同一道複製題）
   const qCounts = new Map();
+  const usedQuestions = new Set();
   for (const n of list) {
     if (!n || typeof n !== "object" || !Array.isArray(n.quiz) || n.quiz.length === 0) continue;
     const qt = stripQuizMarkup(n.quiz[0]?.question || "");
@@ -519,14 +755,16 @@ function migrateReview3PortalNotes(list) {
       ? stripQuizMarkup(updated.quiz[0]?.question || "")
       : "";
     const isDupeQuiz = qt && (qCounts.get(qt) || 0) > 1;
-    const needsQuizFix = !qt || qt.includes("的筆記重點複習，下列何者敘述正確") || isCopiedCurriculumQuiz(updated) || isDupeQuiz;
+    const needsQuizFix = isWeakAutoQuiz(updated) || isCopiedCurriculumQuiz(updated) || isDupeQuiz;
 
     if (needsQuizFix) {
-      const freshQuiz = buildFallbackQuizForCustomNote(updated, true);
+      const freshQuiz = buildFallbackQuizForCustomNote(updated, true, usedQuestions);
       if (freshQuiz && freshQuiz.length > 0) {
         migrated = true;
         updated = { ...updated, quiz: freshQuiz };
       }
+    } else if (qt) {
+      usedQuestions.add(qt);
     }
 
     return updated;
