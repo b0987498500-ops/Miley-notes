@@ -2368,6 +2368,30 @@ $$\\frac{F_A}{A_A} = \\frac{F_B}{A_B}$$（$P = \\frac{F_\\perp}{A}$，$F_\\perp$
     image: "images/science/nitrogenous_waste_excretion.jpg",
     imageCaption: "含氮廢物的排泄（肝臟：氨→尿素；腎臟：過濾尿液排出體外）"
   },
+  {
+    id: "science-34",
+    stage: "review3",
+    volume: "第 1 冊",
+    stageName: "複習 · 三模筆記本",
+    subject: "science",
+    subjectName: "自然",
+    subjectIcon: "fa-dna",
+    gradeVersion: "七年級上（複習第 1 冊）",
+    unit: "消化作用與酵素",
+    title: "胃液酵素與脂質的分解部位",
+    concept: "胃液的酵素是分解蛋白質，脂質到小腸才開始分解",
+    coreConcepts: [
+      "**胃液的酵素**：分解蛋白質",
+      "**脂質**：到小腸才開始分解"
+    ],
+    table: {
+      headers: ["消化液／養分", "開始分解部位 (點擊翻牌)", "說明 (點擊翻牌)"],
+      rows: [
+        ["<b>胃液的酵素</b>", "胃", "分解蛋白質"],
+        ["<b>脂質</b>", "小腸", "到小腸才開始分解"]
+      ]
+    }
+  },
   // 🏛️ 社會科 (Social Studies) - 複習與進度手帳
   // ==========================================
   {
