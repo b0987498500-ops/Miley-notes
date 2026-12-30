@@ -5487,10 +5487,24 @@ body {
   vertical-align: middle;
 }
 
+.portal-badge-tag.portal-badge-review3 {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+  color: #be123c;
+  border-color: #e11d48;
+  box-shadow: 0 2px 0 #9f1239, 0 4px 8px rgba(225, 29, 72, 0.14);
+}
+
 [data-theme="dark"] .portal-badge-tag {
   background: linear-gradient(135deg, #2e1065 0%, #3b0764 100%);
   color: #ddd6fe;
   border-color: #a78bfa;
+  box-shadow: 0 2px 0 #000;
+}
+
+[data-theme="dark"] .portal-badge-tag.portal-badge-review3 {
+  background: linear-gradient(135deg, #4c0519 0%, #881337 100%);
+  color: #fecdd3;
+  border-color: #fb7185;
   box-shadow: 0 2px 0 #000;
 }
 

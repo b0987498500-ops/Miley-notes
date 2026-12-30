@@ -211,12 +211,49 @@ function getPortalNoteTimestamp(note) {
 /**
  * 取得使用者自訂傳送門筆記 (存於 localStorage)，依加入時間由早到晚排序（FIFO），若缺少隨堂題目則自動補齊
  */
+function isReview3PortalNote(note) {
+  if (!note || !note.isPortalNote) return false;
+  if (note.portalSource === "review3") return true;
+  if (note.portalSource === "wrong_book") return false;
+  const gv = String(note.gradeVersion || "");
+  if (gv.startsWith("三模複習")) return true;
+  if (note.stage === "review3" && !note.sourceQuestionId) return true;
+  return false;
+}
+
+function renderPortalSourceBadge(note) {
+  if (!note || !note.isPortalNote) return "";
+  const isReview3 = isReview3PortalNote(note);
+  const badgeClass = isReview3 ? "portal-badge-tag portal-badge-review3" : "portal-badge-tag";
+  const iconClass = isReview3 ? "fa-fire" : "fa-door-open";
+  const label = isReview3 ? "三模複習傳送門" : "錯題傳送門";
+  return `
+    <span class="${badgeClass}"><i class="fa-solid ${iconClass}"></i> ${label} · ${note.createdTime || ''}</span>
+    <button type="button" class="portal-delete-btn" onclick="deletePortalNote('${note.id}')" title="刪除此則自訂筆記"><i class="fa-solid fa-trash-can"></i> 刪除</button>
+  `;
+}
+
 function migrateReview3PortalNotes(list) {
   let migrated = false;
   const next = list.map(n => {
-    if (n && n.isPortalNote && String(n.gradeVersion || "").startsWith("三模複習") && n.stage !== "review3") {
-      migrated = true;
-      return { ...n, stage: "review3", volume: "第 1～5 冊", stageName: "複習 · 三模筆記本" };
+    if (!n || !n.isPortalNote) return n;
+    const gv = String(n.gradeVersion || "");
+    const fromReview3 = n.portalSource === "review3" || gv.startsWith("三模複習") || (n.stage === "review3" && !n.sourceQuestionId);
+    if (fromReview3) {
+      const needsStageFix = n.stage !== "review3";
+      const needsSourceFix = n.portalSource !== "review3";
+      const needsGvFix = gv === "錯題傳送門 · 重點速記" || !gv;
+      if (needsStageFix || needsSourceFix || needsGvFix) {
+        migrated = true;
+        return {
+          ...n,
+          stage: "review3",
+          volume: "第 1～5 冊",
+          stageName: "複習 · 三模筆記本",
+          portalSource: "review3",
+          gradeVersion: needsGvFix ? "三模複習 · 重點速記" : n.gradeVersion
+        };
+      }
     }
     return n;
   });
@@ -897,12 +934,13 @@ function showToast(msg) {
  * 接收傳送門筆記歡迎彈窗與動效
  */
 function showPortalWelcomeToast(note) {
+  const fromReview3 = isReview3PortalNote(note);
   const toast = document.createElement("div");
   toast.className = "portal-welcome-toast";
   toast.innerHTML = `
-    <div class="toast-portal-icon">🚪✨</div>
+    <div class="toast-portal-icon">${fromReview3 ? '📕✨' : '🚪✨'}</div>
     <div class="toast-portal-body">
-      <div class="toast-portal-title">已成功接收來自錯題本的新筆記！</div>
+      <div class="toast-portal-title">${fromReview3 ? '已成功接收來自三模複習的新筆記！' : '已成功接收來自錯題本的新筆記！'}</div>
       <div class="toast-portal-desc"><b>【${note.stageName} · ${note.subjectName}】</b> ${note.title}</div>
     </div>
     <button class="toast-portal-close" onclick="this.parentElement.remove()" title="關閉">&times;</button>
@@ -937,6 +975,15 @@ function handleIncomingPortalNote() {
     const unitParam = urlParams.get("unit") || "錯題精華速記";
     const qidParam = urlParams.get("qid") || "";
     const quizParam = urlParams.get("quiz") || "";
+    const sourceParam = (urlParams.get("source") || urlParams.get("from") || "").trim();
+    const gradeVersionParam = (urlParams.get("gradeVersion") || "").trim();
+
+    const isFromReview3 =
+      sourceParam === "review3" ||
+      sourceParam.includes("三模") ||
+      gradeVersionParam.startsWith("三模複習") ||
+      (stageParam === "review3" && !qidParam && sourceParam !== "wrong_book");
+    const portalSource = isFromReview3 ? "review3" : "wrong_book";
 
     let parsedQuiz = null;
     if (quizParam) {
@@ -967,12 +1014,13 @@ function handleIncomingPortalNote() {
       subject: subjParam,
       subjectName: subjectName,
       subjectIcon: subjectIcon,
-      gradeVersion: "錯題傳送門 · 重點速記",
+      gradeVersion: gradeVersionParam || (isFromReview3 ? "三模複習 · 重點速記" : "錯題傳送門 · 重點速記"),
       unit: unitParam,
       title: finalTitle,
       concept: conceptParam || finalTitle,
       coreConcepts: coreConcepts,
       isPortalNote: true,
+      portalSource: portalSource,
       createdTime: new Date().toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }),
       sourceQuestionId: qidParam
     };
@@ -2257,10 +2305,7 @@ function createOpenBookHtml(filtered, pageIdx) {
               </span>
               <span class="unit-tag"><i class="fa-solid fa-seedling"></i> ${currentNote.unit || ''}</span>
               <span class="concept-tag"><i class="fa-solid fa-feather-pointed"></i> ${currentNote.gradeVersion || currentNote.grade || ''}</span>
-              ${currentNote.isPortalNote ? `
-                <span class="portal-badge-tag"><i class="fa-solid fa-door-open"></i> 錯題傳送門 · ${currentNote.createdTime || ''}</span>
-                <button type="button" class="portal-delete-btn" onclick="deletePortalNote('${currentNote.id}')" title="刪除此則自訂筆記"><i class="fa-solid fa-trash-can"></i> 刪除</button>
-              ` : ''}
+              ${renderPortalSourceBadge(currentNote)}
             </div>
 
             <!-- 頂部即時翻頁控制區塊 (免滾動至底部即可翻頁) -->
@@ -2480,10 +2525,7 @@ function createNoteCardHtml(note) {
           </span>
           <span class="unit-tag">${note.unit || ''}</span>
           <span class="concept-tag">${note.gradeVersion || note.grade || ''}</span>
-          ${note.isPortalNote ? `
-            <span class="portal-badge-tag"><i class="fa-solid fa-door-open"></i> 錯題傳送門 · ${note.createdTime || ''}</span>
-            <button type="button" class="portal-delete-btn" onclick="deletePortalNote('${note.id}')" title="刪除此則自訂筆記"><i class="fa-solid fa-trash-can"></i> 刪除</button>
-          ` : ''}
+          ${renderPortalSourceBadge(note)}
         </div>
       </div>
 
