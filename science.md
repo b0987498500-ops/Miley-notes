@@ -1507,3 +1507,28 @@ $$\frac{F_A}{A_A} = \frac{F_B}{A_B}$$（$P = \frac{F_\perp}{A}$，$F_\perp$ 與 
 | **第 2 族** | **鹼土金屬** | `Be` 鈹、`Mg` 鎂、`Ca` 鈣、`Sr` 鍶、`Ba` 鋇、`Ra` 鐳 |
 | **第 17 族** | **鹵素** | `F` 氟、`Cl` 氯、`Br` 溴、`I` 碘、`At` 砈、`Ts` 鿬 |
 | **第 18 族** | **鈍氣／惰性氣體** | `He` 氦、`Ne` 氖、`Ar` 氬、`Kr` 氪、`Xe` 氙、`Rn` 氡、`Og` 鿫 |
+
+---
+
+## 📌 重點 33：含氮廢物的排泄
+
+### 🏷️ 分類資訊
+* **筆記本分類**：複習 · 三模筆記本（第 1～5 冊）
+* **冊數進度**：第 1 冊（七年級上學期）
+* **科目**：自然（生物）
+* **單元章節**：恆定性與排泄作用
+* **核心知識點**：肝臟將氨（毒性高）轉變為尿素（毒性低）；腎臟過濾尿液排出體外
+
+### 📐 含氮廢物排泄流程比較表
+| 器官 | 負責作用 | 含氮廢物與毒性變化 |
+|---|---|---|
+| **肝臟** | 氨 → 尿素 | 氨（毒性高）轉變為尿素（毒性低） |
+| **腎臟** | 過濾尿液 | 過濾尿素形成尿液，排出體外 |
+
+<details open>
+<summary>🔍 <b>[含氮廢物的排泄圖解]（點擊可展開/收合，點擊下方圖片可原地放大）</b></summary>
+<input type="checkbox" id="zoom-science-33" class="zoom-toggle">
+<label for="zoom-science-33" class="zoom-label">
+  <img src="images/science/nitrogenous_waste_excretion.jpg" alt="含氮廢物的排泄圖解" style="width: 100%; max-width: 500px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
+</label>
+</details>

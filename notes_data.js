@@ -2342,6 +2342,32 @@ $$\\frac{F_A}{A_A} = \\frac{F_B}{A_B}$$（$P = \\frac{F_\\perp}{A}$，$F_\\perp$
       }
     ]
   },
+  {
+    id: "science-33",
+    stage: "review3",
+    volume: "第 1 冊",
+    stageName: "複習 · 三模筆記本",
+    subject: "science",
+    subjectName: "自然",
+    subjectIcon: "fa-dna",
+    gradeVersion: "七年級上（複習第 1 冊）",
+    unit: "恆定性與排泄作用",
+    title: "含氮廢物的排泄",
+    concept: "肝臟：氨（毒性高）→ 尿素（毒性低）；腎臟：過濾尿液 → 尿液排出體外",
+    coreConcepts: [
+      "**肝臟**：氨（毒性高）→ 尿素（毒性低）",
+      "**腎臟**：過濾尿液 → 尿液排出體外"
+    ],
+    table: {
+      headers: ["器官", "負責作用 (點擊翻牌)", "含氮廢物與毒性變化 (點擊翻牌)"],
+      rows: [
+        ["<b>肝臟</b>", "氨 → 尿素", "氨（毒性高）轉變為尿素（毒性低）"],
+        ["<b>腎臟</b>", "過濾尿液", "過濾尿素形成尿液，排出體外"]
+      ]
+    },
+    image: "images/science/nitrogenous_waste_excretion.jpg",
+    imageCaption: "含氮廢物的排泄（肝臟：氨→尿素；腎臟：過濾尿液排出體外）"
+  },
   // 🏛️ 社會科 (Social Studies) - 複習與進度手帳
   // ==========================================
   {
