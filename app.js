@@ -411,16 +411,16 @@ function generateNoteSpecificQuiz(note) {
 }
 
 function isCopiedCurriculumQuiz(note) {
-  if (!note || !note.isPortalNote || !Array.isArray(note.quiz) || note.quiz.length === 0) return false;
-  const qText = note.quiz[0]?.question || "";
+  if (!note || !Array.isArray(note.quiz) || note.quiz.length === 0) return false;
+  const qText = stripQuizMarkup(note.quiz[0]?.question || "");
   if (!qText) return false;
   const baseList = (typeof NOTES_DATA !== "undefined" && Array.isArray(NOTES_DATA)) ? NOTES_DATA : [];
-  return baseList.some(b => Array.isArray(b.quiz) && b.quiz.some(bq => bq.question === qText));
+  return baseList.some(b => Array.isArray(b.quiz) && b.quiz.some(bq => stripQuizMarkup(bq.question) === qText));
 }
 
-function buildFallbackQuizForCustomNote(note) {
+function buildFallbackQuizForCustomNote(note, forceRegenerate = false) {
   if (!note) return [];
-  if (Array.isArray(note.quiz) && note.quiz.length > 0) {
+  if (!forceRegenerate && Array.isArray(note.quiz) && note.quiz.length > 0) {
     // 若過去曾存下舊版「筆記重點複習」罐頭題，或是誤複製他頁課內題庫題目，自動升級替換掉
     const firstQ = note.quiz[0]?.question || "";
     if (!firstQ.includes("的筆記重點複習，下列何者敘述正確") && !isCopiedCurriculumQuiz(note)) {
@@ -428,9 +428,11 @@ function buildFallbackQuizForCustomNote(note) {
     }
   }
 
-  // 1. 優先從同源錯題本 localStorage 找回原本那道錯題
-  const origQuiz = findOriginalWrongBookQuestion(note);
-  if (origQuiz) return origQuiz;
+  // 1. 若為錯題本傳送來的筆記，優先從同源錯題本 localStorage 找回原本那道錯題
+  if (!isReview3PortalNote(note)) {
+    const origQuiz = findOriginalWrongBookQuestion(note);
+    if (origQuiz) return origQuiz;
+  }
 
   // 2. 根據本頁筆記的標題、表格與核心觀念，即時生成專屬該頁的測驗題（絕不複製他頁題目）
   const specificQuiz = generateNoteSpecificQuiz(note);
@@ -479,27 +481,55 @@ function renderPortalSourceBadge(note) {
 
 function migrateReview3PortalNotes(list) {
   let migrated = false;
+
+  // 統計自訂筆記中重複出現的題目題幹（避免多頁筆記共用同一道複製題）
+  const qCounts = new Map();
+  for (const n of list) {
+    if (!n || typeof n !== "object" || !Array.isArray(n.quiz) || n.quiz.length === 0) continue;
+    const qt = stripQuizMarkup(n.quiz[0]?.question || "");
+    if (qt) qCounts.set(qt, (qCounts.get(qt) || 0) + 1);
+  }
+
   const next = list.map(n => {
-    if (!n || !n.isPortalNote) return n;
-    const gv = String(n.gradeVersion || "");
-    const fromReview3 = n.portalSource === "review3" || gv.startsWith("三模複習") || (n.stage === "review3" && !n.sourceQuestionId);
-    if (fromReview3) {
-      const needsStageFix = n.stage !== "review3";
-      const needsSourceFix = n.portalSource !== "review3";
-      const needsGvFix = gv === "錯題傳送門 · 重點速記" || !gv;
-      if (needsStageFix || needsSourceFix || needsGvFix) {
-        migrated = true;
-        return {
-          ...n,
-          stage: "review3",
-          volume: "第 1～5 冊",
-          stageName: "複習 · 三模筆記本",
-          portalSource: "review3",
-          gradeVersion: needsGvFix ? "三模複習 · 重點速記" : n.gradeVersion
-        };
+    if (!n || typeof n !== "object") return n;
+    let updated = n;
+
+    if (n.isPortalNote) {
+      const gv = String(n.gradeVersion || "");
+      const fromReview3 = n.portalSource === "review3" || gv.startsWith("三模複習") || (n.stage === "review3" && !n.sourceQuestionId);
+      if (fromReview3) {
+        const needsStageFix = n.stage !== "review3";
+        const needsSourceFix = n.portalSource !== "review3";
+        const needsGvFix = gv === "錯題傳送門 · 重點速記" || !gv;
+        if (needsStageFix || needsSourceFix || needsGvFix) {
+          migrated = true;
+          updated = {
+            ...updated,
+            stage: "review3",
+            volume: "第 1～5 冊",
+            stageName: "複習 · 三模筆記本",
+            portalSource: "review3",
+            gradeVersion: needsGvFix ? "三模複習 · 重點速記" : n.gradeVersion
+          };
+        }
       }
     }
-    return n;
+
+    const qt = Array.isArray(updated.quiz) && updated.quiz.length > 0
+      ? stripQuizMarkup(updated.quiz[0]?.question || "")
+      : "";
+    const isDupeQuiz = qt && (qCounts.get(qt) || 0) > 1;
+    const needsQuizFix = !qt || qt.includes("的筆記重點複習，下列何者敘述正確") || isCopiedCurriculumQuiz(updated) || isDupeQuiz;
+
+    if (needsQuizFix) {
+      const freshQuiz = buildFallbackQuizForCustomNote(updated, true);
+      if (freshQuiz && freshQuiz.length > 0) {
+        migrated = true;
+        updated = { ...updated, quiz: freshQuiz };
+      }
+    }
+
+    return updated;
   });
   return { list: next, migrated };
 }
