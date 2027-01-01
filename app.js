@@ -725,6 +725,7 @@ const MERGE_STOP_TOKENS = new Set([
 function normalizeUnitForMerge(unit) {
   const u = stripQuizMarkup(unit || "").replace(/[（(][^）)]*[）)]/g, "").trim();
   if (!u || ["錯題精華速記", "重點速記", "三模複習"].includes(u)) return "";
+  if (/第\s*\d+\s*[～~-]\s*\d+\s*單元/.test(u)) return "";
   return u;
 }
 
