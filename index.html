@@ -48,7 +48,7 @@
           window.location.reload();
         });
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('sw.js?v=150').then(function (reg) {
+          navigator.serviceWorker.register('sw.js?v=151').then(function (reg) {
             if (typeof reg.update === 'function') reg.update();
           }).catch(function (err) {
             console.warn('SW register error:', err);
@@ -486,8 +486,8 @@
   </div>
 
   <!-- Scripts with Cache Buster -->
-  <script src="notes_data.js?v=2.9.5"></script>
-  <script src="app.js?v=3.0.1"></script>
+  <script src="notes_data.js?v=2.9.6"></script>
+  <script src="app.js?v=3.0.2"></script>
 </body>
 
 </html>

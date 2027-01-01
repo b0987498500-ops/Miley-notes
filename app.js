@@ -714,19 +714,128 @@ function renderPortalSourceBadge(note) {
   `;
 }
 
+const MERGE_STOP_TOKENS = new Set([
+  "筆記", "重點", "整理", "比較", "觀念", "作用", "機制", "介紹", "說明", "特色", "類型", "定義",
+  "步驟", "方法", "原則", "結構", "功能", "變化", "影響", "原因", "結果", "過程", "關係", "差異",
+  "自然", "生物", "理化", "地科", "數學", "國文", "社會", "歷史", "地理", "公民", "英文",
+  "複習", "三模", "二模", "進度", "第1冊", "第2冊", "第3冊", "第4冊", "第5冊", "第6冊",
+  "錯題", "速記", "傳送門", "精華", "單元", "章節"
+]);
+
+function normalizeUnitForMerge(unit) {
+  const u = stripQuizMarkup(unit || "").replace(/[（(][^）)]*[）)]/g, "").trim();
+  if (!u || ["錯題精華速記", "重點速記", "三模複習"].includes(u)) return "";
+  return u;
+}
+
+function extractDomainTokens(text) {
+  const raw = stripQuizMarkup(text || "").match(/[\u4e00-\u9fa5]{2,}|[A-Za-z]{3,}/g) || [];
+  return [...new Set(raw.filter(t => !MERGE_STOP_TOKENS.has(t)))];
+}
+
+function areNotesSameChapterOrSimilar(a, b) {
+  if (!a || !b) return false;
+  if ((a.stage || "review") !== (b.stage || "review")) return false;
+  if (a.subject !== b.subject) return false;
+
+  const uA = normalizeUnitForMerge(a.unit);
+  const uB = normalizeUnitForMerge(b.unit);
+  if (uA.length >= 3 && uB.length >= 3 && (uA === uB || uA.includes(uB) || uB.includes(uA))) {
+    return true;
+  }
+
+  const tA = stripQuizMarkup(a.title || "");
+  const tB = stripQuizMarkup(b.title || "");
+  if (tA && tB && (tA === tB || tA.includes(tB) || tB.includes(tA))) {
+    return true;
+  }
+
+  const tokA = extractDomainTokens(`${tA} ${a.concept || ""}`);
+  const tokB = new Set(extractDomainTokens(`${tB} ${b.concept || ""}`));
+  let shared = 0;
+  for (const tk of tokA) {
+    if (tokB.has(tk)) shared++;
+  }
+  return shared >= 2;
+}
+
+function mergeTwoCustomNotes(base, incoming) {
+  const mergedConcepts = [];
+  const seenConcepts = new Set();
+  for (const c of [...(base.coreConcepts || []), ...(incoming.coreConcepts || [])]) {
+    const norm = stripQuizMarkup(c);
+    if (!norm || seenConcepts.has(norm)) continue;
+    seenConcepts.add(norm);
+    mergedConcepts.push(c);
+  }
+
+  let mergedTable = base.table || null;
+  if (!mergedTable && incoming.table) {
+    mergedTable = incoming.table;
+  } else if (
+    mergedTable &&
+    incoming.table &&
+    Array.isArray(mergedTable.rows) &&
+    Array.isArray(incoming.table.rows) &&
+    mergedTable.headers?.length === incoming.table.headers?.length
+  ) {
+    const existingRows = new Set(mergedTable.rows.map(r => JSON.stringify(r)));
+    const extraRows = incoming.table.rows.filter(r => !existingRows.has(JSON.stringify(r)));
+    if (extraRows.length > 0) {
+      mergedTable = { ...mergedTable, rows: [...mergedTable.rows, ...extraRows] };
+    }
+  }
+
+  let mergedTitle = base.title || incoming.title;
+  const tBase = stripQuizMarkup(base.title || "");
+  const tInc = stripQuizMarkup(incoming.title || "");
+  if (tInc && tBase && !tBase.includes(tInc) && !tInc.includes(tBase) && (tBase.length + tInc.length) <= 36) {
+    mergedTitle = `${base.title}・${incoming.title}`;
+  }
+
+  const mergedConcept = [base.concept, incoming.concept]
+    .filter(Boolean)
+    .filter((v, i, arr) => arr.indexOf(v) === i)
+    .join("；");
+
+  return {
+    ...base,
+    title: mergedTitle,
+    concept: mergedConcept,
+    coreConcepts: mergedConcepts,
+    table: mergedTable,
+    image: base.image || incoming.image || "",
+    imageCaption: base.imageCaption || incoming.imageCaption || "",
+    createdTime: incoming.createdTime || base.createdTime
+  };
+}
+
 function migrateReview3PortalNotes(list) {
   let migrated = false;
+
+  // 0. 自動合併同章節／相似主題的自訂筆記，避免重複分頁過多
+  const mergedList = [];
+  for (const item of list) {
+    if (!item || typeof item !== "object") continue;
+    const matchIdx = mergedList.findIndex(existing => areNotesSameChapterOrSimilar(existing, item));
+    if (matchIdx !== -1) {
+      mergedList[matchIdx] = mergeTwoCustomNotes(mergedList[matchIdx], item);
+      migrated = true;
+    } else {
+      mergedList.push(item);
+    }
+  }
 
   // 統計自訂筆記中重複出現的題目題幹（避免多頁筆記共用同一道複製題）
   const qCounts = new Map();
   const usedQuestions = new Set();
-  for (const n of list) {
+  for (const n of mergedList) {
     if (!n || typeof n !== "object" || !Array.isArray(n.quiz) || n.quiz.length === 0) continue;
     const qt = stripQuizMarkup(n.quiz[0]?.question || "");
     if (qt) qCounts.set(qt, (qCounts.get(qt) || 0) + 1);
   }
 
-  const next = list.map(n => {
+  const next = mergedList.map(n => {
     if (!n || typeof n !== "object") return n;
     let updated = n;
 
@@ -1548,8 +1657,16 @@ function handleIncomingPortalNote() {
 
     let customList = getCustomNotes();
     const isDupe = customList.some(n => n.title === newNote.title && JSON.stringify(n.coreConcepts) === JSON.stringify(newNote.coreConcepts));
+    let targetNote = newNote;
     if (!isDupe) {
-      customList.push(newNote);
+      const similarIdx = customList.findIndex(n => areNotesSameChapterOrSimilar(n, newNote));
+      if (similarIdx !== -1) {
+        targetNote = mergeTwoCustomNotes(customList[similarIdx], newNote);
+        targetNote.quiz = buildFallbackQuizForCustomNote(targetNote, true);
+        customList[similarIdx] = targetNote;
+      } else {
+        customList.push(newNote);
+      }
       localStorage.setItem("maimai_custom_notes", JSON.stringify(customList));
       if (window.NotesCloudSync) {
         window.NotesCloudSync.markLocalModified();
@@ -1557,10 +1674,12 @@ function handleIncomingPortalNote() {
       }
     }
 
-    // 自動切換至對應手帳與科目，並置於剛新增的那一頁（最後一頁）
+    // 自動切換至對應手帳與科目，並置於該筆記所在頁
     currentStage = stageParam;
     currentSubject = subjParam;
-    currentPage = Math.max(0, getFilteredNotes().length - 1);
+    const filteredList = getFilteredNotes();
+    const targetIdx = filteredList.findIndex(n => n.id === targetNote.id);
+    currentPage = targetIdx !== -1 ? targetIdx : Math.max(0, filteredList.length - 1);
 
     // 清除 URL 參數防重整重複加入
     try {
