@@ -689,6 +689,66 @@ const EXAM_TOPIC_BANK = [
         ]
       }
     ]
+  },
+  {
+    keywords: ["呼吸作用", "粒線體", "二氧化碳", "腦幹"],
+    subject: "science",
+    questions: [
+      {
+        question: "人體進行劇烈運動後呼吸會變急促，且細胞內的粒線體會加速進行呼吸作用。下列關於呼吸作用與呼吸調節的敘述，何者正確？",
+        options: [
+          { prefix: "A", text: "血液中二氧化碳濃度升高會刺激腦幹，促使呼吸運動加快以排出二氧化碳", correct: true, explanation: "刺激腦幹呼吸中樞加快呼吸的主要訊號是血液中「二氧化碳」濃度升高，而非氧氣減少。" },
+          { prefix: "B", text: "呼吸作用僅在肺泡細胞的粒線體內進行，肌肉細胞不進行呼吸作用", correct: false, explanation: "所有活細胞（含肌肉細胞與植物細胞）的粒線體都會進行呼吸作用以產生能量。" },
+          { prefix: "C", text: "粒線體進行呼吸作用時會吸收二氧化碳與水，並合成葡萄糖儲存能量", correct: false, explanation: "吸收二氧化碳與水合成葡萄糖的是「葉綠體的光合作用」，粒線體則是分解葡萄糖釋放能量。" },
+          { prefix: "D", text: "人體呼出的氣體中完全不含氧氣，只剩下二氧化碳與水蒸氣", correct: false, explanation: "呼出氣體中仍含有約 16% 的氧氣與約 78% 的氮氣，只是二氧化碳比例比吸入時高。" }
+        ]
+      }
+    ]
+  },
+  {
+    keywords: ["冠詞", "a/an", "母音", "樂器", "球類", "uniform", "hour"],
+    subject: "english",
+    questions: [
+      {
+        question: "Kevin is ______ honest boy, and he is wearing ______ uniform to play ______ basketball after school.",
+        options: [
+          { prefix: "A", text: "an; a; X (不填)", correct: true, explanation: "honest 字首 h 不發音、發母音故用 an；uniform 字首發子音 /j/ 故用 a；球類運動前不加 the。" },
+          { prefix: "B", text: "a; an; X (不填)", correct: false, explanation: "a/an 要看「發音」而非字母拼寫：honest 發母音 /ɑ/ 用 an，uniform 發子音 /j/ 用 a。" },
+          { prefix: "C", text: "an; an; the", correct: false, explanation: "uniform 字首為子音 /j/，應搭配 a；球類運動（basketball）前面不可加 the，樂器才要加 the。" },
+          { prefix: "D", text: "an; a; the", correct: false, explanation: "「樂器加 the、球類不加 the」：play basketball 前面不可加 the。" }
+        ]
+      }
+    ]
+  },
+  {
+    keywords: ["時間介系詞", "at / on / in", "every", "next", "last"],
+    subject: "english",
+    questions: [
+      {
+        question: "My family goes hiking ______ every Sunday morning, and we will visit Japan ______ next July.",
+        options: [
+          { prefix: "A", text: "X (不填); X (不填)", correct: true, explanation: "時間名詞前若有 every、next、last、this、today 等詞修飾時，前面一律「不加」時間介系詞。" },
+          { prefix: "B", text: "on; in", correct: false, explanation: "雖然 Sunday morning 原則上用 on、July 用 in，但前面分別有 every 與 next 修飾，必須省略介系詞。" },
+          { prefix: "C", text: "on; X (不填)", correct: false, explanation: "every Sunday morning 前有 every，一樣不能加 on。" },
+          { prefix: "D", text: "at; in", correct: false, explanation: "every 與 next 前面皆不可加任何時間介系詞（at / on / in）。" }
+        ]
+      }
+    ]
+  },
+  {
+    keywords: ["頻率副詞", "be 後", "助後", "一般前", "簡答句"],
+    subject: "english",
+    questions: [
+      {
+        question: "A: Is Tim often late for school?  B: Yes, ______.",
+        options: [
+          { prefix: "A", text: "he often is", correct: true, explanation: "頻率副詞在一般句型放「be 動詞後面」，但在「肯定簡答句」中必須提前放在 be 動詞／助動詞之前（Yes, he often is.）。" },
+          { prefix: "B", text: "he is often", correct: false, explanation: "在肯定簡答句中，主詞與 be 動詞不可拆開或縮寫，頻率副詞必須放到 is 前面。" },
+          { prefix: "C", text: "often he is", correct: false, explanation: "頻率副詞在簡答句要放在「主詞與 be 動詞之間」（he often is），不能放到主詞前面。" },
+          { prefix: "D", text: "he does often", correct: false, explanation: "問句是用 be 動詞（Is Tim...）提問，簡答時必須用 be 動詞（is）回答，不可用助動詞 does。" }
+        ]
+      }
+    ]
   }
 ];
 
@@ -704,48 +764,6 @@ function buildContrastDistractors(correctText, note, count = 3) {
         seen.add(mutated);
         distractors.push(mutated);
       }
-    }
-  }
-
-  // 若仍有不足，改用符合該學科脈絡的真實混淆選項，絕不使用「與本頁方向相反」等送分題幹
-  const domainPools = {
-    science: [
-      "該過程需消耗大量能量，且僅能於無氧環境中進行",
-      "此作用主要在消化道前端（口腔）即已全部完成",
-      "血液流經此器官後，相關廢物或產物濃度會明顯上升",
-      "該物質直接由擴散作用通過細胞膜，不經酵素催化"
-    ],
-    math: [
-      "計算時須將次方先相加再相乘，結果恆為負數",
-      "僅適用於底數大於 1 的正整數，負數與分數皆不成立",
-      "運算結果會與原式互為倒數，且符號必定改變",
-      "須先將係數平方後再開根號，不可直接約分"
-    ],
-    social: [
-      "此制度主要實施於台灣日治時期的皇民化運動階段",
-      "受盛行季風與地形阻擋影響，該區全年乾燥少雨",
-      "屬於行政院直轄之地方自治機關，不經民選產生",
-      "此事件發生於工業革命之前，尚未涉及殖民擴張"
-    ],
-    english: [
-      "此用法後方必須固定接原形動詞，不可搭配現在分詞",
-      "僅能用於過去完成式，不可出現在現在簡單式句型",
-      "此字彙為不可數名詞，前方絕不可加不定冠詞 a/an",
-      "作為連接詞時必須放在句尾，不可連接兩個獨立子句"
-    ],
-    chinese: [
-      "此修辭透過誇張鋪陳強調情感，屬於典型的「誇飾法」",
-      "該句型為被動語氣，主語本身是動作的承受者而非發出者",
-      "此詞彙源自先秦法家典籍，原意用來批判嚴刑峻法",
-      "作品風格屬於豪放派宋詞，常見於邊塞征戰主題"
-    ]
-  };
-  const pool = domainPools[note?.subject] || domainPools.science;
-  for (const fb of pool) {
-    if (distractors.length >= count) break;
-    if (!seen.has(fb)) {
-      seen.add(fb);
-      distractors.push(fb);
     }
   }
   return distractors.slice(0, count);
@@ -892,6 +910,7 @@ function generateNoteSpecificQuiz(note, usedQuestions = null) {
 
     const correctText = rawConcepts[0].length > 90 ? rawConcepts[0].slice(0, 88) + "…" : rawConcepts[0];
     const distractors = buildContrastDistractors(correctText, note, 3);
+    if (distractors.length < 3) return [];
     return [{
       question: `根據本頁「${title}」的筆記內容，下列敘述何者正確？`,
       options: finalizeFourOptions(
@@ -907,6 +926,7 @@ function generateNoteSpecificQuiz(note, usedQuestions = null) {
   const conceptText = stripQuizMarkup(note.concept || title);
   if (!conceptText) return [];
   const distractors = buildContrastDistractors(conceptText, note, 3);
+  if (distractors.length < 3) return [];
   return [{
     question: `關於本頁「${title}」的核心觀念，下列何者正確？`,
     options: finalizeFourOptions(
@@ -936,7 +956,18 @@ function isWeakAutoQuiz(note) {
     optTexts.includes("的作用方向正好相反") ||
     optTexts.includes("不需要任何能量或媒介即可逆轉") ||
     optTexts.includes("此機制僅發生於非生物環境") ||
-    optTexts.includes("使原本的變化完全停止且不再進行")
+    optTexts.includes("使原本的變化完全停止且不再進行") ||
+    optTexts.includes("皇民化運動階段") ||
+    optTexts.includes("全年乾燥少雨") ||
+    optTexts.includes("行政院直轄之地方自治機關") ||
+    optTexts.includes("工業革命之前，尚未涉及殖民擴張") ||
+    optTexts.includes("僅能於無氧環境中進行") ||
+    optTexts.includes("消化道前端（口腔）即已全部完成") ||
+    optTexts.includes("相關廢物或產物濃度會明顯上升") ||
+    optTexts.includes("不經酵素催化") ||
+    optTexts.includes("結果恆為負數") ||
+    optTexts.includes("互為倒數，且符號必定改變") ||
+    optTexts.includes("不可直接約分")
   ) {
     return true;
   }
@@ -4019,13 +4050,20 @@ window.NotesCloudSync = {
         }
       }
 
-      // 若有新傳送門筆記或更動，刷新畫面與進度頁
+      // 若有新傳送門筆記或更動，刷新畫面但維持使用者目前正在閱讀的頁數，不擅自跳轉
       if (changed) {
-        if (!window.location.hash) {
-          currentPage = getSavedProgressPageIndex(currentStage, currentSubject, getFilteredNotes());
-        }
+        const beforeList = getFilteredNotes();
+        const activeNoteId = beforeList[currentPage]?.id;
         renderNotes();
         updateTabCounts();
+        if (activeNoteId) {
+          const afterList = getFilteredNotes();
+          const newIdx = afterList.findIndex(n => n.id === activeNoteId);
+          if (newIdx !== -1 && newIdx !== currentPage) {
+            currentPage = newIdx;
+            renderNotes();
+          }
+        }
       }
 
       // 若本機有比雲端更晚的修改，或是合併／遷移出新的傳送門筆記，順手推上雲端

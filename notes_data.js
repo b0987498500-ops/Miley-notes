@@ -12117,7 +12117,18 @@ $$\\frac{F_A}{A_A} = \\frac{F_B}{A_B}$$（$P = \\frac{F_\\perp}{A}$，$F_\\perp$
       ]
     },
     image: "",
-    imageCaption: ""
+    imageCaption: "",
+    quiz: [
+      {
+        question: "On the farm, Uncle John raises three ______ and five ______, and there are also two ______ swimming in the pond.",
+        options: [
+          { prefix: "A", text: "sheep; deer; fish", correct: true, explanation: "sheep（綿羊）、deer（鹿）、fish（魚，表數量時）皆為「單複數同形」，複數不可加 -s 或 -es。" },
+          { prefix: "B", text: "sheeps; deers; fishes", correct: false, explanation: "sheep 與 deer 絕對不可加 -s；表「魚的數量」時通常用 five fish 而非 fishes。" },
+          { prefix: "C", text: "sheep; deers; fish", correct: false, explanation: "deer 與 sheep 一樣單複數同形，不可寫成 deers。" },
+          { prefix: "D", text: "sheeps; deer; fish", correct: false, explanation: "sheep 單複數同形，前面有 three 仍要維持 sheep，不可加 -s。" }
+        ]
+      }
+    ]
   },
   {
     id: "english-11",
@@ -12138,7 +12149,18 @@ $$\\frac{F_A}{A_A} = \\frac{F_B}{A_B}$$（$P = \\frac{F_\\perp}{A}$，$F_\\perp$
       ]
     },
     image: "",
-    imageCaption: ""
+    imageCaption: "",
+    quiz: [
+      {
+        question: "We usually have lunch ______ noon, and my little brother likes to look at the stars ______ night.",
+        options: [
+          { prefix: "A", text: "at; at", correct: true, explanation: "noon（正午）與 night（夜晚）皆屬於特定時刻／時段點，兩者固定搭配介系詞 at。" },
+          { prefix: "B", text: "in; at", correct: false, explanation: "in the morning/afternoon/evening 用 in，但「正午 (noon)」固定用 at noon。" },
+          { prefix: "C", text: "on; in", correct: false, explanation: "on 用於特定某一天或某日早午晚（如 on Sunday morning），noon 與 night 皆不用 on。" },
+          { prefix: "D", text: "at; in", correct: false, explanation: "表「在夜晚（泛指夜間）」固定用 at night，不用 in night。" }
+        ]
+      }
+    ]
   }
 ];
 
