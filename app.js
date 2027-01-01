@@ -50,6 +50,7 @@ let currentSearch = "";
 let currentPage = 0; // 當前正在閱讀的頁碼 (0-indexed)
 let currentViewMode = "book"; // "book" (預設精裝翻書) 或 "list" (長頁清單)
 let flipDirection = "next"; // "next" 或 "prev" 驅動翻頁動效方向
+let shouldAnimatePageFlip = false; // 僅在實際翻頁時觸發翻頁動效，避免同步／重繪時閃爍
 
 // 觸控滑動翻頁紀錄
 let touchStartX = 0;
@@ -2072,6 +2073,7 @@ function flipToPage(newIndex, direction) {
   // 翻折至半空約 220ms 時切換內容並觸發落地平鋪
   setTimeout(() => {
     flipDirection = direction;
+    shouldAnimatePageFlip = true;
     currentPage = newIndex;
     if (isAutoProgressEnabled()) {
       const filtered = getFilteredNotes();
@@ -2681,7 +2683,10 @@ function createOpenBookHtml(filtered, pageIdx) {
   const prevNote = pageIdx > 0 ? filtered[pageIdx - 1] : null;
   const nextNote = pageIdx < totalPages - 1 ? filtered[pageIdx + 1] : null;
 
-  const animClass = flipDirection === "next" ? "page-flip-next-enter" : "page-flip-prev-enter";
+  const animClass = shouldAnimatePageFlip
+    ? (flipDirection === "next" ? "page-flip-next-enter" : "page-flip-prev-enter")
+    : "";
+  shouldAnimatePageFlip = false;
 
   // 1. 書頂快捷頁數標籤條 (Book Tabs Ribbon) - 支援顯示「⭐ 標記註記」與「📍 進度標籤」
   const currentMarked = isPageMarked(currentNote.id);
@@ -3664,15 +3669,24 @@ window.NotesCloudSync = {
       const cloudCustom = Array.isArray(cloud.customNotes) ? cloud.customNotes : [];
 
       const customMap = new Map();
-      [...cloudCustom, ...localCustom].forEach(n => {
+      const trustCloud = (cloudTs > localTs && cloudCustom.length > 0);
+      const sourceOrder = trustCloud ? cloudCustom : [...cloudCustom, ...localCustom];
+      sourceOrder.forEach(n => {
         if (!n || !n.id || mergedDeleted.includes(n.id)) return;
-        const key = n.id;
-        if (!customMap.has(key)) customMap.set(key, n);
+        if (!customMap.has(n.id)) customMap.set(n.id, n);
       });
+      if (trustCloud) {
+        // 若本機有在雲端時間戳之後才剛新增的筆記，仍予以保留
+        localCustom.forEach(n => {
+          if (!n || !n.id || mergedDeleted.includes(n.id) || customMap.has(n.id)) return;
+          if (getPortalNoteTimestamp(n) > cloudTs) customMap.set(n.id, n);
+        });
+      }
       const { list: mergedCustom, migrated: cloudMigrated } = migrateReview3PortalNotes(
         Array.from(customMap.values()).sort((a, b) => getPortalNoteTimestamp(a) - getPortalNoteTimestamp(b))
       );
-      if (cloudMigrated || JSON.stringify(mergedCustom) !== JSON.stringify(localCustom)) {
+      const customFingerprint = (arr) => arr.map(x => `${x.id}|${x.stage}|${x.title}|${(x.coreConcepts||[]).length}|${x.quiz?.[0]?.question||""}`).join(";;");
+      if (cloudMigrated || customFingerprint(mergedCustom) !== customFingerprint(localCustom)) {
         localStorage.setItem("maimai_custom_notes", JSON.stringify(mergedCustom));
         changed = true;
       }
