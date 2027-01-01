@@ -404,6 +404,81 @@ const EXAM_TOPIC_BANK = [
         ]
       }
     ]
+  },
+  {
+    keywords: ["史前文化", "長濱文化", "圓山", "卑南", "十三行", "大坌坑", "舊石器", "新石器"],
+    subject: "social",
+    questions: [
+      {
+        question: "考古學家在臺灣某遺址中發現了「煉鐵作坊遺跡」與「中國漢代銅錢、瑪瑙珠」等海外貿易物品。請問此遺址最可能屬於下列哪一個史前文化？",
+        options: [
+          { prefix: "A", text: "臺東長濱文化（舊石器時代）", correct: false, explanation: "長濱文化為舊石器時代，以打製石器、採集漁獵與已知用火為特徵，尚未出現煉鐵與農業。" },
+          { prefix: "B", text: "新北八里十三行文化（金屬器時代）", correct: true, explanation: "十三行文化屬於金屬器時代，已具備煉鐵技術，並發現大量海外貿易品（如中國銅錢、玻璃器等）。" },
+          { prefix: "C", text: "臺北圓山文化（新石器時代）", correct: false, explanation: "圓山文化屬於新石器時代，著名特徵為貝塚與磨製石器、陶器，尚無煉鐵技術。" },
+          { prefix: "D", text: "臺東卑南文化（新石器時代）", correct: false, explanation: "卑南文化屬於新石器時代，以大量石板棺與玉器陪葬聞名，非金屬器煉鐵文化。" }
+        ]
+      }
+    ]
+  },
+  {
+    keywords: ["荷蘭", "西班牙", "王田", "熱蘭遮城", "新港文書", "聖薩爾瓦多", "紅毛城", "大航海"],
+    subject: "social",
+    questions: [
+      {
+        question: "17 世紀大航海時代，荷蘭與西班牙曾先後佔領臺灣南北兩地。關於兩者在臺統治與建設的比較，下列敘述何者正確？",
+        options: [
+          { prefix: "A", text: "荷蘭人佔領北臺灣建立聖薩爾瓦多城，並招募漢人耕作王田", correct: false, explanation: "佔領北臺灣（雞籠、淡水）建聖薩爾瓦多城與聖多明哥城的是「西班牙」，荷蘭人在南臺灣。" },
+          { prefix: "B", text: "荷蘭人以大員為據點推行「王田制度」，並利用羅馬拼音教導原住民書寫「新港文書」", correct: true, explanation: "荷蘭東印度公司佔領南臺灣，招募漢人耕作王田，並以新港文（羅馬拼音）傳教與簽訂契約。" },
+          { prefix: "C", text: "西班牙在 1642 年擊敗荷蘭，統一控制臺灣南北兩地的貿易", correct: false, explanation: "剛好相反！是「荷蘭」在 1642 年北上擊敗西班牙，將西班牙人逐出臺灣。" },
+          { prefix: "D", text: "荷蘭人只在臺灣傳播天主教，完全未從事蔗糖與鹿皮貿易", correct: false, explanation: "荷蘭人主要信仰基督新教，且在臺灣大量出口蔗糖與鹿皮，貿易利益極大。" }
+        ]
+      }
+    ]
+  },
+  {
+    keywords: ["鄭成功", "鄭氏", "陳永華", "屯田", "施琅", "清領前期", "渡臺禁令", "劃界封山"],
+    subject: "social",
+    questions: [
+      {
+        question: "清領前期（1683～1860 年）清廷對臺灣採取「消極治臺」政策，頒布渡臺禁令與劃界封山。當時促使清廷決定「留臺不棄」的關鍵人物與事件為何？",
+        options: [
+          { prefix: "A", text: "陳永華上書建議設立「全臺首學」與屯田制度", correct: false, explanation: "陳永華是鄭氏時期（鄭經）的重要輔政大臣，非清廷官員。" },
+          { prefix: "B", text: "施琅在澎湖擊敗鄭克塽後，上《臺灣棄留疏》強調臺灣戰略地位重要", correct: true, explanation: "1683 年施琅攻臺後上《臺灣棄留疏》，康熙皇帝採納其議，於 1684 年將臺灣納入清朝版圖設臺灣府。" },
+          { prefix: "C", text: "沈葆楨因牡丹社事件來臺，建議清廷廢除渡臺禁令並設臺北府", correct: false, explanation: "沈葆楨來臺已是「清領後期」（1874 年牡丹社事件後），非清領前期。" },
+          { prefix: "D", text: "劉銘傳在中法戰爭後奏請臺灣建省並興建基隆至新竹鐵路", correct: false, explanation: "劉銘傳同樣屬於「清領後期」積極建設時期。" }
+        ]
+      }
+    ]
+  },
+  {
+    keywords: ["開港通商", "安平", "打狗", "茶葉", "樟腦", "沈葆楨", "劉銘傳", "牡丹社"],
+    subject: "social",
+    questions: [
+      {
+        question: "1860 年臺灣開港通商後，經濟與政治重心逐漸由南部轉移至北部。造成此一「經濟重心北移」現象的最主要原因為何？",
+        options: [
+          { prefix: "A", text: "北部山區丘陵盛產當時外銷大宗的「茶葉」與「樟腦」", correct: true, explanation: "開港後三大出口商品為茶葉、樟腦、蔗糖，其中茶葉與樟腦主要產於北部丘陵，帶動大稻埕與淡水崛起。" },
+          { prefix: "B", text: "南部安平與打狗並未列為通商口岸，外商無法進入南部貿易", correct: false, explanation: "南部安平、打狗與北部淡水、雞籠皆為當時開放的四大通商口岸。" },
+          { prefix: "C", text: "清廷因八堡圳淤積嚴重，下令禁止南部種植稻米與蔗糖", correct: false, explanation: "蔗糖依然是南部重要的出口商品，北移主因是北部茶葉、樟腦出口價值大增。" },
+          { prefix: "D", text: "劉銘傳興建的高雄至屏東鐵路帶動北部港口繁榮", correct: false, explanation: "劉銘傳興建的是「基隆至新竹」鐵路，且是在 1880 年代之後。" }
+        ]
+      }
+    ]
+  },
+  {
+    keywords: ["不平等條約", "南京條約", "馬關條約", "辛丑條約", "門戶洞開", "割讓臺灣"],
+    subject: "social",
+    questions: [
+      {
+        question: "晚清中國因對外戰爭接連失敗而簽訂多項不平等條約。下列關於各條約與其影響的配對，何者正確？",
+        options: [
+          { prefix: "A", text: "《南京條約》：日本強迫清廷割讓臺灣與澎湖", correct: false, explanation: "割讓臺灣與澎湖是甲午戰爭後的《馬關條約》；《南京條約》是鴉片戰爭後割讓香港島。" },
+          { prefix: "B", text: "《馬關條約》：允許外國人在通商口岸設立工廠，並割讓臺灣、澎湖給日本", correct: true, explanation: "1895 年甲午戰敗簽訂《馬關條約》，影響最深遠的是割臺澎與允許外商在華設廠。" },
+          { prefix: "C", text: "《辛丑條約》：因英法聯軍攻入北京而簽訂，開放淡水與安平通商", correct: false, explanation: "開放淡水與安平是英法聯軍後的《天津條約／北京條約》；《辛丑條約》是八國聯軍後簽訂。" },
+          { prefix: "D", text: "《北京條約》：各國獲得「門戶開放」與北京駐兵權", correct: false, explanation: "允許外國軍隊駐守北京至山海關沿線的是八國聯軍後的《辛丑條約》。" }
+        ]
+      }
+    ]
   }
 ];
 
@@ -800,14 +875,31 @@ function mergeTwoCustomNotes(base, incoming) {
     .filter((v, i, arr) => arr.indexOf(v) === i)
     .join("；");
 
+  const mergedImages = [];
+  const seenImgs = new Set();
+  const collectImgs = (n) => {
+    const arr = Array.isArray(n.images) && n.images.length > 0
+      ? n.images
+      : (n.image ? [{ src: n.image, caption: n.imageCaption || n.title || "" }] : []);
+    for (const im of arr) {
+      if (im && im.src && !seenImgs.has(im.src)) {
+        seenImgs.add(im.src);
+        mergedImages.push({ src: im.src, caption: im.caption || n.title || "" });
+      }
+    }
+  };
+  collectImgs(base);
+  collectImgs(incoming);
+
   return {
     ...base,
     title: mergedTitle,
     concept: mergedConcept,
     coreConcepts: mergedConcepts,
     table: mergedTable,
-    image: base.image || incoming.image || "",
-    imageCaption: base.imageCaption || incoming.imageCaption || "",
+    image: mergedImages[0]?.src || "",
+    imageCaption: mergedImages[0]?.caption || "",
+    images: mergedImages,
     createdTime: incoming.createdTime || base.createdTime
   };
 }
@@ -2675,6 +2767,37 @@ function createFlankDecorHtml() {
 }
 
 // ========================================================
+function renderNoteIllustrationsHtml(note) {
+  const imgList = (Array.isArray(note.images) && note.images.length > 0)
+    ? note.images
+    : (note.image ? [{ src: note.image, caption: note.imageCaption || note.title || "" }] : []);
+  if (imgList.length === 0) return "";
+  return imgList.map((im, idx) => {
+    const cap = im.caption || note.imageCaption || note.title || "";
+    const safeCaption = cap.replace(/'/g, "\\'");
+    const label = imgList.length > 1 ? `核心觀念插圖精華 (${idx + 1}/${imgList.length})` : "核心觀念插圖精華";
+    return `
+      <div class="book-illustration-block">
+        <div class="illustration-header">
+          <span class="illustration-tag">
+            <i class="fa-solid fa-image"></i> ${label}
+          </span>
+          <button class="btn-zoom-img" onclick="openLightbox('${im.src}', '${safeCaption}')" title="點擊放大全螢幕查看">
+            <i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大查看
+          </button>
+        </div>
+        <div class="illustration-frame" onclick="openLightbox('${im.src}', '${safeCaption}')" title="點擊放大高清全螢幕對照">
+          <img src="${im.src}" alt="${escapeHtml(note.title || '')}" class="illustration-img" loading="lazy">
+          <div class="illustration-hover-overlay">
+            <i class="fa-solid fa-expand"></i> 點擊放大高清全螢幕對照
+          </div>
+        </div>
+        ${cap ? `<div class="illustration-caption"><i class="fa-solid fa-circle-info"></i> ${cap}</div>` : ''}
+      </div>
+    `;
+  }).join("");
+}
+
 // 📖 產生精裝立體翻書模式 HTML (含頁碼、快捷標籤與插圖)
 // ========================================================
 function createOpenBookHtml(filtered, pageIdx) {
@@ -2750,30 +2873,8 @@ function createOpenBookHtml(filtered, pageIdx) {
     </div>
   `;
 
-  // 2. 教學插圖區塊 (Illustration Card)
-  let illustrationHtml = "";
-  if (currentNote.image) {
-    const safeCaption = (currentNote.imageCaption || currentNote.title).replace(/'/g, "\\'");
-    illustrationHtml = `
-      <div class="book-illustration-block">
-        <div class="illustration-header">
-          <span class="illustration-tag">
-            <i class="fa-solid fa-image"></i> 核心觀念插圖精華
-          </span>
-          <button class="btn-zoom-img" onclick="openLightbox('${currentNote.image}', '${safeCaption}')" title="點擊放大全螢幕查看">
-            <i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大查看
-          </button>
-        </div>
-        <div class="illustration-frame" onclick="openLightbox('${currentNote.image}', '${safeCaption}')" title="點擊放大高清全螢幕對照">
-          <img src="${currentNote.image}" alt="${currentNote.title}" class="illustration-img" loading="lazy">
-          <div class="illustration-hover-overlay">
-            <i class="fa-solid fa-expand"></i> 點擊放大高清全螢幕對照
-          </div>
-        </div>
-        ${currentNote.imageCaption ? `<div class="illustration-caption"><i class="fa-solid fa-circle-info"></i> ${currentNote.imageCaption}</div>` : ''}
-      </div>
-    `;
-  }
+  // 2. 教學插圖區塊 (Illustration Card - 支援合併後多張圖片依序排列於文字下方)
+  const illustrationHtml = renderNoteIllustrationsHtml(currentNote);
 
   // 3. 關鍵速查比較大表 (含單鍵翻牌背誦，100% 筆記本寬度自適應)
   const tableHtml = renderComparisonTableHtml(currentNote.table, currentNote.id);
@@ -3078,24 +3179,7 @@ function createOpenBookHtml(filtered, pageIdx) {
 
 // 備用：清單連續瀏覽模式 Note Card HTML
 function createNoteCardHtml(note) {
-  let illustrationHtml = "";
-  if (note.image) {
-    const safeCaption = (note.imageCaption || note.title).replace(/'/g, "\\'");
-    illustrationHtml = `
-      <div class="book-illustration-block">
-        <div class="illustration-header">
-          <span class="illustration-tag"><i class="fa-solid fa-image"></i> 核心觀念插圖精華</span>
-          <button class="btn-zoom-img" onclick="openLightbox('${note.image}', '${safeCaption}')">
-            <i class="fa-solid fa-magnifying-glass-plus"></i> 放大查看
-          </button>
-        </div>
-        <div class="illustration-frame" onclick="openLightbox('${note.image}', '${safeCaption}')">
-          <img src="${note.image}" alt="${note.title}" class="illustration-img" loading="lazy">
-        </div>
-        ${note.imageCaption ? `<div class="illustration-caption">${note.imageCaption}</div>` : ''}
-      </div>
-    `;
-  }
+  const illustrationHtml = renderNoteIllustrationsHtml(note);
 
   // 關鍵速查比較大表 (含單鍵翻牌背誦，100% 筆記本寬度自適應)
   const tableHtml = renderComparisonTableHtml(note.table, note.id);
